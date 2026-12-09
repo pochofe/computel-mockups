@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Impressive Exterminating — Ontario, CA | Website preview by Computel</title>
+<meta name="description" content="Family-owned pest control in Ontario, CA. Free inspection, written plan and price before any work, and a free-return guarantee. Call (562) 246-9044.">
+<style>
+:root{
+  --bg:#070B14; --bg2:#0B1220; --panel:#0F1728; --ink:#F2F6FF; --muted:#9DACC6;
+  --acc:#FFB800; --acc-deep:#C07F00; --acc-ink:#1A1200; --wa:#25D366;
+  --line:rgba(255,184,0,.28); --ease:cubic-bezier(.22,1,.36,1);
+  --topbar:34px; --headH:64px; --barH:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+::selection{background:var(--acc);color:var(--acc-ink)}
+
+/* ---------- fixed chrome ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar);z-index:60;background:#04060C;color:#E2EBFA;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+.topbar b{color:var(--acc)}
+.head{position:fixed;top:var(--topbar);left:0;right:0;height:var(--headH);z-index:55;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,4vw,44px);background:#04060C;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:-.02em;font-size:17px;line-height:.95;text-transform:uppercase}
+.brand span{display:block;font-size:9px;letter-spacing:.42em;color:var(--acc);font-weight:700}
+.head-right{display:flex;align-items:center;gap:12px}
+.counter{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
+.counter b{color:var(--ink);font-size:15px}
+#backBtn{display:none;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(8,12,22,.85)}
+#backBtn.show{display:inline-flex}
+#backBtn:hover{border-color:var(--acc);color:var(--acc)}
+.progress{position:fixed;top:calc(var(--topbar) + var(--headH));left:0;height:3px;background:var(--acc);z-index:56;width:14.28%;transition:width .7s var(--ease)}
+
+/* scene index (desktop, right side) */
+.index{position:fixed;right:clamp(14px,2.5vw,34px);top:50%;transform:translateY(-50%);z-index:54;display:flex;flex-direction:column;gap:13px}
+.index button{display:flex;align-items:center;gap:10px;flex-direction:row-reverse;font-size:10.5px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);opacity:.85;transition:color .3s,opacity .3s}
+.index button .dot{width:9px;height:9px;border-radius:50%;border:2px solid var(--muted);flex:none;transition:all .3s}
+.index button[aria-current="true"]{color:var(--ink);opacity:1}
+.index button[aria-current="true"] .dot{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px rgba(255,184,0,.18)}
+.index button:hover{color:var(--acc);opacity:1}
+
+/* arrows + dots (bottom nav row) */
+.navrow{position:fixed;left:0;right:0;bottom:var(--barH);z-index:54;display:none;align-items:center;justify-content:center;gap:18px;padding:10px 0 12px;
+  background:#04060C;border-top:1px solid var(--line)}
+.navrow .arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:19px;background:rgba(8,12,22,.85);transition:all .3s}
+.navrow .arrow:hover{border-color:var(--acc);color:var(--acc)}
+.dots{display:flex;gap:9px}
+.dots button{width:9px;height:9px;border-radius:50%;border:2px solid var(--muted);padding:0;transition:all .3s}
+.dots button[aria-current="true"]{background:var(--acc);border-color:var(--acc)}
+.arrows-desk{position:fixed;right:clamp(16px,3vw,40px);bottom:calc(var(--barH) + 18px);z-index:54;display:flex;gap:10px}
+.arrows-desk .arrow{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:21px;background:rgba(8,12,22,.85);transition:all .3s}
+.arrows-desk .arrow:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+
+/* fixed contact bar */
+.contactbar{position:fixed;left:0;right:0;bottom:0;height:var(--barH);z-index:58;display:flex;background:#04060C;border-top:1px solid var(--line)}
+.contactbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:900;letter-spacing:.06em;font-size:15px;text-transform:uppercase}
+.contactbar .call{color:var(--ink);border-right:1px solid var(--line)}
+.contactbar .call:hover{color:var(--acc)}
+.contactbar .wa{background:var(--wa);color:#052012}
+.contactbar .wa:hover{filter:brightness(1.07)}
+
+/* when a panel is open, chrome steps aside */
+body.panel-open .index,body.panel-open .navrow,body.panel-open .arrows-desk,body.panel-open .progress{opacity:0;visibility:hidden;pointer-events:none}
+
+/* ---------- stage & scenes (JS mode) ---------- */
+html.js body{overflow:hidden}
+.stage{position:fixed;inset:0;top:0;overflow:hidden;background:
+  radial-gradient(1100px 620px at 85% -10%,rgba(255,184,0,.13),transparent 60%),
+  radial-gradient(900px 700px at -10% 110%,rgba(255,184,0,.08),transparent 55%),var(--bg)}
+html:not(.js) .stage{position:static}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.scene.active{display:block}
+.scene-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  padding:calc(var(--topbar) + var(--headH) + 30px) clamp(18px,5vw,64px) calc(var(--barH) + 96px)}
+.scene-scroll::-webkit-scrollbar{display:none}
+.scene-inner{max-width:1180px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.scene.enter-wipe{animation:scWipe .9s var(--ease) both}
+.scene.enter-diag{animation:scDiag .9s var(--ease) both}
+.scene.enter-fade{animation:scFade .8s var(--ease) both}
+@keyframes scWipe{from{clip-path:circle(0% at 78% 42%)}to{clip-path:circle(150% at 78% 42%)}}
+@keyframes scDiag{from{clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+@keyframes scFade{from{opacity:0}to{opacity:1}}
+.scene.active .rise{animation:rise .85s var(--ease) .15s both}
+.scene.active .rise2{animation:rise .85s var(--ease) .32s both}
+.scene.active .rise3{animation:rise .85s var(--ease) .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* no-JS fallback: scenes stack as a normal page */
+html:not(.js) .scene{position:relative;display:block;min-height:100svh;border-bottom:1px solid var(--line)}
+html:not(.js) .scene-scroll{position:static;overflow:visible;padding-top:calc(var(--topbar) + 26px)}
+html:not(.js) .index,html:not(.js) .navrow,html:not(.js) .arrows-desk,html:not(.js) .progress,html:not(.js) #backBtn{display:none!important}
+html:not(.js) body{overflow:auto}
+
+/* ---------- shared type & pieces ---------- */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+h1,h2{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.92}
+h1{font-size:clamp(58px,13.5vw,168px)}
+h2{font-size:clamp(40px,7.6vw,96px)}
+h2 em,h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:clamp(16px,2.1vw,21px);line-height:1.55;color:#D8E3F4;max-width:560px;margin-top:22px}
+.lede b{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 30px;font-weight:900;font-size:15px;
+  letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:transform .3s var(--ease),filter .3s,background .3s;border:1px solid transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{background:var(--acc);color:var(--acc-ink)}
+.btn-acc:hover{filter:brightness(1.08)}
+.btn-wa{background:var(--wa);color:#052012}
+.btn-wa:hover{filter:brightness(1.07)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(8,12,22,.6)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D8E3F4;background:rgba(13,20,36,.65)}
+.chip b{color:var(--acc)}
+
+/* hero */
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.disc-wrap{display:grid;place-items:center}
+.disc{position:relative;width:min(400px,74vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 42%,rgba(255,184,0,.22),rgba(255,184,0,.05) 62%,transparent 72%)}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,184,0,.45);animation:spin 46s linear infinite}
+.disc::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(255,184,0,.16)}
+.disc svg{width:56%;height:auto;color:var(--acc);position:relative;z-index:1;filter:drop-shadow(0 10px 34px rgba(255,184,0,.35))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.save{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:8px;padding:2px 10px;transform:rotate(-1.2deg)}
+.marquee{overflow:hidden;margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:mq 30s linear infinite;font-weight:900;letter-spacing:.14em;font-size:14px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.marquee-track span{padding:0 16px}
+.marquee-track i{color:var(--acc);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* pest finder */
+.finder-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.pest-chip{display:flex;flex-direction:column;align-items:flex-start;gap:12px;text-align:left;border:1px solid var(--line);border-radius:20px;
+  padding:22px 20px;background:linear-gradient(160deg,rgba(255,184,0,.07),rgba(13,20,36,.4));transition:transform .3s var(--ease),border-color .3s,background .3s;min-height:158px}
+.pest-chip:hover{transform:translateY(-4px);border-color:var(--acc)}
+.pest-chip svg{width:52px;height:52px;color:var(--acc)}
+.pest-chip .pname{font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+.pest-chip .pgo{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pest-chip:hover .pgo{color:var(--acc)}
+.scrim{position:absolute;inset:0;background:rgba(2,4,10,.68);opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s;z-index:20}
+.scrim.open{opacity:1;visibility:visible}
+.pest-panel{position:absolute;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,100%);z-index:21;background:var(--panel);
+  border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;padding:30px clamp(22px,4vw,40px) calc(var(--barH) + 30px);
+  transition:transform .55s var(--ease);box-shadow:0 -30px 80px rgba(0,0,0,.55);max-height:calc(100% - 110px);overflow-y:auto;overscroll-behavior:contain}
+.pest-panel.open{transform:translate(-50%,0)}
+.pest-panel .p-head{display:flex;align-items:center;gap:18px;margin-bottom:8px;padding-right:56px}
+.pest-panel .p-head svg{width:58px;height:58px;color:var(--acc);flex:none}
+.pest-panel h3{font-size:clamp(26px,4.6vw,38px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.pest-panel h4{font-size:11.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc);margin:20px 0 7px}
+.pest-panel p{font-size:16.5px;line-height:1.6;color:#D8E3F4;max-width:56ch}
+.panel-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:17px;background:var(--bg2)}
+.panel-close:hover{border-color:var(--acc);color:var(--acc)}
+.pest-panel .cta-row{margin-top:26px}
+
+/* service scenes */
+.svc-feature{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,44px);align-items:center;border:1px solid var(--line);border-radius:26px;
+  padding:clamp(24px,4vw,40px);background:linear-gradient(150deg,rgba(255,184,0,.1),rgba(13,20,36,.35));margin-top:34px}
+.svc-feature svg{width:clamp(84px,12vw,132px);height:auto;color:var(--acc)}
+.svc-feature h3{font-size:clamp(28px,4.6vw,46px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.98}
+.svc-feature p{margin-top:12px;font-size:clamp(15.5px,1.9vw,19px);line-height:1.55;color:#D8E3F4;max-width:52ch}
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.svc-card{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--line);border-radius:22px;padding:24px;background:rgba(13,20,36,.55);text-align:left;width:100%;transition:transform .3s var(--ease),border-color .3s}
+.svc-card:hover{transform:translateY(-4px);border-color:var(--acc)}
+.svc-card svg{width:56px;height:56px;color:var(--acc);flex:none}
+.svc-card h3{font-size:clamp(21px,3vw,27px);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:1.02}
+.svc-card p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--muted)}
+.svc-card .pgo{display:inline-block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.svc-grid.three{grid-template-columns:repeat(3,1fr)}
+.svc-grid.three .svc-card{flex-direction:column;gap:14px}
+
+/* plans */
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.plan{border:1px solid var(--line);border-radius:24px;padding:30px 26px;background:rgba(13,20,36,.55);display:flex;flex-direction:column;gap:0}
+.plan.hot{border-color:var(--acc);background:linear-gradient(165deg,rgba(255,184,0,.14),rgba(13,20,36,.5))}
+.plan .tag{font-size:11.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--acc)}
+.plan h3{font-size:clamp(24px,3.4vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1;margin:12px 0 6px}
+.plan .from{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.plan .from b{color:var(--ink);font-size:19px}
+.plan p{margin-top:14px;font-size:15.5px;line-height:1.55;color:#D8E3F4;flex:1}
+.plan .btn{margin-top:24px;justify-content:center}
+
+/* guarantee */
+.guarantee-big{font-size:clamp(46px,9.4vw,124px)}
+.g-seal{display:flex;align-items:center;gap:20px;margin-top:36px;flex-wrap:wrap}
+.g-seal svg{width:74px;height:74px;color:var(--acc)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:36px}
+.c-card{border:1px solid var(--line);border-radius:24px;padding:30px 28px;background:rgba(13,20,36,.55)}
+.c-card h3{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.c-card .big{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.12;letter-spacing:-.015em}
+.c-card p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--muted)}
+.c-card a.inline{color:var(--acc);font-weight:700;text-decoration:none;border-bottom:1px solid var(--line)}
+.hours{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(255,184,0,.22);font-size:16px}
+.hours:last-child{border-bottom:0}
+.hours b{font-weight:900}
+.hours span{color:var(--muted)}
+.fineprint{margin-top:26px;font-size:12.5px;line-height:1.6;color:var(--muted);max-width:62ch}
+
+/* responsive */
+@media(min-width:1021px){
+  .scene-scroll{padding-right:216px} /* content never enters the scene-index zone */
+}
+@media(max-width:1020px){
+  .index{display:none}
+  .arrows-desk{display:none}
+  .navrow{display:flex}
+  .scene-scroll{padding-bottom:calc(var(--barH) + 128px)}
+}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .disc{width:min(250px,62vw);margin-top:10px}
+  .finder-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid,.svc-grid.three{grid-template-columns:1fr}
+  .svc-feature{grid-template-columns:1fr;gap:16px}
+  .plan-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .pest-panel{padding-bottom:calc(var(--barH) + 74px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Vista Previa <b>— Computel</b></div>
+
+<header class="head">
+  <div class="brand">Impressive<span>Exterminating</span></div>
+  <div class="head-right">
+    <button id="backBtn" type="button" aria-label="Back to previous screen">← Back</button>
+    <div class="counter"><b id="curNum">01</b> / 07</div>
+  </div>
+</header>
+<div class="progress" id="progressBar"></div>
+
+<nav class="index" id="sceneIndex" aria-label="Screens"></nav>
+
+<div class="arrows-desk">
+  <button class="arrow" id="prevBtnD" type="button" aria-label="Previous screen">←</button>
+  <button class="arrow" id="nextBtnD" type="button" aria-label="Next screen">→</button>
+</div>
+
+<div class="navrow">
+  <button class="arrow" id="prevBtn" type="button" aria-label="Previous screen">←</button>
+  <div class="dots" id="dotsBox"></div>
+  <button class="arrow" id="nextBtn" type="button" aria-label="Next screen">→</button>
+</div>
+
+<main class="stage" id="stage">
+
+<!-- 1 · HERO -->
+<section class="scene" data-name="Home" data-anim="wipe">
+  <div class="scene-scroll"><div class="scene-inner">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow rise">Ontario, CA · Family-owned · Licensed &amp; insured</p>
+        <h1 class="rise">Got<br>Pests<em>?</em></h1>
+        <p class="lede rise2">Get a <b>free inspection</b> and <span class="save"><b>SAVE $50</b></span> on your first service. We hand you a <b>written plan and price</b> before any work begins — no surprises, no pressure.</p>
+        <div class="cta-row rise3">
+          <a class="btn btn-acc" href="tel:+15622469044">☎ Call (562) 246-9044</a>
+          <a class="btn btn-wa" href="https://wa.me/15622469044?text=Hi%20Impressive%20Exterminating%2C%20I%27d%20like%20a%20free%20inspection." target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+        <div class="proof rise3">
+          <span class="chip"><b>4.9★</b> 34+ Google reviews</span>
+          <span class="chip"><b>1,000+</b> homes protected</span>
+          <span class="chip"><b>30+</b> years in business</span>
+        </div>
+      </div>
+      <div class="disc-wrap rise2" aria-hidden="true">
+        <div class="disc"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 50 L50 18 L86 50"/><path d="M24 44 V82 H76 V44"/><path d="M50 82 V62"/><path d="M38 34 L50 44 L62 34" stroke-width="3"/><circle cx="72" cy="70" r="13" fill="#070B14"/><path d="M65.5 70 L70 74.5 L79 65.5"/></svg></div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
+  </div></div>
+</section>
+
+<!-- 2 · PEST FINDER -->
+<section class="scene" data-name="Pest Finder" data-anim="fade">
+  <div class="scene-scroll"><div class="scene-inner">
+    <p class="eyebrow rise">Pest Finder</p>
+    <h2 class="rise">What's bugging <em>you?</em></h2>
+    <p class="lede rise2">Tap your pest. You'll see the problem — and exactly how we fix it.</p>
+    <div class="finder-grid rise3" id="finderGrid"></div>
+  </div></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="pest-panel" id="pestPanel" role="dialog" aria-modal="true" aria-labelledby="panelName" hidden>
+    <button class="panel-close" id="panelClose" type="button" aria-label="Close">✕</button>
+    <div class="p-head"><span id="panelIcon"></span><h3 id="panelName"></h3></div>
+    <h4>The problem</h4>
+    <p id="panelWhat"></p>
+    <h4>How we fix it</h4>
+    <p id="panelFix"></p>
+    <div class="cta-row">
+      <a class="btn btn-acc" href="tel:+15622469044">☎ Call now</a>
+      <a class="btn btn-wa" id="panelWa" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · EVERYDAY INVADERS -->
+<section class="scene" data-name="Everyday Pests" data-anim="diag">
+  <div class="scene-scroll"><div class="scene-inner">
+    <p class="eyebrow rise">Services · 01</p>
+    <h2 class="rise">Everyday <em>invaders</em></h2>
+    <div class="svc-feature rise2">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 5 L52 11 V29 C52 43 44 52 32 59 C20 52 12 43 12 29 V11 Z"/><path d="M21 31 L29 39 L44 23"/></svg>
+      <div>
+        <h3>General Pest Control</h3>
+        <p>The full shield: complete inside-and-out protection against the pests Southern California homes deal with all year — inspected first, treated where pests live and breed.</p>
+      </div>
+    </div>
+    <div class="svc-grid rise3">
+      <button class="svc-card" type="button" data-fixlink="ant">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="13" r="5.5"/><circle cx="32" cy="27" r="4.5"/><ellipse cx="32" cy="46" rx="8" ry="10"/><path d="M27 26 L15 20"/><path d="M37 26 L49 20"/><path d="M27 31 L14 34"/><path d="M37 31 L50 34"/></svg>
+        <span><h3>Ant Control</h3><p>We don't chase the trail. We kill the colony behind it.</p><span class="pgo">See the fix →</span></span>
+      </button>
+      <button class="svc-card" type="button" data-fixlink="roach">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="38" rx="12" ry="16"/><path d="M32 22 V54" stroke-width="2.5"/><path d="M26 24 C22 14 15 8 8 6"/><path d="M38 24 C42 14 49 8 56 6"/><path d="M21 34 L10 29"/><path d="M43 34 L54 29"/><path d="M21 45 L11 50"/><path d="M43 45 L53 50"/></svg>
+        <span><h3>Cockroach Control</h3><p>Gone from the cracks and cabinets they hide in.</p><span class="pgo">See the fix →</span></span>
+      </button>
+      <button class="svc-card" type="button" data-fixlink="spider">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="41" r="10"/><circle cx="32" cy="27" r="5.5"/><path d="M24 34 L8 24"/><path d="M40 34 L56 24"/><path d="M22 40 L5 38"/><path d="M42 40 L59 38"/><path d="M24 47 L10 56"/><path d="M40 47 L54 56"/></svg>
+        <span><h3>Spider Control</h3><p>Webs cleared. Hiding spots treated. Widows gone.</p><span class="pgo">See the fix →</span></span>
+      </button>
+      <button class="svc-card" type="button" data-fixlink="mosquito">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 22 L44 48"/><ellipse cx="22" cy="20" rx="11" ry="5" transform="rotate(-32 22 20)"/><ellipse cx="40" cy="12" rx="9" ry="4" transform="rotate(18 40 12)"/><path d="M36 30 L52 24"/><path d="M38 38 L55 40"/><path d="M44 48 L56 56"/></svg>
+        <span><h3>Mosquito Control</h3><p>Take your yard back, evening after evening.</p><span class="pgo">See the fix →</span></span>
+      </button>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4 · SERIOUS THREATS -->
+<section class="scene" data-name="Serious Threats" data-anim="wipe">
+  <div class="scene-scroll"><div class="scene-inner">
+    <p class="eyebrow rise">Services · 02</p>
+    <h2 class="rise">The serious <em>threats</em></h2>
+    <p class="lede rise2">The three pests that damage homes, health and sleep — handled by a licensed local team, not a call center.</p>
+    <div class="svc-grid three rise3">
+      <button class="svc-card" type="button" data-fixlink="termite">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 10 C22 6 17 5 13 6"/><path d="M38 10 C42 6 47 5 51 6"/><ellipse cx="32" cy="18" rx="7" ry="6"/><ellipse cx="32" cy="33" rx="8.5" ry="7.5"/><ellipse cx="32" cy="49" rx="7" ry="6.5"/></svg>
+        <span><h3>Termite Control</h3><p>Inspection, treatment and fumigation for the pest that eats houses.</p><span class="pgo">See the fix →</span></span>
+      </button>
+      <button class="svc-card" type="button" data-fixlink="rodent">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="40" rx="17" ry="12"/><circle cx="45" cy="27" r="6"/><circle cx="45" cy="38" r="1.6" fill="currentColor"/><path d="M16 44 C6 43 3 34 8 27"/></svg>
+        <span><h3>Rodent Control</h3><p>Rats and mice removed — and the way in sealed shut.</p><span class="pgo">See the fix →</span></span>
+      </button>
+      <button class="svc-card" type="button" data-fixlink="bedbug">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="36" rx="13" ry="17"/><path d="M21 30 H43"/><path d="M20 40 H44"/><path d="M24 20 C22 15 18 12 14 11"/><path d="M40 20 C42 15 46 12 50 11"/><path d="M19 34 L9 30"/><path d="M45 34 L55 30"/><path d="M20 47 L11 52"/><path d="M44 47 L53 52"/></svg>
+        <span><h3>Bed Bug Treatment</h3><p>Found in every hiding spot. Treated at the source.</p><span class="pgo">See the fix →</span></span>
+      </button>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5 · PLANS -->
+<section class="scene" data-name="Plans" data-anim="fade">
+  <div class="scene-scroll"><div class="scene-inner">
+    <p class="eyebrow rise">Plans</p>
+    <h2 class="rise">Pick your <em>plan</em></h2>
+    <p class="lede rise2">Every plan starts with a free inspection — you know your exact cost before you commit to anything.</p>
+    <div class="plan-grid rise3">
+      <article class="plan">
+        <span class="tag">One and done</span>
+        <h3>One-Time</h3>
+        <p>Interior and exterior inspection plus one full treatment, backed by our free-return guarantee.</p>
+        <button class="btn btn-ghost" type="button" data-goto="6">Book a free inspection</button>
+      </article>
+      <article class="plan hot">
+        <span class="tag">Year-round</span>
+        <h3>PestFree365</h3>
+        <span class="from">Maintenance from <b>$45/mo</b></span>
+        <p>Protection from 25 common household pests, with regularly scheduled treatments all year long.</p>
+        <button class="btn btn-acc" type="button" data-goto="6">Book a free inspection</button>
+      </article>
+      <article class="plan">
+        <span class="tag">Most complete</span>
+        <h3>PestFree365+</h3>
+        <p>Our most complete coverage. Ask us what's included for your property.</p>
+        <button class="btn btn-ghost" type="button" data-goto="6">Book a free inspection</button>
+      </article>
+    </div>
+  </div></div>
+</section>
+
+<!-- 6 · GUARANTEE -->
+<section class="scene" data-name="Guarantee" data-anim="diag">
+  <div class="scene-scroll"><div class="scene-inner">
+    <p class="eyebrow rise">Our guarantee</p>
+    <h2 class="guarantee-big rise">Pests come back? So do we — <em>free.</em></h2>
+    <p class="lede rise2">We're a <b>family-owned local team</b>, not a call center. We inspect first, explain what we find, and only recommend what your property needs. If pests return between treatments, <b>we come back at no additional cost</b> — that's the guarantee.</p>
+    <div class="g-seal rise3">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 5 L52 11 V29 C52 43 44 52 32 59 C20 52 12 43 12 29 V11 Z"/><path d="M21 31 L29 39 L44 23"/></svg>
+      <span class="chip"><b>30+</b> years protecting Southern California</span>
+      <span class="chip"><b>Licensed</b> &amp; insured</span>
+      <span class="chip"><b>Family</b> owned &amp; operated</span>
+    </div>
+    <div class="cta-row rise3">
+      <a class="btn btn-acc" href="tel:+15622469044">☎ Call (562) 246-9044</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 7 · CONTACT -->
+<section class="scene" data-name="Contact" data-anim="fade">
+  <div class="scene-scroll"><div class="scene-inner">
+    <p class="eyebrow rise">Find us</p>
+    <h2 class="rise">Let's get your home <em>back.</em></h2>
+    <div class="contact-grid rise2">
+      <div class="c-card">
+        <h3>Visit or call</h3>
+        <p class="big">1030 N Mountain Ave, Ste 319<br>Ontario, CA 91762</p>
+        <p>Based in Ontario. Working across LA &amp; Orange County.</p>
+        <p style="margin-top:16px"><a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=Impressive+Exterminating+1030+N+Mountain+Ave+Ste+319+Ontario+CA+91762" target="_blank" rel="noopener">Get directions →</a></p>
+        <p style="margin-top:10px">Phone: <a class="inline" href="tel:+15622469044">(562) 246-9044</a></p>
+      </div>
+      <div class="c-card">
+        <h3>Hours</h3>
+        <div class="hours"><b>Mon — Fri</b><span>9:00 AM – 8:00 PM</span></div>
+        <div class="hours"><b>Saturday</b><span>9:00 AM – 3:00 PM</span></div>
+        <div class="cta-row" style="margin-top:22px">
+          <a class="btn btn-acc" href="tel:+15622469044">☎ Call now</a>
+          <a class="btn btn-wa" href="https://wa.me/15622469044?text=Hi%20Impressive%20Exterminating%2C%20I%27d%20like%20a%20free%20inspection." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <p class="fineprint rise3">Website preview prepared by Computel for Impressive Exterminating. This is a sample design — not the official Impressive Exterminating website.</p>
+  </div></div>
+</section>
+</main>
+
+<div class="contactbar">
+  <a class="call" href="tel:+15622469044">☎ Call now</a>
+  <a class="wa" href="https://wa.me/15622469044?text=Hi%20Impressive%20Exterminating%2C%20I%27d%20like%20a%20free%20inspection." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  "use strict";
+  var WA='https://wa.me/15622469044?text=';
+  var ICONS={
+    general:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5 L52 11 V29 C52 43 44 52 32 59 C20 52 12 43 12 29 V11 Z"/><path d="M21 31 L29 39 L44 23"/></svg>',
+    termite:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 10 C22 6 17 5 13 6"/><path d="M38 10 C42 6 47 5 51 6"/><ellipse cx="32" cy="18" rx="7" ry="6"/><ellipse cx="32" cy="33" rx="8.5" ry="7.5"/><ellipse cx="32" cy="49" rx="7" ry="6.5"/></svg>',
+    rodent:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="40" rx="17" ry="12"/><circle cx="45" cy="27" r="6"/><circle cx="45" cy="38" r="1.6" fill="currentColor"/><path d="M16 44 C6 43 3 34 8 27"/></svg>',
+    bedbug:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="36" rx="13" ry="17"/><path d="M21 30 H43"/><path d="M20 40 H44"/><path d="M24 20 C22 15 18 12 14 11"/><path d="M40 20 C42 15 46 12 50 11"/><path d="M19 34 L9 30"/><path d="M45 34 L55 30"/><path d="M20 47 L11 52"/><path d="M44 47 L53 52"/></svg>',
+    mosquito:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 22 L44 48"/><ellipse cx="22" cy="20" rx="11" ry="5" transform="rotate(-32 22 20)"/><ellipse cx="40" cy="12" rx="9" ry="4" transform="rotate(18 40 12)"/><path d="M36 30 L52 24"/><path d="M38 38 L55 40"/><path d="M44 48 L56 56"/></svg>',
+    ant:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="13" r="5.5"/><circle cx="32" cy="27" r="4.5"/><ellipse cx="32" cy="46" rx="8" ry="10"/><path d="M27 26 L15 20"/><path d="M37 26 L49 20"/><path d="M27 31 L14 34"/><path d="M37 31 L50 34"/></svg>',
+    roach:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="38" rx="12" ry="16"/><path d="M32 22 V54" stroke-width="2.5"/><path d="M26 24 C22 14 15 8 8 6"/><path d="M38 24 C42 14 49 8 56 6"/><path d="M21 34 L10 29"/><path d="M43 34 L54 29"/><path d="M21 45 L11 50"/><path d="M43 45 L53 50"/></svg>',
+    spider:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="41" r="10"/><circle cx="32" cy="27" r="5.5"/><path d="M24 34 L8 24"/><path d="M40 34 L56 24"/><path d="M22 40 L5 38"/><path d="M42 40 L59 38"/><path d="M24 47 L10 56"/><path d="M40 47 L54 56"/></svg>'
+  };
+  var PESTS=[
+    {key:'general',name:'General Pest',full:'General Pest Control',what:'Ants, roaches, spiders and the everyday pests that keep coming back — nesting in walls, kitchens, garages and yards.',fix:'A full interior and exterior inspection, targeted treatment where pests live and breed, and scheduled follow-up visits that keep them out for good.'},
+    {key:'termite',name:'Termites',full:'Termite Control',what:'Drywood and subterranean termites quietly eat the structure of your home. Pellets, mud tubes or swarmers are the warning signs.',fix:'A licensed termite inspection, local spot treatments, and whole-home fumigation when needed — with a written plan and price before we start.'},
+    {key:'rodent',name:'Rodents',full:'Rodent Control',what:'Roof rats and mice move into attics and walls — chewing wires and insulation, and contaminating food along the way.',fix:'We remove the rodents and seal the entry points they used to get in, so the next family can\u2019t move in behind them.'},
+    {key:'bedbug',name:'Bed Bugs',full:'Bed Bug Treatment',what:'Bed bugs hide in mattress seams and furniture by day and feed at night, spreading room to room before you ever see one.',fix:'A thorough inspection of every hiding spot, then targeted treatment that reaches the bugs — and their eggs — where they live.'},
+    {key:'mosquito',name:'Mosquitoes',full:'Mosquito Control',what:'Mosquitoes breed in standing water around your yard and turn every evening outside into a swatting contest.',fix:'We treat the breeding and resting areas around your property, so your yard becomes yours again.'},
+    {key:'ant',name:'Ants',full:'Ant Control',what:'Argentine ants pour into kitchens and pantries in endless trails. Spraying the trail never works — the colony just sends more.',fix:'We treat the colony at the source, inside and out — not just the ants you can see — so the trail stops for good.'},
+    {key:'roach',name:'Roaches',full:'Cockroach Control',what:'Roaches multiply fast in kitchens and bathrooms, hiding in cracks and cabinets and contaminating every surface they cross.',fix:'Targeted treatment in the cracks, cabinets and hiding places roaches actually live in — with follow-up until they\u2019re gone.'},
+    {key:'spider',name:'Spiders',full:'Spider Control',what:'Black widows and web-builders settle into garages, patios, woodpiles and storage areas — usually right where you reach.',fix:'We clear the webs and treat the hiding spots spiders love, inside and around your home.'}
+  ];
+  var PEST_BY_KEY={}; PESTS.forEach(function(p){PEST_BY_KEY[p.key]=p;});
+
+  /* marquee */
+  var words=['Ants','Termites','Rodents','Bed Bugs','Mosquitoes','Roaches','Spiders','General Pest'];
+  var half=words.map(function(w){return '<span>'+w+'</span><i>✦</i>';}).join('');
+  document.getElementById('mqTrack').innerHTML=half+half;
+
+  /* finder grid */
+  var grid=document.getElementById('finderGrid');
+  PESTS.forEach(function(p){
+    var b=document.createElement('button');
+    b.type='button'; b.className='pest-chip'; b.setAttribute('data-pest',p.key);
+    b.setAttribute('aria-label','See the fix for '+p.full);
+    b.innerHTML=ICONS[p.key]+'<span class="pname">'+p.name+'</span><span class="pgo">See the fix →</span>';
+    b.addEventListener('click',function(){openPest(p.key);});
+    grid.appendChild(b);
+  });
+
+  /* scenes + navigation (hardened pattern) */
+  var scenes=Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var total=scenes.length, current=0;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var curNum=document.getElementById('curNum');
+  var progress=document.getElementById('progressBar');
+  var backBtn=document.getElementById('backBtn');
+  var indexBox=document.getElementById('sceneIndex');
+  var dotsBox=document.getElementById('dotsBox');
+  var indexBtns=scenes.map(function(s,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.innerHTML='<span>'+s.getAttribute('data-name')+'</span><span class="dot"></span>';
+    b.setAttribute('aria-label','Go to '+s.getAttribute('data-name'));
+    b.addEventListener('click',function(){go(i);});
+    indexBox.appendChild(b); return b;
+  });
+  var dotBtns=scenes.map(function(s,i){
+    var b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label','Go to '+s.getAttribute('data-name'));
+    b.addEventListener('click',function(){go(i);});
+    dotsBox.appendChild(b); return b;
+  });
+
+  var stack=[0], historyOk=false;
+  try{history.replaceState({imp:0},'');historyOk=true;}catch(e){historyOk=false;}
+
+  function chrome(){
+    curNum.textContent=String(current+1).padStart(2,'0');
+    progress.style.width=((current+1)/total*100)+'%';
+    indexBtns.forEach(function(b,i){b.setAttribute('aria-current',i===current?'true':'false');});
+    dotBtns.forEach(function(b,i){b.setAttribute('aria-current',i===current?'true':'false');});
+    backBtn.classList.toggle('show',stack.length>1);
+  }
+  function show(i){
+    if(i===current&&scenes[i].classList.contains('active')){chrome();return;}
+    scenes.forEach(function(s,j){s.classList.remove('active','enter-wipe','enter-diag','enter-fade');});
+    closePanel();
+    var next=scenes[i];
+    next.classList.add('active');
+    var sc=next.querySelector('.scene-scroll'); if(sc)sc.scrollTop=0;
+    if(!reduced){
+      void next.offsetWidth;
+      next.classList.add('enter-'+(next.getAttribute('data-anim')||'fade'));
+    }
+    current=i; chrome();
+  }
+  function go(i){
+    i=((i%total)+total)%total;
+    if(i===current)return;
+    stack.push(i); show(i);
+    if(historyOk){try{history.pushState({imp:i},'');}catch(e){historyOk=false;}}
+  }
+  function stepBack(){
+    if(stack.length<=1)return false;
+    stack.pop(); show(stack[stack.length-1]); return true;
+  }
+  function back(){
+    if(panelOpen){closePanel();return true;}
+    if(stack.length<=1)return false;
+    if(historyOk){history.back();}
+    else{stepBack();}
+    return true;
+  }
+  window.addEventListener('popstate',function(e){
+    var idx=(e.state&&typeof e.state.imp==='number')?e.state.imp:null;
+    if(idx===null){stepBack();return;}
+    var pos=stack.lastIndexOf(idx);
+    if(pos>=0){stack.length=pos+1;show(idx);}
+    else if(idx!==current){stack.push(idx);show(idx);}
+    else{chrome();}
+  });
+  backBtn.addEventListener('click',back);
+  ['prevBtn','prevBtnD'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){go(current-1);});});
+  ['nextBtn','nextBtnD'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){go(current+1);});});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closePanel();return;}
+    if(panelOpen)return;
+    if(e.key==='ArrowRight'){go(current+1);}
+    else if(e.key==='ArrowLeft'){back();}
+  });
+  /* swipe */
+  var tx=null,ty=null;
+  document.addEventListener('touchstart',function(e){if(e.touches.length===1){tx=e.touches[0].clientX;ty=e.touches[0].clientY;}},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null||panelOpen)return;
+    var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>64&&Math.abs(dx)>Math.abs(dy)*1.6){ if(dx<0)go(current+1); else back(); }
+    tx=null;
+  },{passive:true});
+
+  /* pest panel */
+  var panel=document.getElementById('pestPanel'), scrim=document.getElementById('scrim'), panelOpen=false;
+  var pIcon=document.getElementById('panelIcon'), pName=document.getElementById('panelName'),
+      pWhat=document.getElementById('panelWhat'), pFix=document.getElementById('panelFix'),
+      pWa=document.getElementById('panelWa');
+  function openPest(key){
+    var p=PEST_BY_KEY[key]; if(!p)return;
+    pIcon.innerHTML=ICONS[p.key];
+    pName.textContent=p.full;
+    pWhat.textContent=p.what;
+    pFix.textContent=p.fix;
+    pWa.href=WA+encodeURIComponent('Hi Impressive Exterminating, I have a problem with '+p.name.toLowerCase()+'. Can I get a free inspection?');
+    panel.hidden=false;
+    void panel.offsetWidth;
+    panel.classList.add('open'); scrim.classList.add('open');
+    document.body.classList.add('panel-open'); panelOpen=true;
+  }
+  function closePanel(){
+    if(panel.hidden)return;
+    panel.classList.remove('open'); scrim.classList.remove('open');
+    document.body.classList.remove('panel-open'); panelOpen=false;
+    setTimeout(function(){if(!panelOpen)panel.hidden=true;},560);
+  }
+  document.getElementById('panelClose').addEventListener('click',closePanel);
+  scrim.addEventListener('click',closePanel);
+
+  /* service cards: deep-link into the finder */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-fixlink]'),function(el){
+    el.addEventListener('click',function(){
+      var key=el.getAttribute('data-fixlink');
+      go(1);
+      setTimeout(function(){openPest(key);},reduced?60:420);
+    });
+  });
+  /* generic scene jumps (plan CTAs) */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'),function(el){
+    el.addEventListener('click',function(){go(parseInt(el.getAttribute('data-goto'),10));});
+  });
+
+  scenes[0].classList.add('active');
+  chrome();
+})();
+</script>
+</body>
+</html>
