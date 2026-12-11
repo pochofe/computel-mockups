@@ -823,15 +823,36 @@ form.quote-form .btn{width:100%;justify-content:center;margin-top:16px;padding:1
     if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTo(current - 1); }
   });
 
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting) {
-        en.target.classList.add("in");
-        setCurrent(scenes.indexOf(en.target));
-      }
-    });
-  }, { threshold: 0.45 });
-  scenes.forEach(function(sc){ io.observe(sc); });
+  /* Reveal per element, not per scene: a scene can be far taller than the
+     viewport (the Heat Lab scene is ~1800px on a phone), so a scene-level
+     visibility threshold may never be reached and every .rv in the scene
+     would stay at opacity:0 — a full-screen void. Each element reveals its
+     scene the moment the element itself enters the viewport. The positive
+     bottom rootMargin pre-triggers the reveal just before entry, so no
+     element is ever sitting visible-but-unrevealed inside the viewport. */
+  if ("IntersectionObserver" in window) {
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var sc = en.target.closest(".scene");
+          if (sc) sc.classList.add("in");
+          revealIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px 12% 0px" });
+    document.querySelectorAll(".rv, .wsplit").forEach(function(el){ revealIO.observe(el); });
+
+    /* Current scene = whichever scene crosses the viewport's middle band.
+       Works for scenes of any height, unlike a visibility-ratio threshold. */
+    var curIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) setCurrent(scenes.indexOf(en.target));
+      });
+    }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
+    scenes.forEach(function(sc){ curIO.observe(sc); });
+  } else {
+    scenes.forEach(function(sc){ sc.classList.add("in"); });
+  }
   setCurrent(0);
 
   /* ================= THE HEAT LAB ================= */
