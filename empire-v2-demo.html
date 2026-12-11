@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Empire Window Tint — Riverside, CA | Feel the Film Before You Buy It</title>
+<meta name="description" content="Empire Window Tint in Riverside, CA. Try the Heat Lab: feel how Carbon Ceramic and Standard film change your cabin temperature before you buy. Auto tint, home & commercial tint, auto glass, audio & GPS. 4.9 stars, 90+ reviews. ¡Hablamos español!">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0D10;
+  --bg2:#0F1319;
+  --panel:#141A21;
+  --panel2:#1B232E;
+  --ink:#F2F5F7;
+  --muted:#A9B6C0;
+  --accent:#FF5A1F;
+  --accent2:#FFB03A;
+  --accent-soft:rgba(255,90,31,.14);
+  --accent-ink:#2A0E02;
+  --cool:#63C7FF;
+  --cool-soft:rgba(99,199,255,.13);
+  --wa:#25D366;
+  --line:rgba(242,245,247,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease2:cubic-bezier(.65,.05,0,1);
+  --font-d:'Anton','Arial Narrow',Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{background:var(--bg)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- fixed chrome ---------- */
+.previewbar{
+  position:fixed;inset:0 0 auto 0;z-index:60;height:46px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 14px;background:rgba(11,13,16,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  font-size:11px;letter-spacing:.22em;font-weight:700;text-transform:uppercase;
+}
+.previewbar .brand{color:var(--muted);white-space:nowrap}
+.previewbar .brand b{color:var(--ink)}
+.topactions{display:flex;gap:8px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;
+  font:inherit;font-weight:800;text-decoration:none;border-radius:999px;
+  padding:12px 22px;font-size:15px;line-height:1;letter-spacing:.01em;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;
+  will-change:transform;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:scale(.97)}
+.btn-call{background:linear-gradient(120deg,var(--accent2),var(--accent));color:var(--accent-ink)}
+.btn-call:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 30px rgba(255,90,31,.35)}
+.btn-wa{background:var(--wa);color:#06280F}
+.btn-wa:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 30px rgba(37,211,102,.32)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-sm{padding:8px 14px;font-size:12.5px}
+.progress{
+  position:fixed;top:46px;left:0;height:3px;width:100%;z-index:59;
+  background:rgba(242,245,247,.08);
+}
+.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+.counter{
+  position:fixed;left:16px;bottom:18px;z-index:58;font-weight:900;letter-spacing:.14em;
+  font-size:13px;color:var(--muted);background:#10141A;padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+}
+.counter b{color:var(--ink)}
+.counter,.arrows{transition:opacity .4s var(--ease)}
+body.lab-on .counter,body.lab-on .arrows{opacity:0;pointer-events:none}
+.arrows{position:fixed;right:16px;bottom:16px;z-index:58;display:flex;gap:8px}
+.arrows button{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+  background:rgba(20,26,33,.92);color:var(--ink);font-size:19px;line-height:1;
+  display:flex;align-items:center;justify-content:center;transition:all .3s var(--ease);
+}
+.arrows button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.dots{
+  position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:58;
+  display:none;flex-direction:column;gap:14px;align-items:flex-end;
+}
+.dots button{
+  display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;font:inherit;
+  color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+}
+.dots .dotlbl{opacity:0;transform:translateX(6px);transition:all .35s var(--ease)}
+.dots button:hover .dotlbl,.dots button.on .dotlbl{opacity:1;transform:none}
+.dots .pip{width:9px;height:9px;border-radius:50%;background:rgba(242,245,247,.25);flex:none;transition:all .35s var(--ease)}
+.dots button.on{color:var(--ink)}
+.dots button.on .pip{background:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.mobilebar{
+  position:fixed;inset:auto 0 0 0;z-index:60;display:none;gap:10px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(11,13,16,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+}
+.mobilebar .btn{flex:1;justify-content:center;padding:14px 10px}
+
+/* ---------- scenes ---------- */
+.scene{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:96px 20px 92px;overflow:hidden;
+}
+.scene::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,90,31,.06) 48%,rgba(99,199,255,.05) 55%,transparent 72%);
+  transform:translateX(-70%);opacity:0;
+}
+.js .scene.in::before{transform:translateX(70%);opacity:1;transition:transform 1.4s var(--ease2),opacity .5s}
+.wrap{width:100%;max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--accent);
+}
+.kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+h1,h2{font-family:var(--font-d);font-weight:400;letter-spacing:.01em;line-height:.98;text-transform:uppercase}
+.h-giant{font-size:clamp(3.1rem,12.5vw,9.2rem)}
+.h-big{font-size:clamp(2.4rem,7.2vw,5.2rem)}
+.h-big .thin,h1 .thin{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.h-big .acc,h1 .acc{background:linear-gradient(100deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.5;color:var(--muted);max-width:34em;margin-top:18px}
+.lede b{color:var(--ink)}
+.micro{font-size:12px;color:var(--muted);line-height:1.5;opacity:.88}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(20,26,33,.72);font-size:13.5px;font-weight:700;
+}
+.chip .star{color:var(--accent2)}
+.chip.offer{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.chip.offer b{color:var(--accent2)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.scene-num{
+  position:absolute;top:70px;right:16px;z-index:1;font-family:var(--font-d);font-weight:400;font-size:clamp(4rem,14vw,10rem);
+  line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,245,247,.09);pointer-events:none;user-select:none;
+}
+
+/* reveals */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+.js .scene.in .rv{opacity:1;transform:none}
+.js .wsplit .w{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .scene.in .wsplit .w{opacity:1;transform:none}
+
+/* marquee */
+.marquee{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;overflow:hidden;white-space:nowrap;
+  border-top:1px solid var(--line);padding:13px 0;background:rgba(11,13,16,.55);
+  font-weight:900;letter-spacing:.3em;font-size:12px;text-transform:uppercase;color:var(--muted);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.marquee .track{display:inline-block;animation:mq 30s linear infinite}
+.marquee b{color:var(--accent);font-weight:900}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* hero visual */
+.hero-visual{margin-top:34px;position:relative}
+.hero-visual svg{width:100%;height:auto;display:block}
+.hero-visual img.hero-photo{width:100%;height:clamp(300px,52vw,500px);object-fit:cover;object-position:50% 64%;display:block;border-radius:18px;border:1px solid var(--line)}
+.glink{color:var(--accent2);font-weight:800;font-size:14.5px;text-decoration:none;border-bottom:1px solid rgba(255,176,58,.45);padding-bottom:2px}
+.glink:hover{color:var(--accent);border-color:var(--accent)}
+.zoom{animation:zoom 14s var(--ease) infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero-visual .tag{
+  position:absolute;left:10px;top:10px;font-size:11px;color:rgba(242,245,247,.85);letter-spacing:.06em;
+  background:rgba(11,13,16,.55);padding:4px 9px;border-radius:999px;
+}
+.heatray{stroke-dasharray:7 9;animation:rayflow 1.1s linear infinite}
+@keyframes rayflow{to{stroke-dashoffset:-16}}
+.shimmer{animation:shim 2.6s ease-in-out infinite alternate}
+@keyframes shim{from{opacity:.12;transform:translateY(0)}to{opacity:.5;transform:translateY(-5px)}}
+.sunpulse{animation:pulse 3.4s ease-in-out infinite alternate;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+/* cards */
+.cards{display:grid;gap:14px;margin-top:30px}
+.card{
+  background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  border-radius:20px;padding:26px 24px;position:relative;overflow:hidden;
+  transition:transform .45s var(--ease),border-color .45s var(--ease);
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,90,31,.55)}
+.card .icn{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.card .icn svg{width:28px;height:28px;stroke:var(--accent)}
+.card h3{font-family:var(--font-d);font-size:clamp(1.3rem,2.6vw,1.65rem);font-weight:400;letter-spacing:.02em;line-height:1.08;text-transform:uppercase}
+.card p{color:var(--muted);line-height:1.55;margin-top:9px;font-size:15.5px}
+.card .flag{
+  position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-ink);background:linear-gradient(120deg,var(--accent2),var(--accent));padding:5px 10px;border-radius:999px;
+}
+.card .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.card .specs span{font-size:12px;font-weight:800;letter-spacing:.05em;padding:6px 11px;border-radius:999px;background:rgba(11,13,16,.55);border:1px solid var(--line);color:var(--ink)}
+.card .specs span b{color:var(--accent2)}
+
+/* ---------- HEAT LAB ---------- */
+.lab{
+  margin-top:30px;background:linear-gradient(165deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:24px;padding:22px 20px 22px;position:relative;overflow:hidden;
+}
+.lab::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cool),var(--accent2),var(--accent))}
+.lab .stage{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(rgba(11,13,16,.60),rgba(11,13,16,.85)),url("https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1400&auto=format&fit=crop") center 58%/cover,#14100C}
+.lab .stage svg text{font-family:var(--font-d);font-weight:400}
+.lab .stage svg{width:100%;height:auto;display:block}
+.lab .stage .tag{position:absolute;left:10px;bottom:10px;font-size:11px;color:rgba(242,245,247,.85);letter-spacing:.06em;background:rgba(11,13,16,.55);padding:4px 9px;border-radius:999px;z-index:3}
+.lab-grid{display:grid;gap:20px;margin-top:20px}
+.ctl-label{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{
+  flex:1 1 120px;cursor:pointer;font:inherit;border-radius:14px;padding:12px 8px 10px;
+  background:rgba(242,245,247,.05);border:1px solid var(--line);color:var(--ink);
+  font-weight:900;font-size:15.5px;line-height:1.15;transition:all .3s var(--ease);
+}
+.seg button small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.seg button:hover{border-color:var(--accent)}
+.seg button.on{background:linear-gradient(120deg,var(--accent2),var(--accent));color:var(--accent-ink);border-color:transparent}
+.seg button.on small{color:rgba(42,14,2,.75)}
+.shade-btns{display:flex;flex-wrap:wrap;gap:9px}
+.shade-btns button{
+  flex:1 1 82px;cursor:pointer;font:inherit;border-radius:14px;padding:12px 6px 10px;
+  background:rgba(242,245,247,.05);border:1px solid var(--line);color:var(--ink);
+  font-weight:900;font-size:18px;line-height:1;transition:all .3s var(--ease);
+}
+.shade-btns button small{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.shade-btns button:hover{border-color:var(--accent)}
+.shade-btns button.on{background:var(--ink);color:#0B0D10;border-color:var(--ink)}
+.shade-btns button.on small{color:#3D4750}
+.sunrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sunrow .sun-icn{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#FFD98A,var(--accent2) 60%,var(--accent));box-shadow:0 0 18px rgba(255,150,50,.55)}
+input[type=range].sun{
+  -webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:99px;cursor:pointer;
+  background:linear-gradient(90deg,#274B63,var(--accent2),var(--accent));outline-offset:4px;
+}
+input[type=range].sun::-webkit-slider-thumb{
+  -webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--accent);
+  box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:grab;
+}
+input[type=range].sun::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:grab}
+.btn-midday{
+  flex:none;cursor:pointer;font:inherit;font-weight:900;font-size:13px;letter-spacing:.04em;
+  border-radius:999px;padding:11px 16px;border:1px solid var(--accent);color:var(--accent2);
+  background:var(--accent-soft);transition:all .3s var(--ease);
+}
+.btn-midday:hover,.btn-midday.on{background:linear-gradient(120deg,var(--accent2),var(--accent));color:var(--accent-ink)}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{background:rgba(11,13,16,.55);border:1px solid var(--line);border-radius:16px;padding:15px 14px 13px;min-width:0}
+.stat .k{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font-family:var(--font-d);font-size:clamp(1.7rem,5.4vw,2.6rem);font-weight:400;letter-spacing:.01em;line-height:1.05;margin-top:5px;font-variant-numeric:tabular-nums}
+.stat .v small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:.42em;font-weight:800;color:var(--muted);letter-spacing:0}
+.stat .bar{height:7px;border-radius:99px;background:rgba(242,245,247,.1);margin-top:10px;overflow:hidden}
+.stat .bar i{display:block;height:100%;border-radius:99px;transition:width .7s var(--ease)}
+#barIR i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+#barUV i{background:linear-gradient(90deg,#3E9BFF,var(--cool))}
+.stat .sub{font-size:11.5px;color:var(--muted);margin-top:7px;line-height:1.4}
+.verdict{margin-top:18px;font-size:16.5px;line-height:1.55;min-height:3.1em}
+.verdict b{color:var(--accent2)}
+.legalchip{
+  display:none;margin-top:12px;align-items:flex-start;gap:10px;border-radius:14px;padding:12px 14px;
+  font-size:14px;line-height:1.5;font-weight:600;
+}
+.legalchip.show{display:flex}
+.legalchip.ok{background:var(--cool-soft);border:1px solid rgba(99,199,255,.45);color:var(--ink)}
+.legalchip.warn{background:var(--accent-soft);border:1px solid rgba(255,90,31,.55);color:var(--ink)}
+.legalchip .ic{flex:none;font-weight:900}
+.legalchip.ok .ic{color:var(--cool)}
+.legalchip.warn .ic{color:var(--accent2)}
+.lab .cta-row{margin-top:20px}
+.lab .micro{margin-top:14px}
+
+/* split scene */
+.split{display:grid;gap:26px;align-items:center}
+.visual{border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
+.visual svg{width:100%;height:auto;display:block}
+.visual .tag{position:absolute;left:12px;bottom:10px;font-size:11px;color:rgba(242,245,247,.75);letter-spacing:.06em;background:rgba(11,13,16,.55);padding:4px 9px;border-radius:999px}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45;color:var(--muted)}
+.ticks li b{color:var(--ink)}
+.ticks .tk{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-top:1px}
+
+/* reviews */
+.bigscore{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.bigscore .num{font-family:var(--font-d);font-size:clamp(5.2rem,17vw,11rem);font-weight:400;line-height:.85;letter-spacing:0}
+.bigscore .stars{font-size:clamp(1.7rem,5vw,2.6rem);color:var(--accent2);letter-spacing:.12em;line-height:1}
+.bigscore .of{color:var(--muted);font-weight:700;margin-top:8px;font-size:15px}
+.quote{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px}
+.quote p{font-size:17.5px;line-height:1.55;font-weight:600}
+.quote .who{margin-top:14px;color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.quote .st{color:var(--accent2);letter-spacing:.2em;font-size:13px}
+
+/* contact / form */
+.contact-grid{display:grid;gap:16px;margin-top:28px}
+.info-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px}
+.info-card h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.info-card .big{font-size:clamp(1.5rem,4.6vw,2.2rem);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.info-card p{color:var(--muted);line-height:1.55;margin-top:6px;font-size:15.5px}
+.info-card a.tel{color:var(--ink);text-decoration:none}
+.info-card a.tel:hover{color:var(--accent)}
+form.quote-form{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px}
+form.quote-form h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.f-row{display:grid;gap:12px}
+label.fl{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+label.fl input,label.fl select{
+  display:block;width:100%;margin-top:7px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);
+  background:rgba(11,13,16,.6);border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  text-transform:none;letter-spacing:0;appearance:none;
+}
+label.fl select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+label.fl input:focus,label.fl select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+form.quote-form .btn{width:100%;justify-content:center;margin-top:16px;padding:16px}
+.foot-note{margin-top:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+
+@media (min-width:761px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1.05fr .95fr}
+  .scene{padding-left:34px;padding-right:34px}
+  .lab-grid{grid-template-columns:1fr 1fr 1fr;align-items:start}
+}
+@media (min-width:1024px){
+  .contact-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .f-row{grid-template-columns:1fr 1fr}
+}
+.contact-grid>*,.f-row>*,.cards>*,.lab-grid>*,.readouts>*{min-width:0}
+@media (max-width:1100px){.dots{display:none!important}
+  .lab-grid{grid-template-columns:1fr 1fr}
+  .lab-grid > div:nth-child(3){grid-column:1/-1}
+}
+@media (min-width:1101px){.dots{display:flex}}
+@media (max-width:760px){
+  .mobilebar{display:flex}
+  .arrows{display:none}
+  .counter{display:none}
+  .lab-grid{grid-template-columns:1fr}
+  .lab-grid > div:nth-child(3){grid-column:auto}
+  .scene{padding:84px 16px 112px}
+  .previewbar .topactions{display:none}
+  .scene-num{top:102px;right:8px;font-size:3.6rem}
+  .readouts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .stat{padding:12px 10px 11px}
+  .stat .sub{display:none}
+  .lab{padding:18px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .rv,.js .wsplit .w{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="previewbar">
+  <span class="brand">VISTA PREVIA — <b>Computel</b></span>
+  <span class="topactions">
+    <a class="btn btn-call btn-sm" href="tel:+19514985063">Call (951) 498-5063</a>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">WhatsApp</a>
+  </span>
+</header>
+<div class="progress" aria-hidden="true"><i id="progFill"></i></div>
+
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+<div class="counter" aria-hidden="true"><b id="curNum">01</b> / 07</div>
+<div class="arrows">
+  <button id="prevBtn" type="button" aria-label="Previous scene">&#8592;</button>
+  <button id="nextBtn" type="button" aria-label="Next scene">&#8594;</button>
+</div>
+
+<div class="mobilebar">
+  <a class="btn btn-call" href="tel:+19514985063">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Call
+  </a>
+  <a class="btn btn-wa" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<main>
+<!-- ============ SCENE 1 · COVER ============ -->
+<section class="scene" data-name="Cover">
+  <span class="scene-num" aria-hidden="true">01</span>
+  <div class="wrap">
+    <span class="kicker rv">Riverside, CA · Cars · Homes · Businesses</span>
+    <h1 class="h-giant wsplit" style="margin-top:14px">Empire Window Tint</h1>
+    <p class="lede rv d1">Don't just pick a shade — <b>feel what the film does</b> before you buy it. Scroll down and run the Heat Lab: your film, your shade, Riverside sun.</p>
+    <div class="chips rv d2">
+      <span class="chip"><span class="star">★★★★★</span> 4.9 · 90+ reviews</span>
+      <span class="chip offer"><span>Special: <b>$15 OFF</b> on purchases of $180 or more — mention this site</span></span>
+      <span class="chip">¡Hablamos español!</span>
+      <span class="chip">Family owned</span>
+    </div>
+    <div class="cta-row rv d3">
+      <a class="btn btn-call" href="tel:+19514985063">Call (951) 498-5063</a>
+      <a class="btn btn-wa" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Get a quote on WhatsApp</a>
+    </div>
+    <div class="hero-visual rv d4">
+      <img class="zoom hero-photo" src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=1600&auto=format&fit=crop" alt="Black coupe with dark tinted windows in the late-day sun" fetchpriority="high">
+      <span class="tag">Stock photo · not the shop's own car</span>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><span class="track" id="mqTrack">Auto Tint <b>•</b> The Heat Lab <b>•</b> Home Tint <b>•</b> Commercial Tint <b>•</b> Auto Glass <b>•</b> Car Audio <b>•</b> GPS <b>•</b> ¡Hablamos Español! <b>•</b> 4.9★ Rated <b>•</b>&nbsp;</span></div>
+</section>
+
+<!-- ============ SCENE 2 · THE HEAT LAB ============ -->
+<section class="scene" data-name="The Heat Lab">
+  <span class="scene-num" aria-hidden="true">02</span>
+  <div class="wrap">
+    <span class="kicker rv">The Heat Lab · Try It Yourself</span>
+    <h2 class="h-big rv d1" style="margin-top:14px">Feel the film<br><span class="acc">before you buy it.</span></h2>
+    <p class="lede rv d2">Every shop shows you how tint <i>looks</i>. This shows you how it <b>feels</b>. Pick a film, pick a shade, crank up the Riverside sun — and watch your cabin temperature.</p>
+    <div class="lab rv d3">
+      <div class="stage">
+        <svg viewBox="0 0 920 400" role="img" aria-label="Animated car cabin heat simulator">
+          <defs>
+            <radialGradient id="sunL" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FFD98A"/><stop offset=".55" stop-color="#FF8A2A"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="glassL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#CFE9FA"/><stop offset="1" stop-color="#5E8DB4"/>
+            </linearGradient>
+            <linearGradient id="bodyL" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2B333E"/><stop offset=".5" stop-color="#171C23"/><stop offset="1" stop-color="#0C0F13"/>
+            </linearGradient>
+            <clipPath id="glassClipL"><path d="M290 186 C336 160 396 150 458 150 C540 150 606 162 656 188 C684 202 704 216 716 228 L296 228 C284 214 282 198 290 186 Z"/></clipPath>
+          </defs>
+          <g id="labSun">
+            <circle class="sunpulse" cx="772" cy="76" r="104" fill="url(#sunL)" opacity=".7"/>
+            <circle cx="772" cy="76" r="38" fill="#FFB03A"/>
+          </g>
+          <g id="inRays" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round" opacity=".85">
+            <line class="heatray" x1="716" y1="112" x2="652" y2="156"/>
+            <line class="heatray" x1="762" y1="122" x2="742" y2="164" style="animation-delay:.25s"/>
+            <line class="heatray" x1="812" y1="110" x2="852" y2="150" style="animation-delay:.5s"/>
+            <line class="heatray" x1="676" y1="92" x2="596" y2="140" style="animation-delay:.75s"/>
+          </g>
+          <g id="deflect" stroke="#63C7FF" stroke-width="4" stroke-linecap="round" opacity=".55">
+            <line x1="652" y1="156" x2="618" y2="120"/>
+            <line x1="742" y1="164" x2="742" y2="118"/>
+            <line x1="852" y1="150" x2="884" y2="116"/>
+          </g>
+          <rect x="0" y="318" width="920" height="82" fill="#07090C"/>
+          <g transform="translate(0,14)">
+            <path fill="url(#bodyL)" stroke="rgba(242,245,247,.22)" stroke-width="2" d="M30 298 C28 272 50 260 104 250 C168 238 214 208 268 182 C318 158 372 146 452 144 C540 142 612 152 676 176 C742 200 786 236 838 252 C874 262 892 274 890 292 C889 304 878 310 858 311 L806 312 A52 52 0 0 0 702 312 L262 312 A52 52 0 0 0 158 312 L56 311 C40 310 31 307 30 298 Z"/>
+            <path fill="url(#glassL)" d="M290 186 C336 160 396 150 458 150 C540 150 606 162 656 188 C684 202 704 216 716 228 L296 228 C284 214 282 198 290 186 Z"/>
+            <path id="cabinGlow" fill="#FF7A1F" opacity=".38" d="M290 186 C336 160 396 150 458 150 C540 150 606 162 656 188 C684 202 704 216 716 228 L296 228 C284 214 282 198 290 186 Z"/>
+            <g clip-path="url(#glassClipL)" fill="#0A0E13" opacity=".8">
+              <rect x="356" y="196" width="52" height="34" rx="9"/>
+              <rect x="560" y="196" width="52" height="34" rx="9"/>
+            </g>
+            <path id="tintLayer" fill="#04060A" opacity=".62" d="M290 186 C336 160 396 150 458 150 C540 150 606 162 656 188 C684 202 704 216 716 228 L296 228 C284 214 282 198 290 186 Z"/>
+            <g clip-path="url(#glassClipL)"><polygon points="330,140 430,140 350,235 285,235" fill="#FFFFFF" opacity=".14"/></g>
+            <path fill="#12161C" d="M492 149 L508 149 L512 229 L494 229 Z"/>
+            <circle cx="210" cy="312" r="47" fill="#06080A" stroke="#2E3742" stroke-width="3"/>
+            <circle cx="754" cy="312" r="47" fill="#06080A" stroke="#2E3742" stroke-width="3"/>
+            <circle cx="210" cy="312" r="23" fill="#1A212B" stroke="#FF5A1F" stroke-width="2.5"/>
+            <circle cx="754" cy="312" r="23" fill="#1A212B" stroke="#FF5A1F" stroke-width="2.5"/>
+          </g>
+          <text id="vltLabel" x="46" y="72" fill="#F2F5F7" font-size="44" font-weight="900" letter-spacing="-1">35%</text>
+          <text x="46" y="100" fill="#A9B6C0" font-size="15" font-weight="700" letter-spacing="2">LIGHT THROUGH THE GLASS</text>
+          <text id="sunLabel" x="46" y="140" fill="#FFB03A" font-size="19" font-weight="900" letter-spacing=".5">RIVERSIDE MIDDAY · OUTSIDE ≈102°F</text>
+        </svg>
+        <span class="tag">Illustrative imagery</span>
+      </div>
+
+      <div class="lab-grid">
+        <div>
+          <p class="ctl-label">1 · Your film</p>
+          <div class="seg" role="group" aria-label="Choose a film">
+            <button type="button" data-film="none">No film<small>Bare glass</small></button>
+            <button type="button" data-film="standard">Standard<small>The classic</small></button>
+            <button type="button" data-film="ceramic" class="on">Carbon Ceramic<small>Top performer</small></button>
+          </div>
+        </div>
+        <div>
+          <p class="ctl-label">2 · Your shade</p>
+          <div class="shade-btns" role="group" aria-label="Choose a tint shade">
+            <button type="button" data-vlt="70" data-op=".22">70%<small>Lightest</small></button>
+            <button type="button" data-vlt="50" data-op=".42">50%<small>Light</small></button>
+            <button type="button" data-vlt="35" data-op=".62" class="on">35%<small>Balanced</small></button>
+            <button type="button" data-vlt="20" data-op=".8">20%<small>Dark</small></button>
+            <button type="button" data-vlt="5" data-op=".95">5%<small>Limo</small></button>
+          </div>
+        </div>
+        <div>
+          <p class="ctl-label">3 · The sun</p>
+          <div class="sunrow">
+            <span class="sun-icn" aria-hidden="true"></span>
+            <input type="range" class="sun" id="sunRange" min="0" max="100" value="100" step="1" aria-label="Sun intensity">
+            <button type="button" class="btn-midday on" id="middayBtn">Midday 102°</button>
+          </div>
+          <p class="micro" style="margin-top:10px">Drag the sun from a mild morning to a parked-at-noon Riverside summer day.</p>
+        </div>
+      </div>
+
+      <div class="readouts">
+        <div class="stat">
+          <p class="k">Cabin temp · parked in the sun</p>
+          <p class="v"><span id="cabinVal">98</span><small> °F est.</small></p>
+          <p class="sub" id="cabinSub">About 34°F cooler than bare glass at the same sun.</p>
+        </div>
+        <div class="stat">
+          <p class="k">Infrared heat blocked</p>
+          <p class="v"><span id="irVal">≈85</span><small> %</small></p>
+          <div class="bar" id="barIR"><i id="barIRFill" style="width:85%"></i></div>
+          <p class="sub">The invisible heat you feel on your skin.</p>
+        </div>
+        <div class="stat">
+          <p class="k">UV rays blocked</p>
+          <p class="v"><span id="uvVal">99</span><small> %</small></p>
+          <div class="bar" id="barUV"><i id="barUVFill" style="width:99%"></i></div>
+          <p class="sub">The rays that fade seats — and burn skin.</p>
+        </div>
+      </div>
+
+      <p class="verdict" id="verdict"><b>Carbon Ceramic at 35%</b> turns a 132°F parked cabin into about <b>98°F</b> at midday — that's the difference film makes, and no shade chart can show you this.</p>
+      <div class="legalchip ok" id="legalChip"><span class="ic">✓</span><span id="legalTxt"><b>California check:</b> at 35%, plan on this shade for your rear windows — California requires front side windows to let at least 70% of light through (glass + film combined). Empire sets up the legal split for you: legal fronts, darker rears.</span></div>
+
+      <div class="cta-row">
+        <a class="btn btn-wa" id="labWa" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%20tried%20the%20Heat%20Lab%20on%20your%20site.%20My%20pick%3A%20Carbon%20Ceramic%20film%2C%2035%25%20shade.%20At%20Riverside%20midday%20sun%20it%20estimated%20my%20parked%20cabin%20at%20about%2098%C2%B0F%20(vs%20about%20132%C2%B0F%20with%20no%20film).%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Send my build to Empire on WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+19514985063">Call the shop</a>
+      </div>
+      <p class="micro">Honest note: this is an illustrative simulation built on typical published ranges for each film type (carbon ceramic blocks up to ~85% of infrared heat and up to 99% of UV; standard film far less infrared) — not a measurement of a specific product. Your car's real numbers depend on its glass and the exact film; Empire will confirm the specs for your car in the shop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 3 · THE FILMS ============ -->
+<section class="scene" data-name="The Films">
+  <span class="scene-num" aria-hidden="true">03</span>
+  <div class="wrap">
+    <span class="kicker rv">Automotive Window Tinting</span>
+    <h2 class="h-big rv d1" style="margin-top:14px">Two films.<br><span class="thin">One honest winner.</span></h2>
+    <p class="lede rv d2">You just felt the difference in the Heat Lab. Here's why: <b>shade controls the look — film controls the heat.</b></p>
+    <div class="cards">
+      <article class="card rv d1">
+        <span class="flag">Top performer</span>
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></div>
+        <h3>Carbon Ceramic Film</h3>
+        <p>Our highest-performing tint. Serious heat and UV rejection with crystal-clear visibility — and it stops your interior from fading.</p>
+        <div class="specs"><span>Infrared blocked <b>up to ~85%</b></span><span>UV blocked <b>up to 99%</b></span></div>
+      </article>
+      <article class="card rv d2">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 12h18" opacity=".6"/><path d="M8 5v14M16 5v14" opacity=".35"/></svg></div>
+        <h3>Standard Window Tint</h3>
+        <p>The budget-friendly classic. Real privacy, less glare on the road, and a sharper look — without the premium price.</p>
+        <div class="specs"><span>Infrared blocked <b>~20%</b></span><span>UV blocked <b>up to 99%</b></span></div>
+      </article>
+      <article class="card rv d3">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+        <h3>Custom Tinting Solutions</h3>
+        <p>A wide range of shades and styles. Tell us the look you're after — we'll dial in the perfect mix of privacy, heat control and style.</p>
+        <div class="specs"><span>Shades <b>70% → 5%</b></span><span>Mix &amp; match <b>front / rear</b></span></div>
+      </article>
+    </div>
+    <p class="micro rv d3" style="margin-top:16px">Performance figures are typical published ranges for each film type, shown as approximations — Empire will confirm the exact specs of the film for your car.</p>
+    <div class="cta-row rv d4">
+      <a class="btn btn-wa" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%27d%20like%20a%20quote%20for%20auto%20tint." target="_blank" rel="noopener">Quote my car on WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+19514985063">Call the shop</a>
+    </div>
+  </div>
+</section>
+<!-- ============ SCENE 4 · HOME & COMMERCIAL ============ -->
+<section class="scene" data-name="Home & Business">
+  <span class="scene-num" aria-hidden="true">04</span>
+  <div class="wrap split">
+    <div>
+      <span class="kicker rv">Homes &amp; Commercial Properties</span>
+      <h2 class="h-big rv d1" style="margin-top:14px">Your building,<br><span class="thin">minus the heat.</span></h2>
+      <p class="lede rv d2">The same film technology, scaled up for houses, storefronts and offices across Riverside.</p>
+      <ul class="ticks rv d3">
+        <li><span class="tk">✓</span><span><b>Cuts the heat</b> pouring through big glass — rooms and shops stay comfortable.</span></li>
+        <li><span class="tk">✓</span><span><b>Daytime privacy</b> for your home or storefront, without living in the dark.</span></li>
+        <li><span class="tk">✓</span><span><b>Helps protect</b> floors, furniture and merchandise from sun fading.</span></li>
+        <li><span class="tk">✓</span><span><b>Less glare</b> on screens, counters and displays.</span></li>
+      </ul>
+      <div class="cta-row rv d4">
+        <a class="btn btn-wa" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%27d%20like%20a%20quote%20for%20my%20home%20or%20business." target="_blank" rel="noopener">Quote my building</a>
+      </div>
+    </div>
+    <div class="visual rv d2">
+      <svg viewBox="0 0 640 520" role="img" aria-label="Illustration of a storefront with tinted glass under a hot sun">
+        <defs>
+          <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#33200E"/><stop offset="1" stop-color="#100D0A"/>
+          </linearGradient>
+          <linearGradient id="paneB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5C4326"/><stop offset=".5" stop-color="#2A2016"/><stop offset="1" stop-color="#171310"/>
+          </linearGradient>
+          <radialGradient id="sunB" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="640" height="520" fill="url(#skyB)"/>
+        <circle cx="540" cy="80" r="110" fill="url(#sunB)"/>
+        <circle cx="540" cy="80" r="34" fill="#FFB03A"/>
+        <g stroke="#FFD98A" stroke-width="4" stroke-linecap="round" opacity=".55">
+          <line class="heatray" x1="470" y1="140" x2="420" y2="200"/><line class="heatray" x1="520" y1="150" x2="486" y2="206" style="animation-delay:.4s"/><line class="heatray" x1="572" y1="146" x2="552" y2="206" style="animation-delay:.8s"/>
+        </g>
+        <rect x="60" y="120" width="520" height="330" rx="10" fill="#0C0F13" stroke="rgba(242,245,247,.25)" stroke-width="2"/>
+        <rect x="60" y="120" width="520" height="52" fill="#171310"/>
+        <text x="320" y="158" text-anchor="middle" fill="#F2F5F7" font-size="27" font-weight="900" letter-spacing="4">EMPIRE</text>
+        <g fill="url(#paneB)" stroke="rgba(242,245,247,.28)" stroke-width="3">
+          <rect x="84" y="196" width="128" height="230"/>
+          <rect x="228" y="196" width="128" height="230"/>
+          <rect x="372" y="196" width="84" height="230"/>
+          <rect x="472" y="196" width="84" height="230"/>
+        </g>
+        <g fill="#FFFFFF" opacity=".10">
+          <polygon points="100,196 150,196 110,426 84,426 84,240"/>
+          <polygon points="250,196 286,196 246,426 228,426 228,300"/>
+          <polygon points="486,196 512,196 486,360 472,360 472,240"/>
+        </g>
+        <rect x="372" y="196" width="84" height="230" fill="rgba(4,6,10,.28)"/>
+        <circle cx="446" cy="316" r="5" fill="#FF5A1F"/>
+        <rect x="0" y="450" width="640" height="70" fill="#07090C"/>
+        <rect x="40" y="442" width="560" height="8" rx="4" fill="#FF5A1F" opacity=".5"/>
+      </svg>
+      <span class="tag">Illustrative imagery</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 5 · MORE THAN TINT ============ -->
+<section class="scene" data-name="Glass · Audio · GPS">
+  <span class="scene-num" aria-hidden="true">05</span>
+  <div class="wrap">
+    <span class="kicker rv">One Shop, More Skills</span>
+    <h2 class="h-big rv d1" style="margin-top:14px">More than<br><span class="acc">just tint.</span></h2>
+    <p class="lede rv d2">Empire also installs and repairs the rest of your car's glass and tech — <b>one visit, everything handled.</b></p>
+    <div class="cards">
+      <article class="card rv d1">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9.5 9.5l2 2.5-1.5 2 2.5 2"/></svg></div>
+        <h3>Auto Glass Repair &amp; Installation</h3>
+        <p>A cracked or chipped windshield is a safety hazard. We repair and replace auto glass with quality materials and proven techniques — done efficiently.</p>
+      </article>
+      <article class="card rv d2">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="13" r="5.5"/><circle cx="11" cy="13" r="1.6"/><path d="M16.5 7.5a6.5 6.5 0 0 1 0 9M19 5a10 10 0 0 1 0 14"/></svg></div>
+        <h3>Audio System Installation</h3>
+        <p>Custom sound systems, speaker upgrades, and Bluetooth &amp; smart integration — from a cleaner daily drive to a full custom setup with subs and amps.</p>
+      </article>
+      <article class="card rv d3">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.3"/></svg></div>
+        <h3>GPS Installation Services</h3>
+        <p>Navigation for your personal vehicle or tracking for your business fleet — precise, reliable GPS solutions installed clean and set up right.</p>
+      </article>
+    </div>
+    <div class="cta-row rv d4">
+      <a class="btn btn-call" href="tel:+19514985063">Ask about your car — (951) 498-5063</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 6 · REVIEWS ============ -->
+<section class="scene" data-name="Reviews">
+  <span class="scene-num" aria-hidden="true">06</span>
+  <div class="wrap">
+    <span class="kicker rv">What Riverside Says</span>
+    <div class="bigscore" style="margin-top:16px">
+      <span class="num rv">4.9</span>
+      <span class="rv d1">
+        <span class="stars">★★★★★</span>
+        <span class="of" style="display:block">from 90+ customer reviews</span>
+      </span>
+    </div>
+    <p class="rv d2" style="margin-top:14px"><a class="glink" href="https://www.google.com/maps/search/Empire+Window+Tint+Riverside+CA" target="_blank" rel="noopener">Read our reviews on Google →</a></p>
+    <p class="lede rv d2">Repeat customers, second cars, whole families — <b>that's the review pattern here.</b></p>
+    <div class="cards">
+      <article class="quote rv d1">
+        <span class="st">★★★★★</span>
+        <p>"Great work, prices and timing — my second car I've gotten done here."</p>
+        <p class="who">Google review</p>
+      </article>
+      <article class="quote rv d2">
+        <span class="st">★★★★★</span>
+        <p>"Ivan and Jose did an amazing job on the ceramic tint. It looks incredible."</p>
+        <p class="who">Google review</p>
+      </article>
+      <article class="quote rv d3">
+        <span class="st">★★★★★</span>
+        <p>"Best tint shop! Second time coming."</p>
+        <p class="who">Google review</p>
+      </article>
+    </div>
+    <div class="cta-row rv d4">
+      <a class="btn btn-wa" href="https://wa.me/19514985063?text=Hi%20Empire%20Window%20Tint!%20I%20saw%20your%20reviews%20and%20I%27d%20like%20a%20quote." target="_blank" rel="noopener">Join them — get your quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENE 7 · CONTACT & QUOTE ============ -->
+<section class="scene" data-name="Get a Quote">
+  <span class="scene-num" aria-hidden="true">07</span>
+  <div class="wrap">
+    <span class="kicker rv">Let's Do Business</span>
+    <h2 class="h-big rv d1" style="margin-top:14px">Get your<br><span class="acc">free quote.</span></h2>
+    <div class="contact-grid">
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="info-card rv d1">
+          <h3>Call or visit</h3>
+          <p class="big"><a class="tel" href="tel:+19514985063">(951) 498-5063</a></p>
+          <p>1061 W La Cadena Dr, Riverside, CA 92501<br>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Empire+Window+Tint+1061+W+La+Cadena+Dr+Riverside+CA+92501" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Get directions →</a></p>
+        </div>
+        <div class="info-card rv d2">
+          <h3>Hours</h3>
+          <p class="big" style="font-size:clamp(1.25rem,3.6vw,1.7rem)">Monday – Saturday<br>8:00 AM – 6:00 PM</p>
+          <p>Sunday: by appointment only<br><b style="color:var(--ink)">¡Hablamos español!</b> — family owned, right here in Riverside.</p>
+        </div>
+        <div class="info-card rv d3">
+          <h3>Current special</h3>
+          <p class="big" style="font-size:clamp(1.25rem,3.6vw,1.7rem)">$15 OFF</p>
+          <p>On any purchase of $180 or more. Just mention this site when you book.</p>
+        </div>
+      </div>
+      <form class="quote-form rv d2" id="quoteForm">
+        <h3>Quote in under a minute</h3>
+        <div class="f-row">
+          <label class="fl">Your name
+            <input type="text" id="qName" autocomplete="name" placeholder="e.g. Alex Rivera">
+          </label>
+          <label class="fl">Vehicle
+            <input type="text" id="qVehicle" placeholder="e.g. 2021 Honda Accord">
+          </label>
+          <label class="fl">Service
+            <select id="qService">
+              <option>Automotive window tint</option>
+              <option>Home or commercial tint</option>
+              <option>Auto glass repair / replacement</option>
+              <option>Audio system installation</option>
+              <option>GPS installation</option>
+            </select>
+          </label>
+          <label class="fl">Film
+            <select id="qFilm">
+              <option>Not sure yet — advise me</option>
+              <option>Standard film</option>
+              <option selected>Carbon Ceramic film</option>
+            </select>
+          </label>
+          <label class="fl">Shade you're considering
+            <select id="qShade">
+              <option>Not sure yet — advise me</option>
+              <option>70% (lightest)</option>
+              <option>50% (light)</option>
+              <option selected>35% (balanced)</option>
+              <option>20% (dark)</option>
+              <option>5% (limo)</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-wa" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:19px;height:19px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+          Send it on WhatsApp
+        </button>
+        <p class="micro" style="margin-top:12px">Honest note: this opens WhatsApp with your message ready to send to the shop — no data is stored on this site. Prefer to talk? Call <a href="tel:+19514985063" style="color:var(--accent);font-weight:700">(951) 498-5063</a>.</p>
+      </form>
+    </div>
+    <p class="foot-note rv d3">Empire Window Tint · 1061 W La Cadena Dr, Riverside, CA 92501 · Mon–Sat 8 AM–6 PM · Sunday by appointment<br>Website preview built by Computel</p>
+  </div>
+</section>
+</main>
+<script>
+(function(){
+  "use strict";
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+  var total = scenes.length;
+  var curNum = document.getElementById("curNum");
+  var progFill = document.getElementById("progFill");
+  var dotsBox = document.getElementById("dots");
+  var current = 0;
+
+  var mq = document.getElementById("mqTrack");
+  if (mq) mq.innerHTML += mq.innerHTML;
+
+  var h1 = document.querySelector(".wsplit");
+  if (h1) {
+    var words = h1.textContent.trim().split(/\s+/);
+    h1.setAttribute("aria-label", h1.textContent.trim());
+    h1.innerHTML = words.map(function(w, i){
+      return '<span class="w" aria-hidden="true" style="transition-delay:' + (i * 90) + 'ms">' + w + "</span>";
+    }).join(" ");
+  }
+
+  var dotBtns = scenes.map(function(sc, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = '<span class="dotlbl">' + sc.getAttribute("data-name") + '</span><span class="pip"></span>';
+    b.setAttribute("aria-label", "Go to scene " + (i + 1) + ": " + sc.getAttribute("data-name"));
+    b.addEventListener("click", function(){ goTo(i); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+
+  function setCurrent(i){
+    current = i;
+    document.body.classList.toggle("lab-on", i === 1);
+    curNum.textContent = ("0" + (i + 1)).slice(-2);
+    progFill.style.transform = "scaleX(" + ((i + 1) / total) + ")";
+    dotBtns.forEach(function(b, j){ b.classList.toggle("on", j === i); });
+  }
+  function goTo(i){
+    i = Math.max(0, Math.min(total - 1, i));
+    scenes[i].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  document.getElementById("prevBtn").addEventListener("click", function(){ goTo(current - 1); });
+  document.getElementById("nextBtn").addEventListener("click", function(){ goTo(current + 1); });
+  document.addEventListener("keydown", function(e){
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); goTo(current + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); goTo(current - 1); }
+  });
+
+  /* Reveal per element, not per scene: a scene can be far taller than the
+     viewport (the Heat Lab scene is ~1800px on a phone), so a scene-level
+     visibility threshold may never be reached and every .rv in the scene
+     would stay at opacity:0 — a full-screen void. Each element reveals its
+     scene the moment the element itself enters the viewport. The positive
+     bottom rootMargin pre-triggers the reveal just before entry, so no
+     element is ever sitting visible-but-unrevealed inside the viewport. */
+  if ("IntersectionObserver" in window) {
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          var sc = en.target.closest(".scene");
+          if (sc) sc.classList.add("in");
+          revealIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px 12% 0px" });
+    document.querySelectorAll(".rv, .wsplit").forEach(function(el){ revealIO.observe(el); });
+
+    /* Current scene = whichever scene crosses the viewport's middle band.
+       Works for scenes of any height, unlike a visibility-ratio threshold. */
+    var curIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) setCurrent(scenes.indexOf(en.target));
+      });
+    }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
+    scenes.forEach(function(sc){ curIO.observe(sc); });
+  } else {
+    scenes.forEach(function(sc){ sc.classList.add("in"); });
+  }
+  setCurrent(0);
+
+  /* ================= THE HEAT LAB ================= */
+  var FILMS = {
+    none:     { label: "No film",       tser: 0.00, ir: 12, irDisp: "≈12", uv: 35, uvDisp: "≈35" },
+    standard: { label: "Standard",      tser: 0.38, ir: 22, irDisp: "≈22", uv: 99, uvDisp: "99" },
+    ceramic:  { label: "Carbon Ceramic", tser: 0.60, ir: 85, irDisp: "≈85", uv: 99, uvDisp: "99" }
+  };
+  var state = { film: "ceramic", vlt: 35, op: 0.62, sun: 100 };
+  var displayedCabin = 98;
+
+  var tintLayer = document.getElementById("tintLayer");
+  var cabinGlow = document.getElementById("cabinGlow");
+  var inRays = document.getElementById("inRays");
+  var deflect = document.getElementById("deflect");
+  var labSun = document.getElementById("labSun");
+  var vltLabel = document.getElementById("vltLabel");
+  var sunLabel = document.getElementById("sunLabel");
+  var cabinVal = document.getElementById("cabinVal");
+  var cabinSub = document.getElementById("cabinSub");
+  var irVal = document.getElementById("irVal");
+  var uvVal = document.getElementById("uvVal");
+  var barIRFill = document.getElementById("barIRFill");
+  var barUVFill = document.getElementById("barUVFill");
+  var verdict = document.getElementById("verdict");
+  var legalChip = document.getElementById("legalChip");
+  var legalTxt = document.getElementById("legalTxt");
+  var labWa = document.getElementById("labWa");
+  var sunRange = document.getElementById("sunRange");
+  var middayBtn = document.getElementById("middayBtn");
+  var filmSel = document.getElementById("qFilm");
+  var shadeSel = document.getElementById("qShade");
+  var shadeMap = { "70": 1, "50": 2, "35": 3, "20": 4, "5": 5 };
+  var filmMap = { "none": 0, "standard": 1, "ceramic": 2 };
+
+  function lerp(a, b, t){ return Math.round(a + (b - a) * t); }
+  function glowColor(t){
+    return "rgb(" + lerp(62, 255, t) + "," + lerp(155, 61, t) + "," + lerp(255, 0, t) + ")";
+  }
+  var cabinAnim = null;
+  function animateCabin(to){
+    if (cabinAnim) cancelAnimationFrame(cabinAnim);
+    var from = displayedCabin, start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / 550);
+      var e = 1 - Math.pow(1 - p, 3);
+      displayedCabin = Math.round(from + (to - from) * e);
+      cabinVal.textContent = displayedCabin;
+      if (p < 1) cabinAnim = requestAnimationFrame(step);
+    }
+    cabinAnim = requestAnimationFrame(step);
+  }
+
+  function sunName(s){
+    if (s >= 85) return "RIVERSIDE MIDDAY";
+    if (s >= 55) return "LATE MORNING";
+    if (s >= 25) return "MORNING";
+    return "EARLY MORNING";
+  }
+
+  function updateLab(){
+    var f = FILMS[state.film];
+    var heat = state.sun / 100;
+    var shadeBonus = state.film === "none" ? 0 : (70 - state.vlt) * 0.0008;
+    var effTser = f.tser + shadeBonus;
+    var bare = Math.round(78 + 54 * heat);
+    var cabin = Math.round(78 + 54 * heat * (1 - effTser));
+    var outside = Math.round(78 + state.sun * 0.24);
+    var heatLevel = heat * (1 - effTser);
+
+    /* visuals */
+    tintLayer.setAttribute("opacity", state.film === "none" ? 0.05 : state.op);
+    cabinGlow.setAttribute("fill", glowColor(heatLevel));
+    cabinGlow.setAttribute("opacity", (0.10 + 0.62 * heatLevel).toFixed(2));
+    inRays.setAttribute("opacity", (0.12 + 0.80 * heat).toFixed(2));
+    deflect.setAttribute("opacity", state.film === "none" ? 0.05 : (0.12 + 0.62 * effTser).toFixed(2));
+    labSun.setAttribute("opacity", (0.35 + 0.65 * heat).toFixed(2));
+    vltLabel.textContent = state.vlt + "%";
+    sunLabel.textContent = sunName(state.sun) + " · OUTSIDE ≈" + outside + "°F";
+
+    /* readouts */
+    animateCabin(cabin);
+    cabinSub.textContent = state.film === "none"
+      ? "That's a parked car with bare glass. Now pick a film above."
+      : "About " + (bare - cabin) + "°F cooler than bare glass at the same sun.";
+    irVal.textContent = f.irDisp;
+    uvVal.textContent = f.uvDisp;
+    barIRFill.style.width = f.ir + "%";
+    barUVFill.style.width = f.uv + "%";
+
+    /* verdict */
+    if (state.film === "none") {
+      verdict.innerHTML = "<b>Bare glass under this sun:</b> a parked cabin climbs to about <b>" + cabin + "°F</b> — brutal, and hard on your interior. Pick a film above and watch what changes.";
+    } else {
+      verdict.innerHTML = "<b>" + f.label + " at " + state.vlt + "%</b> turns " + (/^8/.test(String(bare)) ? "an " : "a ") + bare + "°F parked cabin into about <b>" + cabin + "°F</b> under this sun — that's the difference film makes, and no shade chart can show you this.";
+    }
+
+    /* California legality */
+    legalChip.classList.add("show");
+    if (state.film === "none") {
+      legalChip.className = "legalchip show ok";
+      legalTxt.innerHTML = "<b>California check:</b> the 70% rule is why shade choice matters — front side windows must let at least 70% of light through (glass + film combined). Empire meters your glass and keeps you legal.";
+    } else if (state.vlt >= 70) {
+      legalChip.className = "legalchip show ok";
+      legalTxt.innerHTML = "<b>California check: ✓ legal all around.</b> 70% meets California's front side window rule (at least 70% of light through, glass + film combined) — this shade works on every window.";
+    } else {
+      legalChip.className = "legalchip show warn";
+      legalTxt.innerHTML = "<b>California check:</b> at " + state.vlt + "%, plan on this shade for your rear windows — California requires front side windows to let at least 70% of light through (glass + film combined). Empire sets up the legal split for you: legal fronts, darker rears.";
+    }
+
+    /* WhatsApp build */
+    var lines = ["Hi Empire Window Tint! I tried the Heat Lab on your site."];
+    if (state.film === "none") {
+      lines.push("I'm still deciding on a film — I ran the simulator with bare glass to compare.");
+    } else {
+      lines.push("My pick: " + f.label + " film, " + state.vlt + "% shade.");
+    }
+    lines.push("The simulator estimated my parked cabin at about " + cabin + "°F (sun slider at " + state.sun + "%; bare glass: about " + bare + "°F).");
+    if (state.film !== "none" && state.vlt < 70) lines.push("I know darker shades are for the rear windows in California — please set me up with the legal split.");
+    lines.push("I'd like a quote.");
+    labWa.setAttribute("href", "https://wa.me/19514985063?text=" + encodeURIComponent(lines.join("\n")));
+
+    /* sync the quote form */
+    if (filmSel) filmSel.selectedIndex = filmMap[state.film];
+    if (shadeSel) shadeSel.selectedIndex = shadeMap[String(state.vlt)];
+  }
+
+  var filmBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  filmBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filmBtns.forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      state.film = btn.getAttribute("data-film");
+      updateLab();
+    });
+  });
+  var shadeBtns = Array.prototype.slice.call(document.querySelectorAll(".lab .shade-btns button"));
+  shadeBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      shadeBtns.forEach(function(b){ b.classList.remove("on"); });
+      btn.classList.add("on");
+      state.vlt = parseInt(btn.getAttribute("data-vlt"), 10);
+      state.op = parseFloat(btn.getAttribute("data-op"));
+      updateLab();
+    });
+  });
+  sunRange.addEventListener("input", function(){
+    state.sun = parseInt(sunRange.value, 10);
+    middayBtn.classList.toggle("on", state.sun >= 100);
+    updateLab();
+  });
+  middayBtn.addEventListener("click", function(){
+    state.sun = 100;
+    sunRange.value = 100;
+    middayBtn.classList.add("on");
+    updateLab();
+  });
+  updateLab();
+
+  /* ---------- quote form -> WhatsApp ---------- */
+  document.getElementById("quoteForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("qName").value.trim();
+    var vehicle = document.getElementById("qVehicle").value.trim();
+    var service = document.getElementById("qService").value;
+    var film = filmSel.value;
+    var shade = shadeSel.value;
+    var lines = ["Hi Empire Window Tint! I'd like a free quote."];
+    if (name) lines.push("Name: " + name);
+    if (vehicle) lines.push("Vehicle: " + vehicle);
+    lines.push("Service: " + service);
+    lines.push("Film: " + film);
+    lines.push("Shade I'm considering: " + shade);
+    lines.push("I saw the $15 OFF special on your site ($180+ purchases).");
+    window.open("https://wa.me/19514985063?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  });
+})();
+</script>
+<script
+  id="retell-widget"
+  src="https://dashboard.retellai.com/retell-widget-v2.js"
+  data-public-key="public_key_9ae4ec64e0b609e0d6efd"
+  data-agent-id="agent_1063327e592fa36ec63e526f96"
+  data-title="Empire Window Tint"
+  data-popup-message="Hi! Questions about tint or booking? Chat with us."
+></script>
+</body>
+</html>
