@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computel — Websites for Local Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1120;--bg2:#0d1730;--ink:#e8edf7;--mut:#93a3c0;--org:#f28c28;--org2:#ff9e45;--line:#1d2c4d;--card:#101c38}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--org),#c25e06);display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:19px;color:#14100a;flex:none}
+.brand{font-family:'Sora';font-weight:800;font-size:20px;letter-spacing:.01em}
+.brand span{color:var(--org)}
+nav{margin-left:auto;display:flex;gap:26px;color:var(--mut);font-weight:600;font-size:14px;align-items:center}
+nav a:hover{color:var(--ink)}
+.cta{background:linear-gradient(180deg,var(--org2),var(--org));color:#191003;font-weight:800;padding:11px 20px;border-radius:999px;font-size:14px}
+.hero{padding:44px 0 10px;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #4a3410;background:#1c1408;color:var(--org2);font-size:11px;font-weight:700;letter-spacing:.18em;padding:8px 14px;border-radius:999px;text-transform:uppercase}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--org);display:inline-block}
+h1{font-family:'Sora';font-weight:800;font-size:clamp(44px,7.2vw,84px);line-height:1.02;letter-spacing:-.015em;margin:26px 0 20px;max-width:800px}
+h1 em{font-family:'Inter';font-style:italic;font-weight:500;color:var(--org)}
+.sub{color:var(--mut);font-size:17.5px;line-height:1.55;max-width:560px}
+.price{display:flex;gap:26px;align-items:flex-end;margin:30px 0 8px;flex-wrap:wrap}
+.price .big{font-family:'Sora';font-weight:800;font-size:44px}
+.price .lab{font-size:10.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;font-weight:700;margin-top:2px}
+.price .plus{font-size:26px;color:var(--org);font-weight:700;padding-bottom:16px}
+.btns{display:flex;gap:12px;margin:24px 0 14px;flex-wrap:wrap}
+.btn{padding:14px 24px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);display:inline-block}
+.btn.solid{background:linear-gradient(180deg,var(--org2),var(--org));color:#191003;border-color:#8a5205}
+.checks{display:flex;gap:22px;color:var(--mut);font-size:13.5px;font-weight:600;flex-wrap:wrap;margin-bottom:8px}
+.checks b{color:var(--org);font-weight:800}
+.demos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 8px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:158px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.demo:hover{transform:translateY(-3px);border-color:var(--org)}
+.demo .tag{font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--org2);text-transform:uppercase}
+.demo h3{font-family:'Sora';font-size:19px;margin:9px 0 6px}
+.demo p{color:var(--mut);font-size:13px;line-height:1.5;flex:1}
+.demo .open{margin-top:12px;font-weight:800;font-size:13px;color:var(--org)}
+.demos-hd{display:flex;align-items:baseline;gap:12px;margin-top:44px}
+.demos-hd h2{font-family:'Sora';font-size:24px}
+.demos-hd span{color:var(--green,#3ecf6e);font-size:12px;font-weight:800;letter-spacing:.1em}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:44px 0 0;padding:15px 0;color:var(--mut);font-weight:600;font-size:14.5px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.ticker i{color:var(--org);font-style:normal}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.step .n{font-family:'Sora';font-weight:800;color:var(--org);font-size:14px;letter-spacing:.1em}
+.step h3{font-family:'Sora';font-size:17.5px;margin:8px 0 6px}
+.step p{color:var(--mut);font-size:13.5px;line-height:1.55}
+footer{color:var(--mut);font-size:13px;padding:30px 0 40px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer .sp{flex:1}
+@media(max-width:900px){.demos{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}nav a:not(.cta){display:none}}
+@media(max-width:520px){.demos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">C</div>
+    <div class="brand">Computel<span>.</span></div>
+    <nav>
+      <a href="#demos">Live demos</a><a href="#pricing">Pricing</a><a href="#process">Process</a>
+      <a class="cta" href="https://wa.me/19095320206?text=Hi!%20I%27d%20like%20to%20see%20a%20website%20demo%20for%20my%20business." target="_blank" rel="noopener">Message us</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="pill"><i></i> Year-end launch offer · Available through December 31, 2026</span>
+    <h1>Websites that turn <em>local searches</em> into <em>real</em> customers.</h1>
+    <p class="sub">Computel builds modern, mobile-first websites for neighborhood businesses — and shows you a live preview before you pay a dollar.</p>
+    <div class="price" id="pricing">
+      <div><div class="big">$199</div><div class="lab">One-time setup</div></div>
+      <div class="plus">+</div>
+      <div><div class="big">$59<span style="font-size:20px;color:var(--mut)">/mo</span></div><div class="lab">Care plan</div></div>
+    </div>
+    <div class="btns">
+      <a class="btn solid" href="https://wa.me/19095320206?text=Hi!%20I%27d%20like%20to%20see%20a%20website%20demo%20for%20my%20business." target="_blank" rel="noopener">Message Us on WhatsApp ↗</a>
+      <a class="btn" href="#demos">See Live Demos ↓</a>
+    </div>
+    <div class="checks"><span><b>✓</b> Preview before you pay</span><span><b>✓</b> No lock-in · Cancel anytime</span><span><b>✓</b> Live in days</span></div>
+  </section>
+
+  <div class="demos-hd" id="demos"><h2>Live demos</h2><span>● 4 LIVE — TAP TO OPEN</span></div>
+  <section class="demos">
+    <a class="demo" href="https://pochofe.github.io/computel-mockups/fast5.html" target="_blank" rel="noopener"><div class="tag">Kinetic Bold</div><h3>Fast 5 Pizza</h3><p>Restaurant site with a tap-any-pizza menu and call / WhatsApp ordering.</p><div class="open">Open demo ↗</div></a>
+    <a class="demo" href="https://pochofe.github.io/computel-mockups/empire-v2.html" target="_blank" rel="noopener"><div class="tag">Interactive Tool</div><h3>Empire Window Tint</h3><p>With “The Heat Lab” — customers feel how much cooler each film makes their car.</p><div class="open">Open demo ↗</div></a>
+    <a class="demo" href="https://pochofe.github.io/computel-mockups/empire-autoglass-master.html" target="_blank" rel="noopener"><div class="tag">Obsidian Luxury</div><h3>Empire Auto Glass</h3><p>With a “Repair or replace?” tool that answers the customer in 15 seconds.</p><div class="open">Open demo ↗</div></a>
+    <a class="demo" href="https://pochofe.github.io/computel-mockups/abbygal.html" target="_blank" rel="noopener"><div class="tag">Produce · B2B</div><h3>Abbygal Produce</h3><p>A wholesale produce site built for a real, paying client.</p><div class="open">Open demo ↗</div></a>
+  </section>
+
+  <div class="ticker"><span>Restaurants</span><i>•</i><span>Auto repair</span><i>•</i><span>Window tint</span><i>•</i><span>Taquerias</span><i>•</i><span>Salons</span><i>•</i><span>Contractors</span><i>•</i><span>Barbershops</span><i>•</i><span>Detailers</span></div>
+
+  <div class="demos-hd" id="process"><h2>How it works</h2></div>
+  <section class="how">
+    <div class="step"><div class="n">STEP 1</div><h3>See your preview</h3><p>We build a live sample of your business first. You look at it on your phone — before any payment.</p></div>
+    <div class="step"><div class="n">STEP 2</div><h3>Approve &amp; launch</h3><p>Like it? We connect your domain and put it live in days, with click-to-call and WhatsApp built in.</p></div>
+    <div class="step"><div class="n">STEP 3</div><h3>We maintain it</h3><p>Hosting, updates and small changes are covered by the care plan. No lock-in — cancel anytime.</p></div>
+  </section>
+
+  <footer>
+    <span>Computel · Websites for local businesses · Rialto, CA</span>
+    <span class="sp"></span>
+    <span>Year-end offer ends December 31, 2026</span>
+  </footer>
+</div>
+</body>
+</html>
