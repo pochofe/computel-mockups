@@ -12,41 +12,60 @@
   h1 { font-size:27px; line-height:1.2; margin:8px 0 4px; }
   .sub { color:#9fb0cf; font-size:15px; margin-bottom:20px; }
   .box { background:#16233f; border:1px solid #26355a; border-radius:14px; padding:18px; margin-bottom:14px; }
-  .box h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.4px; color:#f28c28; margin-bottom:10px; }
+  .box h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.4px; color:#f28c28; margin-bottom:12px; }
+  label { display:block; font-size:14px; color:#9fb0cf; margin:12px 0 5px; font-weight:600; }
+  label:first-of-type { margin-top:0; }
+  input, textarea { width:100%; background:#0d1526; border:1px solid #35508f; border-radius:10px; color:#eef2fa; font-size:16px; padding:12px; font-family:inherit; }
+  textarea { min-height:64px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid #f28c28; border-color:#f28c28; }
+  .hint { font-size:13px; color:#7d90b5; margin-top:4px; }
   .box p, .box li { font-size:15.5px; }
   ul { margin-left:18px; } li { margin:6px 0; }
   .fine { font-size:13px; color:#7d90b5; text-align:center; margin-top:16px; line-height:1.5; }
-  .btn { display:block; text-align:center; text-decoration:none; font-weight:800; font-size:18px; border-radius:12px; padding:16px; margin-top:12px; background:#25d366; color:#07351a; }
+  .btn { display:block; width:100%; text-align:center; text-decoration:none; font-weight:800; font-size:18px; border-radius:12px; padding:16px; margin-top:12px; border:none; cursor:pointer; }
+  .btn-wa { background:#25d366; color:#07351a; }
+  .btn-sms { background:#2b3fe0; color:#fff; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="brand">Computel.dev</div>
   <h1>Hoja de datos para su website</h1>
-  <p class="sub">Mándenos esto por WhatsApp y arrancamos. Entre más completo, más rápido queda su página en vivo.</p>
+  <p class="sub">Llene lo que pueda — no tiene que ser todo. Al final, toque un botón y sus datos nos llegan directo. Las fotos las manda por ese mismo chat o texto.</p>
 
   <div class="box">
     <h2>1 · Datos del negocio</h2>
-    <ul>
-      <li>Nombre exacto del negocio (como quiere que se vea)</li>
-      <li>Dirección completa</li>
-      <li>Teléfono que va en la página — y si ese número recibe WhatsApp</li>
-      <li>Horario por día</li>
-      <li>Correo del negocio (si tiene)</li>
-    </ul>
+    <label>Nombre exacto del negocio</label>
+    <input id="f-nombre" type="text" autocomplete="organization">
+    <label>Dirección completa</label>
+    <input id="f-direccion" type="text" autocomplete="street-address">
+    <label>Teléfono que va en la página</label>
+    <input id="f-telefono" type="tel" autocomplete="tel">
+    <label>Horario (ej.: Lun–Vie 9–5, Sáb 9–1)</label>
+    <input id="f-horario" type="text">
+    <label>Correo del negocio (si tiene)</label>
+    <input id="f-correo" type="email" autocomplete="email">
   </div>
 
   <div class="box">
     <h2>2 · Servicios y precios</h2>
-    <ul>
-      <li>Lista de sus servicios</li>
-      <li>Precios que SÍ quiere mostrar (aunque sea uno para empezar)</li>
-      <li>¿Qué es lo que más le deja dinero? Eso lo ponemos primero</li>
-    </ul>
+    <label>Sus servicios (uno por línea)</label>
+    <textarea id="f-servicios"></textarea>
+    <label>Precios que SÍ quiere mostrar (aunque sea uno)</label>
+    <textarea id="f-precios"></textarea>
+    <label>¿Qué es lo que más le deja dinero? Eso va primero</label>
+    <input id="f-fuerte" type="text">
   </div>
 
   <div class="box">
-    <h2>3 · Fotos (con el teléfono está bien)</h2>
+    <h2>3 · Una reseña real</h2>
+    <label>Nombre de un cliente contento y lo que diría de usted</label>
+    <textarea id="f-resena"></textarea>
+    <p class="hint">O si prefiere, copiamos una reseña de su Google — solo díganos que sí.</p>
+  </div>
+
+  <div class="box">
+    <h2>4 · Fotos (con el teléfono está bien)</h2>
     <ul>
       <li>El frente del negocio</li>
       <li>El interior / el área de trabajo</li>
@@ -54,20 +73,45 @@
       <li>2 o 3 trabajos terminados (antes y después, si tiene)</li>
       <li>Su logo, si tiene uno</li>
     </ul>
+    <p class="hint">Las fotos no van en este formulario: mándelas por el mismo chat o texto por donde envíe sus datos.</p>
   </div>
 
   <div class="box">
-    <h2>4 · Una reseña real</h2>
-    <p>El nombre de un cliente contento y lo que diría de usted — o permítanos copiar una reseña de su Google. Una reseña real vale más que diez anuncios.</p>
-  </div>
-
-  <div class="box">
-    <h2>¿Y luego?</h2>
-    <p>Con sus datos completos, su website queda en vivo en <b>10 días hábiles o menos</b>. Su dominio del primer año va incluido.</p>
-    <a class="btn" href="https://wa.me/19095320206?text=Le%20mando%20los%20datos%20de%20mi%20negocio%20para%20el%20website">Mandar mis datos por WhatsApp</a>
+    <h2>Enviar mis datos</h2>
+    <p>Toque el botón que le funcione — llega al mismo lugar:</p>
+    <a class="btn btn-wa" id="btn-wa" href="#">Enviar por WhatsApp</a>
+    <a class="btn btn-sms" id="btn-sms" href="#">Enviar por texto (SMS)</a>
+    <p class="hint" style="margin-top:10px">Con sus datos completos, su website queda en vivo en <b>10 días hábiles o menos</b>. Su dominio del primer año va incluido.</p>
   </div>
 
   <p class="fine">Computel.dev · Rialto, CA · (909) 532-0206<br>Atención en persona y en español.</p>
 </div>
+<script>
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function buildMessage(){
+    var lines = ["DATOS PARA MI WEBSITE — Computel.dev", ""];
+    function add(label, id){ var v = val(id); if(v){ lines.push(label + ": " + v); } }
+    add("Negocio", "f-nombre");
+    add("Dirección", "f-direccion");
+    add("Teléfono", "f-telefono");
+    add("Horario", "f-horario");
+    add("Correo", "f-correo");
+    add("Servicios", "f-servicios");
+    add("Precios a mostrar", "f-precios");
+    add("Lo que más deja dinero", "f-fuerte");
+    add("Reseña", "f-resena");
+    lines.push("", "Las fotos las mando por este mismo medio.");
+    return lines.join("\n");
+  }
+  function refresh(){
+    var msg = encodeURIComponent(buildMessage());
+    document.getElementById("btn-wa").href = "https://wa.me/19095320206?text=" + msg;
+    document.getElementById("btn-sms").href = "sms:+19095320206?&body=" + msg;
+  }
+  document.querySelectorAll("input, textarea").forEach(function(el){
+    el.addEventListener("input", refresh);
+  });
+  refresh();
+</script>
 </body>
 </html>
