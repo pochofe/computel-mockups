@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black & Wine Events — CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a08; --panel:#161310; --panel2:#1e1a15; --line:#2e2820;
+  --gold:#c9a24b; --gold2:#e8c877; --ink:#f2ead8; --mut:#a99f8a; --dim:#6f6656;
+  --green:#3ecf6e; --red:#ff5d5d; --wa:#25D366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:14px}
+button{font-family:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:#0a0806;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{padding:2px 8px 18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.logo .bw{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:700;line-height:1.15}
+.logo .bw span{color:var(--gold)}
+.logo .sub{font-size:9.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;margin-top:5px}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--mut);font-weight:600;font-size:13.5px;border:1px solid transparent;background:none;text-align:left;width:100%}
+.nav.on{background:var(--panel2);color:var(--gold2);border-color:var(--line)}
+.nav .dot{margin-left:auto;background:var(--gold);color:#141005;font-size:10.5px;font-weight:800;border-radius:20px;padding:1px 7px;white-space:nowrap}
+.nav .dot.red{background:var(--red);color:#fff}
+.side-note{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.side-note b{color:var(--gold2);font-size:12.5px;display:block;margin-bottom:4px}
+.side-note p{color:var(--mut);font-size:11.5px;line-height:1.5}
+main{padding:22px 26px 30px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-family:'Playfair Display',Georgia,serif;font-size:26px;font-weight:700}
+.top h1 span{color:var(--gold)}
+.top .today{color:var(--dim);font-size:12.5px;font-weight:600}
+.top .sp{flex:1}
+.btn{border-radius:10px;padding:10px 16px;font-weight:700;font-size:13px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#191204;border-color:#8a6d2a}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.stat .v{font-size:25px;font-weight:800;margin-top:5px}
+.stat .v em{font-style:normal;color:var(--gold)}
+.stat .d{font-size:11.5px;color:var(--mut);margin-top:2px}
+.stat .d b{color:var(--green)}
+.view{display:none}.view.on{display:block}
+.board{display:grid;grid-template-columns:repeat(6,minmax(172px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.col{background:#100d0a;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:300px}
+.col h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;padding:2px 4px 10px}
+.col h3 b{color:var(--gold)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.card .nm{font-weight:700;font-size:13.5px}
+.card .tp{color:var(--gold2);font-size:11.5px;font-weight:600;margin-top:1px}
+.card .dt{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.chip{font-size:10px;font-weight:800;border-radius:20px;padding:2px 8px;background:#2b2417;color:var(--gold2);white-space:nowrap}
+.chip.hot{background:#3d1717;color:#ff9a9a}
+.chip.ok{background:#14301d;color:#7ce79e}
+.card .ft{display:flex;align-items:center;gap:8px;margin-top:10px}
+.card .val{font-weight:800;font-size:13px}
+.src{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:#241f18;color:var(--dim);text-transform:uppercase}
+.wa{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--wa);border:none;display:grid;place-items:center;flex:none}
+.wa svg{width:15px;height:15px;fill:#fff}
+.mv{display:flex;gap:5px;margin-top:9px}
+.mv button{flex:1;background:#241f18;color:var(--gold2);border:1px solid var(--line);border-radius:7px;font-size:10.5px;font-weight:700;padding:4px 0}
+.mv button:disabled{opacity:.3}
+.card.alert{border-color:#5c2626;background:#221414}
+.warn{color:#ff9a9a;font-size:11px;font-weight:700;margin-top:7px}
+.cal{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.cal .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.cal .hd h2{font-family:'Playfair Display',Georgia,serif;font-size:21px;min-width:170px}
+.cal .hd .conf{background:#3d1717;color:#ff9a9a;font-weight:700;font-size:12px;border-radius:9px;padding:6px 12px}
+.cal .hd .navb{background:var(--panel2);border:1px solid var(--line);color:var(--gold2);border-radius:9px;padding:7px 13px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.dow{font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;font-weight:700;text-align:center;padding:4px 0}
+.day{background:#100d0a;border:1px solid var(--line);border-radius:10px;min-height:86px;padding:7px 8px}
+.day.off{opacity:.32}
+.day .n{font-size:11.5px;color:var(--mut);font-weight:700}
+.day.today{border-color:var(--gold)}
+.ev{margin-top:5px;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 6px;line-height:1.35}
+.ev.g{background:#2b2417;color:var(--gold2)}
+.ev.r{background:#3d1717;color:#ffb3b3;border:1px solid #6e2b2b}
+.ev.b{background:#16283d;color:#a9d4ff}
+.auto{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.au{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px;display:flex;gap:13px;align-items:flex-start}
+.au .ic{font-size:19px}
+.au b{font-size:13.5px}
+.au p{color:var(--mut);font-size:12px;line-height:1.5;margin-top:3px}
+.tgl{margin-left:auto;flex:none;width:40px;height:22px;border-radius:20px;background:var(--gold);position:relative;border:none}
+.tgl::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;right:3px}
+.tgl.off{background:#3a342a}.tgl.off::after{left:3px;right:auto}
+.foot{margin-top:20px;color:var(--dim);font-size:11px;text-align:center}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.sheet{background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:22px;width:100%;max-width:430px}
+.sheet h2{font-family:'Playfair Display',Georgia,serif;font-size:21px;margin-bottom:4px}
+.sheet h2 span{color:var(--gold)}
+.sheet p{color:var(--mut);font-size:12.5px;margin-bottom:14px}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.f input,.f select{width:100%;background:#0e0b08;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 12px;font-size:14px;font-family:inherit}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .acts{display:flex;gap:10px;margin-top:16px}
+.sheet .acts .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#14301d;color:#b9f4cd;border:1px solid #2c6b41;font-weight:700;font-size:13.5px;border-radius:12px;padding:12px 20px;transition:transform .35s;z-index:60;text-align:center;max-width:92vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .logo{border:none;margin:0;padding:0 8px 0 0}
+  .side-note{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .auto{grid-template-columns:1fr}
+  main{padding:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">
+      <div class="bw">Black <span>&amp;</span> Wine</div>
+      <div class="sub">Events · CRM</div>
+    </div>
+    <button class="nav on" data-v="pipe">▦ Pipeline <span class="dot" id="newdot">3 new</span></button>
+    <button class="nav" data-v="cal">▤ Event Calendar <span class="dot red">1 conflict</span></button>
+    <button class="nav" data-v="auto">⚡ Automations</button>
+    <button class="nav">☰ Events</button>
+    <button class="nav">♟ Performers</button>
+    <button class="nav">✎ Proposals</button>
+    <button class="nav">⚙ Settings</button>
+    <div class="side-note">
+      <b>Try it — it works</b>
+      <p>Add a lead, move it through the pipeline, create an event and watch it land on the calendar. This demo runs right here in your browser.</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <h1 id="ttl">Event <span>Pipeline</span></h1>
+      <span class="today">Friday, December 11, 2026 · Interactive demo</span>
+      <span class="sp"></span>
+      <button class="btn" id="btnEv">+ New Event</button>
+      <button class="btn gold" id="btnLead">+ New Lead</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">New leads</div><div class="v" id="stNew">3</div><div class="d">Waiting for first reply</div></div>
+      <div class="stat"><div class="k">Events in December</div><div class="v" id="stEv">5</div><div class="d">1 Saturday flagged — 3 shows, 2 crews</div></div>
+      <div class="stat"><div class="k">Open pipeline value</div><div class="v" id="stVal">$0</div><div class="d">Across <em id="stOpen">0 open events</em></div></div>
+      <div class="stat"><div class="k">Close rate</div><div class="v">38%</div><div class="d"><b>▲ 9 pts</b> since auto follow-up</div></div>
+    </div>
+
+    <section class="view on" id="v-pipe"><div class="board" id="board"></div></section>
+
+    <section class="view" id="v-cal">
+      <div class="cal">
+        <div class="hd">
+          <button class="navb" id="prevM">‹</button>
+          <h2 id="calTitle">December 2026</h2>
+          <button class="navb" id="nextM">›</button>
+          <button class="navb" id="todayM">Today</button>
+          <span style="color:var(--dim);font-size:12.5px">2 crews available per night</span>
+          <span class="conf" style="margin-left:auto">⚠ Sat Dec 19 — 3 events, 2 crews</span>
+        </div>
+        <div class="grid" id="calgrid"></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-auto">
+      <div class="auto">
+        <div class="au"><span class="ic">💬</span><div><b>Instant lead reply</b><p>New lead from the form, WhatsApp or Instagram gets a reply in under 1 minute, 24/7 — in English or Spanish.</p></div><button class="tgl"></button></div>
+        <div class="au"><span class="ic">🔁</span><div><b>No-answer follow-up</b><p>Gentle nudges at 24 hours, 72 hours and 7 days until the client replies or books. The system chases, not the owner.</p></div><button class="tgl"></button></div>
+        <div class="au"><span class="ic">💰</span><div><b>Deposit chaser</b><p>Proposal accepted but no deposit? Reminders go out automatically until the date is locked with payment.</p></div><button class="tgl"></button></div>
+        <div class="au"><span class="ic">📋</span><div><b>Final details · 7 days &amp; 1 day before</b><p>Venue, arrival time, contact on site and timeline confirmed with the client automatically before show day.</p></div><button class="tgl"></button></div>
+        <div class="au"><span class="ic">⭐</span><div><b>Review engine</b><p>The morning after the event: thank-you message + Google review link. Their 5.0★ reputation grows itself.</p></div><button class="tgl"></button></div>
+        <div class="au"><span class="ic">🎂</span><div><b>11-month reactivation</b><p>"Planning this year's celebration?" — sent automatically to every past client, 11 months after their event.</p></div><button class="tgl off"></button></div>
+      </div>
+    </section>
+
+    <p class="foot">Interactive demo by Computel · (909) 532-0206 · Built for Black &amp; Wine Events — demo entries are saved in this browser only</p>
+  </main>
+</div>
+
+<!-- NEW LEAD -->
+<div class="modal" id="mLead">
+  <div class="sheet">
+    <h2>New <span>Lead</span></h2>
+    <p>It lands in the “New” column of the pipeline, like a website form would.</p>
+    <div class="f"><label>Client name</label><input id="lName" placeholder="e.g. Laura Méndez"></div>
+    <div class="f"><label>Event / services</label><input id="lType" placeholder="e.g. Wedding · Hora Loca + DJ"></div>
+    <div class="row2">
+      <div class="f"><label>Event date</label><input id="lDate" type="date" value="2027-03-13"></div>
+      <div class="f"><label>Estimated value (USD)</label><input id="lVal" type="number" value="3500" min="0" step="100"></div>
+    </div>
+    <div class="f"><label>Source</label>
+      <select id="lSrc"><option>Web form</option><option>WhatsApp</option><option>Instagram</option><option>Phone</option><option>Referral</option><option>WeddingWire</option></select></div>
+    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn gold" id="saveLead">Add lead</button></div>
+  </div>
+</div>
+
+<!-- NEW EVENT -->
+<div class="modal" id="mEvent">
+  <div class="sheet">
+    <h2>New <span>Event</span></h2>
+    <p>Booked show — it appears on the calendar the moment you save it.</p>
+    <div class="f"><label>Client / event name</label><input id="eName" placeholder="e.g. García Wedding"></div>
+    <div class="row2">
+      <div class="f"><label>Date</label><input id="eDate" type="date" value="2026-12-26"></div>
+      <div class="f"><label>Type</label>
+        <select id="eType"><option>Wedding</option><option>Quinceañera</option><option>Corporate</option><option>Birthday</option><option>Sweet 16</option><option>Bar / Bat Mitzvah</option></select></div>
+    </div>
+    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn gold" id="saveEvent">Save event</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TODAY = new Date(2026,11,11); // demo "today": Fri Dec 11, 2026
+const WA = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>';
+const STAGES = ['New','Contacted','Proposal Sent','Booked · Deposit In','Confirmed','Done · Review'];
+let leads = [
+ {s:0,nm:'María González', tp:'Wedding · Hora Loca + DJ', d:'2027-06-13', val:3800, src:'Web form'},
+ {s:0,nm:'Corporate — Univision', tp:'Holiday Party · Live Band', d:'2026-12-18', val:6500, src:'Referral'},
+ {s:0,nm:'Ashley Romero', tp:'Sweet 16 · Hora Loca', d:'2027-02-21', val:2900, src:'Instagram'},
+ {s:1,nm:'Jessica & Ryan', tp:'Wedding · Hora Loca Show', d:'2027-05-02', val:4200, src:'WhatsApp'},
+ {s:1,nm:'Hotel Colonnade', tp:'Corporate · DJ + Musicians', d:'2026-12-31', val:5400, src:'Phone'},
+ {s:2,nm:'Katelynn Grant', tp:'Wedding · Full Package', d:'2027-03-14', val:5900, src:'Web form'},
+ {s:2,nm:'Quinceañera — Helen K.', tp:'Hora Loca + Robots LED', d:'2027-01-24', val:3400, src:'WhatsApp'},
+ {s:3,nm:'Jacqueline Jaile', tp:'Wedding · Hora Loca Show', d:'2026-12-19', val:4600, src:'Web form'},
+ {s:3,nm:'Ivan Ramirez', tp:'Birthday 50 · DJ + Sax', d:'2026-12-19', val:2700, src:'Referral', alert:'Same night as 2 other events'},
+ {s:4,nm:'Kent Miller', tp:'Corporate · Hora Loca', d:'2026-12-12', val:3950, src:'Phone'},
+ {s:5,nm:'Sofía Delgado', tp:'Wedding · Full Package', d:'2026-12-05', val:5200, src:'Web form', done:1},
+ {s:5,nm:'Bar Mitzvah — Cohen', tp:'Hora Loca + DJ', d:'2026-11-29', val:3100, src:'Instagram', done:1},
+];
+let events = [
+ {d:'2026-12-05', t:'S. Delgado Wedding', c:'g'},
+ {d:'2026-12-12', t:'K. Miller Corp.', c:'g'},
+ {d:'2026-12-18', t:'Univision — lead', c:'b'},
+ {d:'2026-12-19', t:'J. Jaile Wedding', c:'g'},
+ {d:'2026-12-19', t:'I. Ramirez B-Day', c:'g'},
+ {d:'2026-12-19', t:'3rd show? NO CREW', c:'r'},
+ {d:'2026-12-26', t:'Quince — M. Torres', c:'g'},
+ {d:'2026-12-31', t:'Hotel Colonnade NYE', c:'b'},
+];
+const fmtD = iso => { const [y,m,dd]=iso.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}); };
+const daysTo = iso => { const [y,m,dd]=iso.split('-').map(Number); return Math.round((new Date(y,m-1,dd)-TODAY)/864e5); };
+const money = n => '$'+n.toLocaleString('en-US');
+function chipFor(l){
+  if(l.done) return '<span class="chip ok">★ review</span>';
+  const n = daysTo(l.d);
+  if(n===1) return '<span class="chip hot">TOMORROW</span>';
+  if(n<=14 && n>=0) return `<span class="chip hot">in ${n} days</span>`;
+  if(n<0) return '<span class="chip ok">done</span>';
+  return `<span class="chip">in ${n} days</span>`;
+}
+function render(){
+  document.getElementById('board').innerHTML = STAGES.map((t,si)=>{
+    const cards = leads.map((l,i)=>({l,i})).filter(x=>x.l.s===si);
+    return `<div class="col"><h3>${t} <b>${cards.length}</b></h3>` + cards.map(({l,i})=>`
+     <div class="card${l.alert?' alert':''}">
+       <div class="nm">${l.nm}</div><div class="tp">${l.tp}</div>
+       <div class="dt">📅 ${fmtD(l.d)} ${chipFor(l)}</div>
+       ${l.alert?`<div class="warn">⚠ CONFLICT — ${l.alert}</div>`:''}
+       <div class="ft"><span class="val">${money(l.val)}</span><span class="src">${l.src}</span><button class="wa">${WA}</button></div>
+       <div class="mv"><button data-mv="${i}|-1" ${si===0?'disabled':''}>‹ Back</button><button data-mv="${i}|1" ${si===5?'disabled':''}>Advance ›</button></div>
+     </div>`).join('') + `</div>`;
+  }).join('');
+  document.querySelectorAll('[data-mv]').forEach(b=>b.addEventListener('click',()=>{
+    const [i,dir] = b.dataset.mv.split('|').map(Number);
+    leads[i].s = Math.min(5, Math.max(0, leads[i].s + dir));
+    if(leads[i].s===5) leads[i].done = 1;
+    render(); toast(`“${leads[i].nm}” moved to ${STAGES[leads[i].s]}`);
+  }));
+  const open = leads.filter(l=>l.s<5);
+  document.getElementById('stVal').textContent = money(open.reduce((a,l)=>a+l.val,0));
+  document.getElementById('stOpen').textContent = open.length + ' open events';
+  document.getElementById('stNew').textContent = leads.filter(l=>l.s===0).length;
+  document.getElementById('newdot').textContent = leads.filter(l=>l.s===0).length + ' new';
+  document.getElementById('stEv').textContent = events.filter(e=>e.d.startsWith('2026-12')).length;
+  renderCal();
+}
+/* Calendar */
+let calY = 2026, calM = 11; // December 2026
+const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCal(){
+  document.getElementById('calTitle').textContent = MN[calM] + ' ' + calY;
+  const first = new Date(calY, calM, 1).getDay();
+  const dim = new Date(calY, calM+1, 0).getDate();
+  const prevDim = new Date(calY, calM, 0).getDate();
+  let cells = ['SUN','MON','TUE','WED','THU','FRI','SAT'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=first-1;i>=0;i--) cells += `<div class="day off"><div class="n">${prevDim-i}</div></div>`;
+  for(let d=1; d<=dim; d++){
+    const iso = `${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs = events.filter(e=>e.d===iso).map(e=>`<div class="ev ${e.c}">${e.t}</div>`).join('');
+    const isToday = iso==='2026-12-11';
+    cells += `<div class="day${isToday?' today':''}"><div class="n">${d}${isToday?' · today':''}</div>${evs}</div>`;
+  }
+  document.getElementById('calgrid').innerHTML = cells;
+}
+document.getElementById('prevM').addEventListener('click',()=>{ calM--; if(calM<0){calM=11;calY--;} renderCal(); });
+document.getElementById('nextM').addEventListener('click',()=>{ calM++; if(calM>11){calM=0;calY++;} renderCal(); });
+document.getElementById('todayM').addEventListener('click',()=>{ calY=2026; calM=11; renderCal(); });
+/* Views */
+document.querySelectorAll('.nav[data-v]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById('v-'+b.dataset.v).classList.add('on');
+  document.getElementById('ttl').innerHTML = b.dataset.v==='pipe' ? 'Event <span>Pipeline</span>' : b.dataset.v==='cal' ? 'Event <span>Calendar</span>' : 'Auto<span>mations</span>';
+}));
+document.querySelectorAll('.tgl').forEach(t=>t.addEventListener('click',()=>{ t.classList.toggle('off'); toast('Automation ' + (t.classList.contains('off')?'paused':'active')); }));
+/* Modals */
+const openM = id => document.getElementById(id).classList.add('on');
+const closeM = el => el.classList.remove('on');
+document.getElementById('btnLead').addEventListener('click',()=>openM('mLead'));
+document.getElementById('btnEv').addEventListener('click',()=>openM('mEvent'));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeM(b.closest('.modal'))));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) closeM(m); }));
+let toastT;
+function toast(msg){ const t=document.getElementById('toast'); t.textContent='✓ '+msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),3200); }
+document.getElementById('saveLead').addEventListener('click',()=>{
+  const nm = document.getElementById('lName').value.trim() || 'New client';
+  const tp = document.getElementById('lType').value.trim() || 'Event · Hora Loca';
+  const d  = document.getElementById('lDate').value || '2027-03-13';
+  const val= parseInt(document.getElementById('lVal').value||'0',10);
+  const src= document.getElementById('lSrc').value;
+  leads.unshift({s:0, nm, tp, d, val, src});
+  closeM(document.getElementById('mLead')); render();
+  toast(`Lead added: ${nm} — now in the “New” column`);
+});
+document.getElementById('saveEvent').addEventListener('click',()=>{
+  const nm = document.getElementById('eName').value.trim() || 'New event';
+  const d  = document.getElementById('eDate').value || '2026-12-26';
+  const tp = document.getElementById('eType').value;
+  events.push({d, t: nm, c:'g'});
+  closeM(document.getElementById('mEvent'));
+  const [y,m] = d.split('-').map(Number); calY=y; calM=m-1;
+  render();
+  document.querySelector('.nav[data-v="cal"]').click();
+  toast(`Event saved: ${nm} (${tp}) — on the calendar, ${fmtD(d)}`);
+});
+render();
+</script>
+</body>
+</html>
