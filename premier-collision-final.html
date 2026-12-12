@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premier Auto Collision — Highland, CA | Collision Repair, Auto Body & Paint</title>
+<meta name="description" content="Premier Auto Collision of Highland, CA. Collision repair, auto body, paint, dent repair and insurance claims help. Free estimates — send a photo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230E1E2A'/><text x='50' y='68' font-size='58' font-family='Arial Black' font-weight='900' fill='%23E8B33C' text-anchor='middle'>P</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ice:#F5F7F9; --ice2:#E9EEF2; --ink:#0E1E2A; --ink2:#12293A;
+  --steel:#5A7184; --line:#D4DDE4;
+  --red:#C8102E; --red-d:#9E0C24;
+  --gold:#E8B33C;
+  --wa:#25D366;
+  --disp:'Archivo',Arial,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--ice);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* fixed preview bar */
+.pbar{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:11px;letter-spacing:.14em;font-weight:700}
+.pbar .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.pbar span{opacity:.92}
+.pbar b{color:var(--gold);font-weight:800}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:70;width:0%}
+
+/* fixed bottom contact bar (mobile-first, always visible) */
+.cbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(14,30,42,.97);backdrop-filter:blur(6px)}
+.cbar a{flex:1;text-align:center;padding:13px 6px;border-radius:10px;font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:.02em;color:#fff}
+.cbar .call{background:var(--red)}
+.cbar .wa{background:var(--wa);color:#07331A}
+
+/* scene chrome */
+.counter{position:fixed;right:14px;top:52px;z-index:55;font-family:var(--disp);font-weight:800;font-size:12px;letter-spacing:.18em;color:var(--steel);background:rgba(245,247,249,.85);padding:5px 9px;border-radius:20px;border:1px solid var(--line)}
+.arrows{position:fixed;right:12px;bottom:86px;z-index:65;display:flex;flex-direction:column;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:19px;cursor:pointer;box-shadow:0 4px 14px rgba(14,30,42,.14)}
+.dots{position:fixed;left:14px;bottom:92px;z-index:55;display:none;flex-direction:column;gap:9px}
+.dots button{display:flex;align-items:center;gap:9px;background:none;border:0;cursor:pointer;font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--steel);text-transform:uppercase}
+.dots button i{width:9px;height:9px;border-radius:50%;background:var(--line);flex:none}
+.dots button.on{color:var(--ink)}
+.dots button.on i{background:var(--red)}
+@media(min-width:1024px){.dots{display:flex;background:rgba(245,247,249,.88);padding:10px 12px;border-radius:12px;border:1px solid var(--line)}.dots button{font-size:0;gap:0}.arrows{bottom:118px;right:18px}.cbar{left:auto;right:18px;bottom:18px;width:430px;border-radius:14px}}
+@media(max-width:1023px){.counter{top:46px;bottom:auto}.micro{padding-right:58px}.tool .micro{padding-right:0}}
+
+.scene{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 20px 110px;position:relative;overflow:hidden}
+.wrap{width:100%;max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.kick{font-family:var(--disp);font-weight:800;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.kick::before{content:"";display:inline-block;width:34px;height:3px;background:var(--gold);vertical-align:middle;margin-right:10px}
+h1,h2{font-family:var(--disp);font-weight:900;line-height:.98;letter-spacing:-.01em;text-transform:uppercase}
+h1{font-size:clamp(46px,11.5vw,118px)}
+h2{font-size:clamp(36px,7.5vw,74px)}
+.lede{font-size:clamp(17px,2.4vw,22px);line-height:1.5;color:var(--ink2);max-width:620px;margin-top:18px}
+.lede b{color:var(--red-d)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font-family:var(--disp);font-weight:800;font-size:16px;padding:16px 26px;border-radius:10px;display:inline-flex;align-items:center;gap:9px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.red{background:var(--red);color:#fff}
+.btn.wa{background:var(--wa);color:#07331A}
+.btn.ghost{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.micro{font-size:12px;color:var(--steel);margin-top:14px;max-width:520px;line-height:1.5}
+
+/* SCENE 1 hero */
+.s1{background:var(--ink);color:#fff;padding-top:110px}
+.s1 .bgimg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop') center/cover;opacity:.55}
+.s1 .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,30,42,.93) 25%,rgba(14,30,42,.45))}
+.s1 .kick{color:var(--gold)}
+.s1 h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px #fff}
+.s1 h1 .rd{color:var(--red)}
+.s1 .lede{color:#D7E1E9}
+.s1 .lede b{color:var(--gold)}
+.s1 .btn.ghost{border-color:#fff;color:#fff}
+.s1 .micro{color:#93A8B8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid rgba(255,255,255,.35);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:600;color:#EAF0F4}
+
+/* SCENE 2 services */
+.svc{display:grid;grid-template-columns:1fr;gap:12px;margin-top:34px}
+@media(min-width:760px){.svc{grid-template-columns:1fr 1fr}}
+.svc article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;border-left:6px solid var(--red)}
+.svc article:nth-child(2){border-left-color:var(--gold)}
+.svc article:nth-child(3){border-left-color:var(--ink)}
+.svc article:nth-child(4){border-left-color:var(--steel)}
+.svc h3{font-family:var(--disp);font-weight:800;font-size:21px;text-transform:uppercase;letter-spacing:.01em}
+.svc p{color:var(--steel);line-height:1.55;margin-top:7px;font-size:15.5px}
+
+/* SCENE 3 tool */
+.s3{background:var(--ink2);color:#fff}
+.s3 .lede{color:#C9D6DF}
+.tool{background:#fff;color:var(--ink);border-radius:18px;padding:24px;margin-top:30px;box-shadow:0 24px 60px rgba(0,0,0,.35);max-width:860px}
+.tool h3{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:20px}
+.tlabel{font-family:var(--disp);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);margin:20px 0 9px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{font-family:var(--body);font-weight:600;font-size:14.5px;padding:11px 15px;border-radius:30px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);transition:all .15s}
+.pills button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pills button:focus-visible{outline:3px solid var(--gold)}
+.tresult{margin-top:24px;border-top:2px dashed var(--line);padding-top:20px;display:none}
+.tresult.show{display:block}
+.tresult .range{font-family:var(--disp);font-weight:900;font-size:clamp(30px,6vw,44px);color:var(--ink)}
+.tresult .range small{display:block;font-size:11px;letter-spacing:.18em;color:var(--red);font-weight:800;margin-bottom:4px}
+.verdict{margin-top:12px;font-size:16.5px;line-height:1.55;background:var(--ice2);border-radius:12px;padding:16px}
+.verdict b{color:var(--red-d)}
+.twa{margin-top:18px;width:100%;justify-content:center}
+
+/* SCENE 4 insurance steps */
+.steps{display:grid;gap:12px;margin-top:34px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.step .n{font-family:var(--disp);font-weight:900;font-size:44px;color:var(--gold);-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.step h3{font-family:var(--disp);font-weight:800;font-size:19px;text-transform:uppercase;margin:8px 0 6px}
+.step p{color:var(--steel);line-height:1.55;font-size:15.5px}
+
+/* SCENE 5 before/after */
+.s5{background:var(--ice2)}
+.ba{position:relative;border-radius:18px;overflow:hidden;margin-top:32px;max-width:920px;box-shadow:0 20px 50px rgba(14,30,42,.2);touch-action:none;user-select:none;aspect-ratio:16/10;min-height:300px;background:var(--ink)}
+.ba img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{position:absolute;inset:0}
+.ba .before{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba .before img{filter:grayscale(.92) contrast(1.05) brightness(.72)}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--gold);transform:translateX(-50%);cursor:ew-resize;z-index:3}
+.ba .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--gold);color:var(--ink);font-weight:900;font-size:13px;padding:9px 10px;border-radius:30px;white-space:nowrap}
+.ba .tag{position:absolute;top:14px;z-index:2;font-family:var(--disp);font-weight:800;font-size:11px;letter-spacing:.16em;padding:7px 12px;border-radius:6px;background:rgba(14,30,42,.8);color:#fff}
+.ba .tag.l{left:14px}.ba .tag.r{right:14px}
+
+/* SCENE 6 free estimate */
+.s6{background:var(--ink);color:#fff}
+.s6 .lede{color:#C9D6DF}
+.s6 .lede b{color:var(--gold)}
+.big3{display:grid;gap:12px;margin-top:32px}
+@media(min-width:760px){.big3{grid-template-columns:repeat(3,1fr)}}
+.big3 div{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:22px}
+.big3 .em{font-family:var(--disp);font-weight:900;font-size:30px;color:var(--gold)}
+.big3 h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:18px;margin:10px 0 6px}
+.big3 p{color:#A9BCC9;line-height:1.55;font-size:15px}
+
+/* SCENE 7 contact */
+.contact{display:grid;gap:26px;margin-top:30px}
+@media(min-width:900px){.contact{grid-template-columns:1fr 1fr}}
+.cinfo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.cinfo p{font-size:17px;line-height:1.65;margin-bottom:12px}
+.cinfo .lbl{font-family:var(--disp);font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--red);text-transform:uppercase;display:block;margin-bottom:3px}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:13px}
+form label{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+form input,form textarea,form select{width:100%;margin-top:5px;padding:13px;border:2px solid var(--line);border-radius:9px;font-family:var(--body);font-size:16px;color:var(--ink);background:#fff}
+form button{background:var(--red);color:#fff;border:0;border-radius:10px;padding:16px;font-family:var(--disp);font-weight:800;font-size:16px;cursor:pointer}
+.foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--steel);line-height:1.7}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.25,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="pbar"><span class="dot"></span><span>VISTA PREVIA — <b>Computel.dev</b></span><span style="margin-left:auto;letter-spacing:.05em">PREMIER AUTO COLLISION · HIGHLAND, CA</span></div>
+<div class="progress" id="prog"></div>
+<div class="counter" id="counter">01 / 07</div>
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+<div class="arrows">
+  <button id="prev" aria-label="Previous scene">↑</button>
+  <button id="next" aria-label="Next scene">↓</button>
+</div>
+<div class="cbar">
+  <a class="call" href="tel:+17608851623">Call us</a>
+  <a class="wa" href="https://wa.me/17608851623?text=Hi%20Premier%20Auto%20Collision%2C%20I%20need%20help%20with%20my%20car." target="_blank" rel="noopener">WhatsApp us</a>
+</div>
+
+<!-- SCENE 1 · HERO -->
+<section class="scene s1" data-name="Home">
+  <div class="bgimg"></div>
+  <div class="wrap reveal">
+    <p class="kick">Highland, California · Collision &amp; Auto Body</p>
+    <h1>Premier <span class="thin">Auto</span> <span class="rd">Collision</span></h1>
+    <p class="lede">Wrecked? Dented? Keyed in a parking lot? <b>We bring your car back</b> — straight, painted, and looking like it never happened.</p>
+    <div class="btns">
+      <a class="btn wa" href="https://wa.me/17608851623?text=Hi%20Premier%20Auto%20Collision%2C%20I%20need%20a%20free%20estimate." target="_blank" rel="noopener">Get a free estimate</a>
+      <a class="btn ghost" href="tel:+17608851623">Call the shop</a>
+    </div>
+    <div class="chips"><span>Collision repair</span><span>Auto body &amp; paint</span><span>Dent repair</span><span>Insurance claims help</span><span>Free estimates</span></div>
+    <p class="micro">Premier Auto Collision of Highland, LLC — a new name in Highland: straight panels, matched paint, honest estimates. (Stock photo.)</p>
+  </div>
+</section>
+
+<!-- SCENE 2 · SERVICES -->
+<section class="scene" data-name="What we fix">
+  <div class="wrap reveal">
+    <p class="kick">What we fix</p>
+    <h2>From fender-bender to full rebuild.</h2>
+    <p class="lede">One shop for the whole job — body, paint and the insurance paperwork in between.</p>
+    <div class="svc">
+      <article><h3>Collision repair</h3><p>Accident damage repaired right: panels, bumpers, frames and everything the crash touched — checked, aligned and finished.</p></article>
+      <article><h3>Auto body &amp; paint</h3><p>Factory-style paint matched to your car's color and blended so the repair disappears. No two-tone surprises.</p></article>
+      <article><h3>Dent repair</h3><p>Door dings, shopping-cart dents and creases — pulled, filled and finished, or repaired paintless when the paint is intact.</p></article>
+      <article><h3>Insurance claims help</h3><p>We document the damage, write the estimate and work with your insurer so you don't fight the claim alone.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 3 · THE TOOL -->
+<section class="scene s3" data-name="Insurance or cash?">
+  <div class="wrap reveal">
+    <p class="kick" style="color:var(--gold)">The 15-second answer</p>
+    <h2>Insurance or out of pocket?</h2>
+    <p class="lede">¿Seguro o de tu bolsillo? Answer 3 taps and see the typical cost — and whether filing a claim is even worth it against your deductible.</p>
+    <div class="tool" id="tool">
+      <h3>Insurance or out of pocket?</h3>
+      <p class="tlabel">1 · Where is the damage?</p>
+      <div class="pills" id="pArea">
+        <button data-v="bumperF">Front bumper</button><button data-v="bumperR">Rear bumper</button>
+        <button data-v="door">Door</button><button data-v="fender">Fender</button>
+        <button data-v="hood">Hood</button><button data-v="side">Side / quarter panel</button>
+        <button data-v="multi">Multiple panels / car not drivable</button>
+      </div>
+      <p class="tlabel">2 · How bad is it?</p>
+      <div class="pills" id="pSev">
+        <button data-v="light">Scratch &amp; paint</button><button data-v="dent">Dented</button>
+        <button data-v="heavy">Cracked or broken</button>
+      </div>
+      <p class="tlabel">3 · Your insurance deductible</p>
+      <div class="pills" id="pDed">
+        <button data-v="250">$250</button><button data-v="500">$500</button>
+        <button data-v="1000">$1,000</button><button data-v="0">No insurance / paying cash</button>
+      </div>
+      <div class="tresult" id="tresult">
+        <p class="range"><small>Typical market range</small><span id="trange">$—</span></p>
+        <div class="verdict" id="tverdict"></div>
+        <a class="btn wa twa" id="twa" href="#" target="_blank" rel="noopener">Send a photo for my exact free quote</a>
+        <p class="micro">Typical market ranges for this kind of repair — <b>not</b> a quote from this shop. Your exact quote is free: send us a photo and we'll price your actual car.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENE 4 · INSURANCE -->
+<section class="scene" data-name="Insurance help">
+  <div class="wrap reveal">
+    <p class="kick">Insurance claims</p>
+    <h2>We deal with your insurance company.</h2>
+    <p class="lede">A crash is stressful enough. Here's how a claim works when you bring the car to us:</p>
+    <div class="steps">
+      <div class="step"><p class="n">1</p><h3>Send photos</h3><p>Text us photos of the damage on WhatsApp. We tell you honestly if it's worth a claim — before you call your insurer.</p></div>
+      <div class="step"><p class="n">2</p><h3>We write it up</h3><p>We document everything, prepare the estimate and meet the adjuster at the shop. Supplements? We handle those too.</p></div>
+      <div class="step"><p class="n">3</p><h3>You drive away</h3><p>Repaired, painted and washed. You pay only your deductible if you filed — and nothing about the paperwork was your problem.</p></div>
+    </div>
+    <div class="btns"><a class="btn red" href="https://wa.me/17608851623?text=Hi%20Premier%20Auto%20Collision%2C%20I%20had%20an%20accident%20and%20need%20help%20with%20my%20claim." target="_blank" rel="noopener">Start my claim on WhatsApp</a></div>
+  </div>
+</section>
+
+<!-- SCENE 5 · PAINT / BEFORE-AFTER -->
+<section class="scene s5" data-name="Paint & finish">
+  <div class="wrap reveal">
+    <p class="kick">Paint &amp; finish</p>
+    <h2>Drag it. That's the difference.</h2>
+    <p class="lede">Color-matched paint, blended panels, factory shine. Slide the handle to see what a proper finish looks like.</p>
+    <div class="ba" id="ba">
+      <div class="after"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1400&auto=format&fit=crop" alt="Car with a finished paint job"></div>
+      <div class="before" id="baBefore"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?q=80&w=1400&auto=format&fit=crop" alt="Same car shown dull and damaged for illustration"></div>
+      <span class="tag l">BEFORE</span><span class="tag r">AFTER</span>
+      <div class="handle" id="baHandle"></div>
+    </div>
+    <p class="micro">Illustrative stock photo — the same image shown dull vs. finished to demonstrate the slider. Real before/after photos of the shop's work belong here.</p>
+  </div>
+</section>
+
+<!-- SCENE 6 · FREE ESTIMATES -->
+<section class="scene s6" data-name="Free estimate">
+  <div class="bgimg" style="position:absolute;inset:0;background:linear-gradient(120deg,#0E1E2A 40%,#12293A)"></div>
+  <div class="wrap reveal">
+    <p class="kick" style="color:var(--gold)">Free estimates</p>
+    <h2>Your estimate costs $0. Guessing costs more.</h2>
+    <p class="lede">No appointment needed to find out what your repair takes. <b>Send a photo, get a straight answer.</b></p>
+    <div class="big3">
+      <div><p class="em">01</p><h3>Snap it</h3><p>Two or three photos of the damage in daylight — wide shot plus a close-up.</p></div>
+      <div><p class="em">02</p><h3>Send it</h3><p>WhatsApp them to the shop with your car's year and model. That's the whole form.</p></div>
+      <div><p class="em">03</p><h3>Know it</h3><p>We reply with what it needs, roughly what it takes, and whether insurance makes sense.</p></div>
+    </div>
+    <div class="btns"><a class="btn wa" href="https://wa.me/17608851623?text=Hi%20Premier%20Auto%20Collision%2C%20here%20are%20photos%20of%20my%20damage%20for%20a%20free%20estimate." target="_blank" rel="noopener">Send my photos now</a></div>
+  </div>
+</section>
+
+<!-- SCENE 7 · CONTACT -->
+<section class="scene" data-name="Contact">
+  <div class="wrap reveal">
+    <p class="kick">Let's fix it</p>
+    <h2>Bring it to Premier.</h2>
+    <div class="contact">
+      <div class="cinfo">
+        <p><span class="lbl">Shop</span>Premier Auto Collision of Highland, LLC<br><a href="https://www.google.com/maps/search/?api=1&query=27236+3rd+St+Unit+A+Highland+CA+92346" target="_blank" rel="noopener" style="color:var(--red-d);font-weight:600;text-decoration:underline">27236 3rd St, Unit A, Highland, CA 92346 — get directions</a></p>        <p><span class="lbl">New name in Highland</span>Premier Auto Collision is Highland's new collision shop — <b>free estimates</b>, insurance-claims help, and a straight answer before any work begins.</p>
+        <p><span class="lbl">Call / WhatsApp</span><a href="tel:+17608851623" style="color:var(--red-d);font-weight:700">(760) 885-1623</a></p>
+        <p><span class="lbl">Estimates</span>Free — in person or by photo on WhatsApp.</p>
+        <div class="btns">
+          <a class="btn red" href="tel:+17608851623">Call us</a>
+          <a class="btn wa" href="https://wa.me/17608851623" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="micro" style="margin-top:16px">Hours confirmed at the shop — call or message and we'll take it from there.</p>
+      </div>
+      <form id="qform">
+        <div><label>Your name<input required name="n" autocomplete="name" placeholder="Name"></label></div>
+        <div><label>Your car<input name="c" placeholder="Year, make & model"></label></div>
+        <div><label>What happened?<textarea name="m" rows="3" placeholder="Tell us about the damage…"></textarea></label></div>
+        <button type="submit">Send my request on WhatsApp</button>
+        <p class="micro">Opens WhatsApp with your message ready to send to the shop — no data is stored on this site.</p>
+      </form>
+    </div>
+    <footer class="foot">
+      Premier Auto Collision of Highland, LLC · 27236 3rd St, Unit A, Highland, CA 92346 · Collision repair · Auto body · Paint · Dent repair · Insurance claims help<br>
+      Free estimates in person or by photo on WhatsApp — send the damage, get a straight answer.<br>
+      Preview built by Computel.dev · Rialto, CA. Typical market ranges shown in the estimator are illustrative and are not this shop's prices; actual cost requires a quote.
+    </footer>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var scenes=[].slice.call(document.querySelectorAll('.scene'));
+  var counter=document.getElementById('counter'), prog=document.getElementById('prog'), dots=document.getElementById('dots');
+  var cur=0;
+  scenes.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.innerHTML='<i></i>'+(s.getAttribute('data-name')||('Scene '+(i+1)));
+    b.addEventListener('click',function(){s.scrollIntoView({behavior:'smooth'})});
+    dots.appendChild(b);
+  });
+  var dotBtns=[].slice.call(dots.children);
+  function setCur(i){
+    cur=i;
+    counter.textContent=('0'+(i+1)).slice(-2)+' / 07';
+    dotBtns.forEach(function(b,j){b.classList.toggle('on',j===i)});
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ setCur(scenes.indexOf(e.target)); e.target.querySelector('.reveal')&&e.target.querySelector('.reveal').classList.add('in'); }});
+  },{threshold:.45});
+  scenes.forEach(function(s){io.observe(s)});
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement, p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+    prog.style.width=p+'%';
+  },{passive:true});
+  function go(d){ var n=Math.min(scenes.length-1,Math.max(0,cur+d)); scenes[n].scrollIntoView({behavior:'smooth'}); }
+  document.getElementById('next').addEventListener('click',function(){go(1)});
+  document.getElementById('prev').addEventListener('click',function(){go(-1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){go(1)}
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){go(-1)}
+  });
+
+  /* ---- TOOL: Insurance or out of pocket? ---- */
+  var RANGES={
+    bumperF:{light:[300,600],dent:[500,900],heavy:[800,1500],label:'Front bumper'},
+    bumperR:{light:[300,600],dent:[500,900],heavy:[800,1500],label:'Rear bumper'},
+    door:{light:[250,550],dent:[600,1100],heavy:[1000,2000],label:'Door'},
+    fender:{light:[250,500],dent:[450,850],heavy:[700,1400],label:'Fender'},
+    hood:{light:[300,600],dent:[550,1000],heavy:[900,1800],label:'Hood'},
+    side:{light:[350,700],dent:[700,1300],heavy:[1200,2500],label:'Side / quarter panel'},
+    multi:{light:[800,1800],dent:[1500,3500],heavy:[2500,6000],label:'Multiple panels / not drivable'}
+  };
+  var SEVL={light:'scratch & paint',dent:'dented',heavy:'cracked or broken'};
+  var sel={area:null,sev:null,ded:null};
+  function bind(id,key){
+    var box=document.getElementById(id);
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b)return;
+      [].forEach.call(box.children,function(c){c.classList.remove('sel')});
+      b.classList.add('sel'); sel[key]=b.getAttribute('data-v'); run();
+    });
+  }
+  bind('pArea','area'); bind('pSev','sev'); bind('pDed','ded');
+  function money(n){return '$'+n.toLocaleString('en-US')}
+  function run(){
+    if(!sel.area||!sel.sev||sel.ded===null)return;
+    var r=RANGES[sel.area][sel.sev], lo=r[0], hi=r[1], ded=parseInt(sel.ded,10);
+    document.getElementById('trange').textContent=money(lo)+' – '+money(hi);
+    var v=document.getElementById('tverdict'), msg='';
+    if(ded===0){
+      msg='<b>Paying cash?</b> This is the typical range to fix it right. Send us a photo — your exact quote is free, and we\'ll tell you the fastest way to get it done.';
+    } else if(hi<=ded){
+      msg='<b>Out of pocket usually wins.</b> Even the high end of this repair ('+money(hi)+') is at or under your '+money(ded)+' deductible — filing a claim would pay little or nothing and can raise your premium. Pay cash and keep your record clean.';
+    } else if(lo>ded){
+      msg='<b>Filing a claim usually wins.</b> This repair typically starts at '+money(lo)+', above your '+money(ded)+' deductible — your insurance should carry the rest. We handle the paperwork with your insurer.';
+    } else {
+      msg='<b>It\'s borderline.</b> The typical range ('+money(lo)+' – '+money(hi)+') straddles your '+money(ded)+' deductible. Send us a photo for an exact free quote — with the real number, the right call is obvious.';
+    }
+    v.innerHTML=msg;
+    var text='Hi Premier Auto Collision, I used your estimator: '+RANGES[sel.area].label+' — '+SEVL[sel.sev]+'. Typical range shown: '+money(lo)+'-'+money(hi)+'. My deductible: '+(ded===0?'none / paying cash':money(ded))+'. Here are photos for my exact free quote:';
+    document.getElementById('twa').href='https://wa.me/17608851623?text='+encodeURIComponent(text);
+    var tr=document.getElementById('tresult');
+    tr.classList.add('show');
+    setTimeout(function(){tr.scrollIntoView({behavior:'smooth',block:'center'})},60);
+  }
+
+  /* ---- Before/After slider ---- */
+  var ba=document.getElementById('ba'), before=document.getElementById('baBefore'), handle=document.getElementById('baHandle'), drag=false;
+  function setBA(x){
+    var r=ba.getBoundingClientRect(), p=Math.min(96,Math.max(4,(x-r.left)/r.width*100));
+    before.style.clipPath='inset(0 '+(100-p)+'% 0 0)'; handle.style.left=p+'%';
+  }
+  function start(e){drag=true; setBA(e.touches?e.touches[0].clientX:e.clientX)}
+  function move(e){ if(drag) setBA(e.touches?e.touches[0].clientX:e.clientX) }
+  function end(){drag=false}
+  ba.addEventListener('mousedown',start); ba.addEventListener('touchstart',start,{passive:true});
+  window.addEventListener('mousemove',move); window.addEventListener('touchmove',move,{passive:true});
+  window.addEventListener('mouseup',end); window.addEventListener('touchend',end);
+
+  /* ---- Quote form -> mailto ---- */
+  document.getElementById('qform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, msg='Hi Premier Auto Collision, I\'d like a free quote.\nName: '+f.n.value+'\nCar: '+f.c.value+'\nWhat happened: '+f.m.value;
+    window.open('https://wa.me/17608851623?text='+encodeURIComponent(msg),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
