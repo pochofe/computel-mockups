@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Frank's Barber &amp; Beauty Shop — Rialto, CA | Cuts, Fades &amp; Shaves Since 1998</title>
+<meta name="description" content="Frank's Barber & Beauty Shop, 315 W Foothill Blvd, Rialto. Men's cuts, fades, beard trims and hot shaves for the whole family since 1998. Call (909) 879-0494.">
+<meta property="og:title" content="Frank's Barber & Beauty Shop — Rialto, CA">
+<meta property="og:description" content="A Rialto institution since 1998. Men, women, kids and seniors — book your chair on WhatsApp in under a minute.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://haircutharry.com/wp-content/uploads/2019/03/Our-10-Most-Viewed-Videos-of-2018-1-1060x1066.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101014'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='36' fill='%23C9A227' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101014; --bg2:#17171E; --cream:#F2EDE4; --cream2:#E7DFCE;
+  --ink:#141310; --ink2:#55503F;
+  --gold:#C9A227; --gold2:#E5C558; --red:#B3402A; --navy:#22386B;
+  --card:#1B1B23; --cardL:#FFFDF6; --line:#2C2C38; --lineL:#DED4BC;
+  --img-interior:url('https://haircutharry.com/wp-content/uploads/2019/03/Our-10-Most-Viewed-Videos-of-2018-1-1060x1066.jpg');
+  --img-shave:url('https://lockscroftbarbers.com/_next/image?url=%2Fimages%2Fservices%2Fwet-shave-hot-towel.webp&w=1080&q=75');
+  --img-cut:url('https://images.pexels.com/photos/7518744/pexels-photo-7518744.jpeg?auto=compress&cs=tinysrgb&w=600&loading=lazy');
+  --disp:'Bricolage Grotesque','Arial Black',sans-serif; --body:'Archivo',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pole:repeating-linear-gradient(45deg,#B3402A 0 14px,#F2EDE4 14px 28px,#22386B 28px 42px,#F2EDE4 42px 56px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--cream);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+
+.topbar{position:fixed;inset:0 0 auto 0;height:54px;z-index:60;display:flex;align-items:center;gap:10px;
+  padding:0 14px;background:rgba(10,10,13,.93);backdrop-filter:blur(8px);color:var(--cream)}
+.topbar .pv{font-weight:700;letter-spacing:.14em;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.topbar .pv b{color:var(--gold)}
+.topbar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;
+  font-family:var(--body);font-weight:700;border-radius:999px;padding:10px 18px;font-size:14px;white-space:nowrap;
+  transition:transform .25s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn-call{background:var(--cream);color:var(--ink)}
+.btn-wa{background:#25D366;color:#08310F}
+.btn-gold{background:var(--gold);color:#171205}
+.topbar .btn{padding:8px 14px;font-size:13px}
+
+.deck{display:block}
+.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;
+  overflow:hidden;padding:86px 20px 108px}
+.scene .bgwrap{position:absolute;inset:0;overflow:hidden;z-index:0}
+.scene .bgimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.scene .scrim{position:absolute;inset:0;z-index:1}
+.scene .inner{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto}
+.scene .inner{margin-top:auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-bottom:16px}
+h1,h2{font-family:var(--disp);font-weight:800;line-height:.97;letter-spacing:-.005em;text-transform:uppercase}
+h1{font-size:clamp(3rem,11vw,7.8rem)}
+h2{font-size:clamp(2.3rem,7.2vw,4.9rem)}
+.lede{font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.45;max-width:36ch;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.stars{color:var(--gold);letter-spacing:.12em;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px}
+.micro{font-size:12px;opacity:.72;margin-top:14px;max-width:54ch;line-height:1.5}
+
+.s-cover .scrim{background:linear-gradient(180deg,rgba(16,16,20,.25) 35%,rgba(16,16,20,.93) 88%)}
+.s-cover .kicker{background:var(--gold);color:#171205}
+.s-cover .chip{background:rgba(242,237,228,.12);border:1px solid rgba(242,237,228,.35);color:var(--cream)}
+.s-photo .scrim{background:linear-gradient(90deg,rgba(16,16,20,.9) 28%,rgba(16,16,20,.28) 78%)}
+.s-photo .kicker{background:var(--cream);color:var(--ink)}
+.s-light{background:var(--cream);color:var(--ink)}
+.s-light .kicker{background:var(--ink);color:var(--cream)}
+.s-light .lede{color:var(--ink2)}
+.s-light .chip{background:var(--cardL);border:1px solid var(--lineL);color:var(--ink)}
+.s-warm{background:var(--cream2);color:var(--ink)}
+.s-warm .kicker{background:var(--red);color:#FFF6EC}
+.s-warm .lede{color:var(--ink2)}
+.s-dark{background:var(--bg2)}
+.s-dark .kicker{background:var(--gold);color:#171205}
+.s-dark .lede{color:#CFC8B4}
+
+/* animated barber pole (signature artifact) */
+.polewrap{display:flex;align-items:center;gap:14px;margin-top:26px}
+.pole{width:34px;height:118px;border-radius:17px;border:3px solid rgba(242,237,228,.85);
+  background:var(--pole);background-size:100% 79px;animation:polespin 2.6s linear infinite;
+  box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@keyframes polespin{from{background-position:0 0}to{background-position:0 -79px}}
+.polewrap span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+
+/* services list */
+.svc{margin-top:24px;display:grid;gap:10px;max-width:680px}
+.svc .sv{display:flex;gap:14px;align-items:flex-start;background:var(--cardL);border:1px solid var(--lineL);
+  border-radius:16px;padding:16px 18px;box-shadow:0 10px 26px rgba(20,19,16,.07)}
+.svc .ic{font-family:var(--disp);font-weight:800;color:var(--gold);font-size:19px;line-height:1.2}
+.svc b{font-family:var(--disp);font-size:17.5px;text-transform:uppercase;letter-spacing:.01em;display:block}
+.svc p{font-size:13.5px;color:var(--ink2);line-height:1.45;margin-top:2px}
+
+/* audience cards */
+.aud{display:grid;gap:12px;margin-top:24px;max-width:820px}
+@media(min-width:700px){.aud{grid-template-columns:repeat(4,1fr)}}
+.aud .au{background:rgba(242,237,228,.07);border:1px solid rgba(242,237,228,.22);border-radius:16px;padding:18px 14px;text-align:center}
+.aud .au .em{font-size:30px}
+.aud .au b{display:block;font-family:var(--disp);text-transform:uppercase;margin-top:8px;font-size:15.5px}
+.aud .au span{font-size:12.5px;opacity:.75}
+
+/* reviews */
+.revs{display:grid;gap:14px;margin-top:26px;max-width:780px}
+@media(min-width:760px){.revs{grid-template-columns:1fr 1fr}}
+.rev{background:var(--cardL);color:var(--ink);border:1px solid var(--lineL);border-radius:18px;padding:20px;
+  box-shadow:0 14px 34px rgba(20,19,16,.10)}
+.rev q{font-family:var(--disp);font-size:18.5px;line-height:1.35;font-weight:600;display:block}
+.rev .who{margin-top:12px;font-size:13.5px;color:var(--ink2)}
+.rev .who a{color:var(--red);font-weight:700;text-decoration:none;border-bottom:1px solid var(--red)}
+
+/* booker tool */
+.tool{background:var(--cardL);border:1px solid var(--lineL);border-radius:22px;box-shadow:0 24px 60px rgba(20,19,16,.16);
+  padding:20px;max-width:880px;margin-top:24px;color:var(--ink)}
+.tool h3{font-family:var(--disp);font-weight:800;font-size:23px;text-transform:uppercase}
+.tool .lab{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:16px 0 8px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:var(--body);font-weight:700;font-size:14px;padding:9px 15px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--lineL);background:#fff;color:var(--ink);transition:all .2s var(--ease)}
+.chips button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chips button:active{transform:scale(.96)}
+.trow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.trow .fld{flex:1;min-width:160px}
+.trow label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:5px;color:var(--ink2)}
+.trow input{font-family:var(--body);font-size:15px;padding:10px 12px;border:1.5px solid var(--lineL);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.ticket{margin-top:16px;background:#FBF6E9;border:1.5px dashed #CBBd93;border-radius:14px;padding:14px 16px;
+  font-size:14.5px;line-height:1.55;white-space:pre-wrap;min-height:58px}
+.ticket:empty{display:none}
+.tool .sendrow{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* hours + form */
+.htable{margin-top:20px;max-width:520px;display:grid;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.htable div{display:flex;justify-content:space-between;padding:11px 16px;background:var(--card);font-size:15px}
+.htable div:nth-child(odd){background:#20202A}
+.htable b{font-family:var(--disp);letter-spacing:.02em}
+.cform{display:grid;gap:10px;max-width:560px;margin-top:20px}
+.cform input,.cform select,.cform textarea{font-family:var(--body);font-size:15.5px;padding:12px 14px;border-radius:12px;
+  border:1.5px solid rgba(242,237,228,.35);background:rgba(242,237,228,.08);color:var(--cream);width:100%}
+.cform ::placeholder{color:rgba(242,237,228,.5)}
+.cform select option{color:#111}
+
+.progress{position:fixed;top:54px;left:0;height:3px;background:var(--gold);z-index:59;width:14.28%;transition:width .5s var(--ease)}
+.counter{position:fixed;left:14px;bottom:86px;z-index:58;font-weight:700;font-size:12.5px;letter-spacing:.14em;
+  background:rgba(10,10,13,.88);color:var(--cream);padding:7px 12px;border-radius:999px}
+.arrows{position:fixed;right:14px;bottom:78px;z-index:58;display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;font-size:19px;
+  background:rgba(10,10,13,.88);color:var(--cream);display:grid;place-items:center}
+.arrows button:active{transform:scale(.93)}
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:58;display:none;flex-direction:column;gap:13px}
+.dots button{display:flex;align-items:center;gap:9px;background:rgba(96,84,60,.30);padding:6px 11px;border-radius:999px;backdrop-filter:blur(3px);border:0;cursor:pointer;flex-direction:row-reverse;
+  font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(127,120,100,.9)}
+.dots button i{width:9px;height:9px;border-radius:50%;background:rgba(127,120,100,.5);display:block;transition:all .3s var(--ease)}
+.dots button.on{color:var(--gold)}
+.dots button.on i{background:var(--gold);transform:scale(1.35)}
+@media(min-width:1024px){.dots{display:flex}.counter{bottom:24px}.arrows{bottom:16px}}
+.bottombar{position:fixed;inset:auto 0 0 0;z-index:60;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(10,10,13,.95);backdrop-filter:blur(8px)}
+.bottombar .btn{flex:1;justify-content:center;padding:13px}
+@media(min-width:1024px){.bottombar{display:none}}
+
+/* signature transition: The Razor Swipe */
+.wipe{position:fixed;top:0;bottom:0;left:0;width:130vw;z-index:55;pointer-events:none;opacity:0;
+  background:var(--bg);border-left:3px solid var(--gold);transform:translateX(106%)}
+.wipe.go{opacity:1;animation:razor .55s var(--ease) forwards}
+@keyframes razor{from{transform:translateX(106%)}to{transform:translateX(-136%)}}
+
+html.js body{overflow:hidden}
+html.js .deck{position:fixed;inset:0;display:flex;transition:transform .68s var(--ease)}
+html.js .scene{min-width:100vw;height:100svh;min-height:0;padding:80px 20px 134px;overflow-y:auto;overflow-x:clip}
+html.js .scene .bgimg{animation:slowzoom 14s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+html.js .scene .rise{opacity:0;transform:translateY(26px)}
+html.js .scene.active .rise{animation:rise .7s var(--ease) forwards}
+html.js .scene.active .rise:nth-child(2){animation-delay:.07s}
+html.js .scene.active .rise:nth-child(3){animation-delay:.14s}
+html.js .scene.active .rise:nth-child(4){animation-delay:.21s}
+html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html.js .scene .rise{opacity:1;transform:none}
+  .pole{animation:none}
+}
+.foot{font-size:12px;opacity:.6;margin-top:22px;line-height:1.6}
+.foot a{color:var(--gold)}
+@media(max-width:520px){.topbar .pv{font-size:10px;letter-spacing:.08em}.topbar .btn{padding:8px 11px;font-size:12.5px}}
+.scene.mid .inner{margin-top:auto;margin-bottom:auto}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="pv">Vista previa — <b>Computel</b></span>
+  <span class="sp"></span>
+  <a class="btn btn-call" href="tel:+19098790494">☎ Call</a>
+  <a class="btn btn-wa" href="https://wa.me/19098790494?text=Hi%20Frank%27s%20Barber%20%26%20Beauty!%20I%27d%20like%20to%20book%20a%20chair." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+<div class="progress" id="progress"></div>
+<div class="wipe" id="wipe"></div>
+
+<main class="deck" id="deck">
+
+  <!-- 1 · COVER -->
+  <section class="scene s-cover" data-name="Welcome">
+    <div class="bgwrap"><div class="bgimg" style="background-image:var(--img-interior)"></div></div><div class="scrim"></div>
+    <div class="inner">
+      <span class="kicker rise">Rialto, CA · Since 1998</span>
+      <h1 class="rise">Frank's<br>Barber &amp;<br>Beauty</h1>
+      <p class="lede rise">Cuts, fades and straight-razor shaves for the whole family — a Foothill Blvd institution since 1998.</p>
+      <div class="row rise">
+        <span class="chip"><span class="stars">★</span> 4.7 · 17 Google reviews</span>
+        <span class="chip">Se habla español</span>
+        <a class="btn btn-wa" href="#book" data-goto="3">Book my chair ↓</a>
+        <a class="btn btn-call" href="tel:+19098790494">☎ (909) 879-0494</a>
+      </div>
+      <div class="polewrap rise"><div class="pole" aria-hidden="true"></div><span>The pole is spinning —<br>walk-ins welcome</span></div>
+      <p class="micro rise">Stock photography — the shop's own chairs get photographed for the live site.</p>
+    </div>
+  </section>
+
+  <!-- 2 · SERVICES -->
+  <section class="scene s-light mid" data-name="Services">
+    <div class="inner">
+      <span class="kicker rise">What we do</span>
+      <h2 class="rise">Every chair.<br>Every style.</h2>
+      <div class="svc rise">
+        <div class="sv"><span class="ic">01</span><div><b>Men's Haircuts</b><p>Fades, tapers and classic cuts — the fade on your kid, the clean-up on you.</p></div></div>
+        <div class="sv"><span class="ic">02</span><div><b>Beard Trimming</b><p>Shape, line-up and detail work to finish the look.</p></div></div>
+        <div class="sv"><span class="ic">03</span><div><b>Men's Shaving</b><p>Traditional straight-razor shaves and head shaves, done the old way.</p></div></div>
+        <div class="sv"><span class="ic">04</span><div><b>Hair &amp; Styling</b><p>Beauty-shop styling for women — cuts and styling under the same roof.</p></div></div>
+      </div>
+      <p class="micro rise">Services from the shop's own business profile. Prices are confirmed on WhatsApp before your visit — no surprises at the register.</p>
+    </div>
+  </section>
+
+  <!-- 3 · THE RITUAL -->
+  <section class="scene s-photo" data-name="The Ritual">
+    <div class="bgwrap"><div class="bgimg" style="background-image:var(--img-shave)"></div></div><div class="scrim"></div>
+    <div class="inner">
+      <span class="kicker rise">The ritual</span>
+      <h2 class="rise">A steady hand.<br>A straight razor.<br>No rush.</h2>
+      <p class="lede rise">Frank's has been cutting hair and shaving since 1998 — some things shouldn't be hurried. Men's shaves and head shaves, done the old way.</p>
+      <div class="row rise">
+        <a class="btn btn-gold" href="#book" data-goto="3">Book a shave ↓</a>
+        <a class="btn btn-call" href="tel:+19098790494">☎ Call the shop</a>
+      </div>
+      <p class="micro rise">Stock photography.</p>
+    </div>
+  </section>
+
+  <!-- 4 · TOOL: BOOK MY CHAIR -->
+  <section class="scene s-warm mid" data-name="Book a Chair" id="book">
+    <div class="inner">
+      <span class="kicker rise">Skip the phone tag</span>
+      <h2 class="rise">Book my chair</h2>
+      <p class="lede rise">Three taps and your request is written for you. Frank's confirms your chair — and your exact price — on WhatsApp.</p>
+      <div class="tool rise">
+        <h3>Your booking</h3>
+        <p class="lab">1 · Pick a service</p>
+        <div class="chips" id="svcChips"></div>
+        <p class="lab">2 · Who is it for?</p>
+        <div class="chips" id="whoChips"></div>
+        <p class="lab">3 · When?</p>
+        <div class="chips" id="dayChips"></div>
+        <div class="chips" id="timeChips" style="margin-top:8px"></div>
+        <div class="trow">
+          <div class="fld"><label for="bname">Your name (optional)</label><input id="bname" type="text" placeholder="e.g. Juan" autocomplete="name"></div>
+        </div>
+        <div class="ticket" id="ticket" aria-live="polite"></div>
+        <div class="sendrow">
+          <a class="btn btn-wa" id="sendBook" href="https://wa.me/19098790494" target="_blank" rel="noopener">Send booking on WhatsApp →</a>
+          <span style="font-size:12.5px;color:var(--ink2)">Takes under a minute</span>
+        </div>
+        <p class="micro" style="color:var(--ink2)">This page shows no prices on purpose: the shop confirms your exact price on WhatsApp before your visit — the way Frank's has always done it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · REVIEWS -->
+  <section class="scene s-light mid" data-name="Reviews">
+    <div class="inner">
+      <span class="kicker rise">Word of mouth</span>
+      <h2 class="rise">Treated like<br>family</h2>
+      <p class="lede rise"><span class="stars">★</span> <b>4.7 stars from 17 Google reviews</b> — regulars who've been coming for years.</p>
+      <div class="revs rise">
+        <div class="rev">
+          <q>The ladys are awsome. Very patient great service truly recommended the fade they did on my sons was prefect.</q>
+          <p class="who">— <b>Jadira Hernandez</b>, Google review (via SalonDiscover) · <a href="https://salondiscover.com/franks-barber-beauty-shop-92376/" target="_blank" rel="noopener">Read it</a></p>
+        </div>
+        <div class="rev">
+          <q>Great place to get my hair done! … they were kind and understanding enough to let me come back and pay them without having to leave my purse or ID. Very great service.</q>
+          <p class="who">— <b>Tiffany S</b>, Google review (via SalonDiscover) · <a href="https://salondiscover.com/franks-barber-beauty-shop-92376/" target="_blank" rel="noopener">Read it</a></p>
+        </div>
+      <p class="micro rise" style="color:var(--ink2)">Review quotes: Google, via SalonDiscover. Aggregator sites average reviews their own way — the Google rating above is the one that counts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · THE WHOLE FAMILY -->
+  <section class="scene s-photo" data-name="Whole Family">
+    <div class="bgwrap"><div class="bgimg" style="background-image:var(--img-cut)"></div></div><div class="scrim"></div>
+    <div class="inner">
+      <span class="kicker rise">One roof</span>
+      <h2 class="rise">The whole<br>family's shop</h2>
+      <p class="lede rise">Frank's began in Fontana in 1998, serving — in the shop's own words — "hombre, mujeres, niños y ancianos":</p>
+      <div class="aud rise">
+        <div class="au"><b>Men</b><span>Cuts, fades &amp; shaves</span></div>
+        <div class="au"><b>Women</b><span>Cuts &amp; styling</span></div>
+        <div class="au"><b>Kids</b><span>Patient with little ones</span></div>
+        <div class="au"><b>Seniors</b><span>Everyone's welcome</span></div>
+      </div>
+      <div class="row rise">
+        <a class="btn btn-wa" href="https://wa.me/19098790494?text=Hi%20Frank%27s!%20I%27d%20like%20to%20book%20haircuts%20for%20my%20family." target="_blank" rel="noopener">Book for the family</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · VISIT -->
+  <section class="scene s-dark mid" data-name="Visit Us">
+    <div class="inner">
+      <span class="kicker rise">Visit us</span>
+      <h2 class="rise">See you in<br>the chair.</h2>
+      <p class="lede rise">📍 <b>315 W Foothill Blvd, Rialto, CA 92376</b> — <a href="https://www.google.com/maps/search/?api=1&query=Franks+Barber+and+Beauty+Shop+315+W+Foothill+Blvd+Rialto+CA" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">Get directions</a><br>☎ <b>(909) 879-0494</b></p>
+      <div class="htable rise">
+        <div><span>Monday – Friday</span><b>9 AM – 7 PM</b></div>
+        <div><span>Saturday</span><b>9 AM – 6 PM</b></div>
+        <div><span>Sunday</span><b>10 AM – 4 PM</b></div>
+      </div>
+      <form class="cform rise" id="cform">
+        <input type="text" id="f-name" placeholder="Your name" autocomplete="name" required>
+        <select id="f-topic">
+          <option>Book a chair</option><option>Question about a service</option><option>Other</option>
+        </select>
+        <textarea id="f-msg" rows="3" placeholder="How can we help?"></textarea>
+        <button class="btn btn-gold" type="submit" style="justify-content:center">Send by email →</button>
+      </form>
+      <p class="micro rise">Preview form: it opens your email app addressed to Computel, the demo builder — on the live site it goes straight to the shop. No data is stored on this site. Hours from the shop's public business profile.</p>
+      <p class="foot rise">Preview built by Computel · Rialto, CA — demo for Frank's Barber &amp; Beauty Shop. Stock photography. Reviews: Google, via SalonDiscover.</p>
+    </div>
+  </section>
+</main>
+
+<div class="counter" id="counter">01 / 07</div>
+<div class="arrows">
+  <button id="prev" aria-label="Previous scene">←</button>
+  <button id="next" aria-label="Next scene">→</button>
+</div>
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+
+<div class="bottombar">
+  <a class="btn btn-call" href="tel:+19098790494">☎ Call</a>
+  <a class="btn btn-wa" href="https://wa.me/19098790494?text=Hi%20Frank%27s%20Barber%20%26%20Beauty!%20I%27d%20like%20to%20book%20a%20chair." target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var deck=document.getElementById('deck'), scenes=[].slice.call(deck.children),
+      dots=document.getElementById('dots'), counter=document.getElementById('counter'),
+      progress=document.getElementById('progress'), wipe=document.getElementById('wipe'), cur=0, busy=false;
+  scenes.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.innerHTML='<span>'+(s.dataset.name||('Scene '+(i+1)))+'</span><i></i>';
+    b.setAttribute('aria-label','Go to '+(s.dataset.name||('scene '+(i+1))));
+    b.addEventListener('click',function(){go(i)});
+    dots.appendChild(b);
+  });
+  function render(){
+    deck.style.transform='translateX('+(-cur*100)+'vw)';
+    scenes.forEach(function(s,i){s.classList.toggle('active',i===cur)});
+    if(scenes[cur]) scenes[cur].scrollTop=0;
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur)});
+    counter.textContent=('0'+(cur+1)).slice(-2)+' / '+('0'+scenes.length).slice(-2);
+    progress.style.width=((cur+1)/scenes.length*100)+'%';
+  }
+  function go(n){
+    if(busy||n===cur)return;
+    n=Math.max(0,Math.min(scenes.length-1,n)); if(n===cur)return;
+    busy=true; cur=n; render();
+    wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
+    setTimeout(function(){busy=false},620);
+  }
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight')go(cur+1); if(e.key==='ArrowLeft')go(cur-1);
+  });
+  var tx=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(tx===null)return; var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>60){dx<0?go(cur+1):go(cur-1)} tx=null;
+  },{passive:true});
+  document.querySelectorAll('[data-goto]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();go(parseInt(a.dataset.goto,10))});
+  });
+  render();
+
+  /* ---- Book My Chair ---- */
+  var SVC=["Men's Haircut","Fade / Taper","Beard Trim","Men's Shave","Head Shave","Hair & Styling (Women)"],
+      WHO=['a man','a woman','a kid','a senior'],
+      TIMES=['Morning','Afternoon','Late afternoon'];
+  var state={svc:0,who:0,day:0,time:1};
+  function dayOptions(){
+    var out=[], now=new Date();
+    for(var i=0;i<4;i++){
+      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+      var lbl=(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-US',{weekday:'short'}))+
+        ' · '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+      out.push({lbl:lbl, full:d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})});
+    }
+    return out;
+  }
+  var DAYS=dayOptions();
+  function chipGroup(el, items, key, fmt){
+    items.forEach(function(it,i){
+      var b=document.createElement('button'); b.type='button';
+      b.textContent=fmt?fmt(it):it; if(i===state[key])b.classList.add('on');
+      b.addEventListener('click',function(){
+        state[key]=i;
+        [].forEach.call(el.children,function(c,j){c.classList.toggle('on',j===i)});
+        update();
+      });
+      el.appendChild(b);
+    });
+  }
+  chipGroup(document.getElementById('svcChips'), SVC, 'svc');
+  chipGroup(document.getElementById('whoChips'), WHO.map(function(w){return w.replace(/^a /,'')}), 'who');
+  chipGroup(document.getElementById('dayChips'), DAYS, 'day', function(d){return d.lbl});
+  chipGroup(document.getElementById('timeChips'), TIMES, 'time');
+  var bname=document.getElementById('bname'), ticket=document.getElementById('ticket'), send=document.getElementById('sendBook');
+  function update(){
+    var name=bname.value.trim();
+    var txt='Hi Frank\'s Barber & Beauty! I\'d like to book a chair.\n'+
+      'Service: '+SVC[state.svc]+'\nFor: '+WHO[state.who]+'\nWhen: '+DAYS[state.day].full+' — '+TIMES[state.time].toLowerCase()+
+      (name?'\nName: '+name:'')+((state.who===2&&(state.svc===3||state.svc===4))?'\nNote: this booking is for a kid — please confirm the right service for him.':'')+'\nPlease confirm the price and my spot. Thank you!';
+    ticket.textContent=txt;
+    send.href='https://wa.me/19098790494?text='+encodeURIComponent(txt);
+  }
+  bname.addEventListener('input',update);
+  update();
+
+  /* ---- mailto form ---- */
+  document.getElementById('cform').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f-name').value.trim(),
+        t=document.getElementById('f-topic').value,
+        m=document.getElementById('f-msg').value.trim();
+    var body='Name: '+n+'\nTopic: '+t+'\n\n'+m;
+    window.location.href='mailto:computel4554@gmail.com?subject='+encodeURIComponent('Website request — '+t+' — Frank\'s Barber & Beauty Shop')+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>
