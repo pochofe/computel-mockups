@@ -193,7 +193,7 @@ html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
   <span class="pv">Vista previa — <b>Computel.dev</b></span>
   <span class="sp"></span>
   <a class="btn btn-call" href="tel:+19094213770">☎ Call</a>
-  <a class="btn btn-wa" href="https://wa.me/19094213770?text=Hi%20Tortas%20Ahogadas%20Chapala!%20I%27d%20like%20to%20place%20a%20pickup%20order." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-wa" href="sms:+19094213770?&body=Hi%20Tortas%20Ahogadas%20Chapala!%20I%27d%20like%20to%20place%20a%20pickup%20order.">Text us</a>
 </header>
 <div class="progress" id="progress"></div>
 <div class="wipe" id="wipe"></div>
@@ -209,7 +209,7 @@ html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
       <p class="lede rise">The original drowned torta — birote bread, carnitas and chile sauce — plus tacos, caldos and aguas frescas, right here in Rialto.</p>
       <div class="row rise">
         <span class="chip"><span class="stars">★</span> 4.6 · 148 Google reviews</span>
-        <a class="btn btn-wa" href="https://wa.me/19094213770?text=Hi%20Tortas%20Ahogadas%20Chapala!%20I%27d%20like%20to%20place%20a%20pickup%20order." target="_blank" rel="noopener">Order on WhatsApp</a>
+        <a class="btn btn-wa" href="sms:+19094213770?&body=Hi%20Tortas%20Ahogadas%20Chapala!%20I%27d%20like%20to%20place%20a%20pickup%20order.">Order by text</a>
         <a class="btn btn-call" href="tel:+19094213770">☎ (909) 421-3770</a>
       </div>
       <p class="micro rise">Stock photography — the real dishes get photographed for the live site.</p>
@@ -253,7 +253,7 @@ html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
     <div class="inner">
       <span class="kicker rise">Skip the line</span>
       <h2 class="rise">Build your pickup order</h2>
-      <p class="lede rise" style="color:var(--ink2)">Tap what you want — your order and total are written for you. Send it on WhatsApp and it's ready when you arrive.</p>
+      <p class="lede rise" style="color:var(--ink2)">Tap what you want — your order and total are written for you. Send it by text and it's ready when you arrive.</p>
       <div class="tool rise">
         <h3>Your order</h3>
         <div class="tgrid" id="tgrid"></div>
@@ -267,9 +267,9 @@ html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
         <div class="ticket" id="ticket" aria-live="polite"></div>
         <div class="totalrow">
           <span class="tot" id="total">$0.00 <small>estimated total</small></span>
-          <a class="btn btn-wa" id="sendOrder" href="https://wa.me/19094213770" target="_blank" rel="noopener">Send order on WhatsApp →</a>
+          <a class="btn btn-wa" id="sendOrder" href="sms:+19094213770">Send order by text →</a>
         </div>
-        <p class="micro">Prices from the shop's own Uber Eats menu (Dec 2026) — in-store prices may vary. You pay at pickup; the shop confirms your order on WhatsApp.</p>
+        <p class="micro">Prices from the shop's own Uber Eats menu (Dec 2026) — in-store prices may vary. You pay at pickup; the shop confirms your order by text.</p>
       </div>
     </div>
   </section>
@@ -301,7 +301,7 @@ html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
       <h2 class="rise">Caldos, burritos<br>&amp; carne por libra</h2>
       <p class="lede rise">Carne en su jugo ($24.70), menudo and pozole on the stove, wet burritos ($16.55) — and carnitas by the pound ($22.10) when the whole family is coming over.</p>
       <div class="row rise">
-        <a class="btn btn-wa" href="https://wa.me/19094213770?text=Hi!%20I%27d%20like%20to%20order%20carne%20por%20libra%20for%20pickup." target="_blank" rel="noopener">Order for the family</a>
+        <a class="btn btn-wa" href="sms:+19094213770?&body=Hi!%20I%27d%20like%20to%20order%20carne%20por%20libra%20for%20pickup.">Order for the family</a>
         <a class="btn btn-call" href="tel:+19094213770">☎ Call the counter</a>
       </div>
       <p class="micro rise">Prices from the shop's own Uber Eats menu, Dec 2026. Stock photography.</p>
@@ -341,7 +341,7 @@ html.js .scene.active .rise:nth-child(5){animation-delay:.28s}
 
 <div class="bottombar">
   <a class="btn btn-call" href="tel:+19094213770">☎ Call</a>
-  <a class="btn btn-wa" href="https://wa.me/19094213770?text=Hi%20Tortas%20Ahogadas%20Chapala!%20I%27d%20like%20to%20place%20a%20pickup%20order." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn btn-wa" href="sms:+19094213770?&body=Hi%20Tortas%20Ahogadas%20Chapala!%20I%27d%20like%20to%20place%20a%20pickup%20order.">Text us</a>
 </div>
 
 <script>
@@ -418,12 +418,12 @@ document.documentElement.classList.add('js');
     var total=0, lines=[];
     ITEMS.forEach(function(it,i){ if(qty[i]>0){ total+=it.p*qty[i]; lines.push(qty[i]+' × '+it.n+' — '+money(it.p*qty[i])); }});
     totalEl.innerHTML=money(total)+' <small>estimated total</small>';
-    if(!lines.length){ ticket.textContent=''; send.href='https://wa.me/19094213770'; return; }
+    if(!lines.length){ ticket.textContent=''; send.href='sms:+19094213770'; return; }
     var name=pname.value.trim();
     var txt='Hi Tortas Ahogadas Chapala! I\'d like to order for pickup'+(name?' ('+name+')':'')+':\n'+lines.join('\n')+
       (qty[0]>0?'\nAhogada heat: '+heat.value:'')+'\nPickup: '+ptime.value+'\nEstimated total: '+money(total);
     ticket.textContent=txt;
-    send.href='https://wa.me/19094213770?text='+encodeURIComponent(txt);
+    send.href='sms:+19094213770?&body='+encodeURIComponent(txt);
   }
   [heat,pname,ptime].forEach(function(el){el.addEventListener('input',update);el.addEventListener('change',update)});
   update();
@@ -439,6 +439,6 @@ document.documentElement.classList.add('js');
   });
 })();
 </script>
-<a href="https://pochofe.github.io/computel-mockups/" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#0d1526;color:#ffffff;padding:10px 16px;border-radius:999px;font-family:Arial,sans-serif;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,0.35)">🚩 Menú</a>
+<a href="https://pochofe.github.io/computel-mockups/" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#13213D;color:#fff;text-decoration:none;font:600 15px system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)">🚩 Menú</a>
 </body>
 </html>
