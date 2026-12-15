@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Tint Place — Window Tint, PPF & Wraps | San Bernardino, CA</title>
+<meta name="description" content="The Tint Place in San Bernardino, CA. 5.0-star rated ceramic window tint, paint protection film and vinyl wraps. Call or text (909) 485-8778 for an appointment.">
+<style>
+  :root{
+    --bg:#10151d;
+    --bg2:#161e29;
+    --panel:#1b2534;
+    --panel2:#212d40;
+    --line:#2c3a4f;
+    --ice:#5fd7f2;
+    --ice-deep:#22a8cf;
+    --silver:#e8eef5;
+    --muted:#9db0c3;
+    --good:#3ddc97;
+    --bad:#ff6b6b;
+    --amber:#ffc857;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--silver);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  section[id],div[id]{scroll-margin-top:86px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:10px}
+  .kicker{color:var(--ice);text-transform:uppercase;font-size:.78rem;font-weight:700;letter-spacing:.18em;margin-bottom:10px}
+  .sub{color:var(--muted);max-width:640px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-ice{background:linear-gradient(135deg,var(--ice),var(--ice-deep));color:#06222e;box-shadow:0 8px 24px rgba(34,168,207,.35)}
+  .btn-ghost{background:transparent;color:var(--silver);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ice)}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(16,21,29,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:12px}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .logo-mark{
+    width:42px;height:42px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(150deg,#3d4c63 0%,#1b2534 55%,#0d1420 100%);
+    border:1px solid var(--line);position:relative;overflow:hidden;
+  }
+  .logo-mark::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(95,215,242,.5) 48%,transparent 62%)}
+  .logo b{font-size:1.12rem;display:block;line-height:1.1}
+  .logo span{font-size:.74rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:.93rem;font-weight:600}
+  .nav-links a:hover{color:var(--ice)}
+  .nav-cta{display:flex;gap:9px}
+  .nav-cta .btn{padding:9px 18px;font-size:.9rem;white-space:nowrap}
+  .nav-links a{white-space:nowrap}
+  @media(max-width:920px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:74px 0 64px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 85% -10%,rgba(95,215,242,.16),transparent 60%),
+      radial-gradient(700px 380px at -10% 110%,rgba(34,168,207,.12),transparent 60%),
+      linear-gradient(180deg,#131a25,var(--bg));
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .stars{color:var(--amber);font-size:1.05rem;letter-spacing:2px}
+  .rating-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .rating-line .score{font-weight:800;font-size:1.05rem}
+  .rating-line .count{color:var(--muted);font-size:.93rem}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.4rem);margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:var(--ice)}
+  .hero p.lead{color:var(--muted);font-size:1.08rem;max-width:520px;margin-bottom:28px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .hero-points{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+  .hero-points span::before{content:"✓";color:var(--good);font-weight:800;margin-right:6px}
+
+  /* glass visual */
+  .glass-card{
+    background:linear-gradient(160deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+    box-shadow:0 24px 50px rgba(0,0,0,.4);
+  }
+  .glass-card h3{font-size:.95rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+  .car-window{
+    height:190px;border-radius:14px;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#7fb6cf 0%,#a8c8d8 45%,#5d7d8f 46%,#42586a 100%);
+    border:1px solid #31435c;
+  }
+  .car-window .tint-half{
+    position:absolute;top:0;right:0;bottom:0;width:52%;
+    background:linear-gradient(180deg,rgba(10,16,24,.88),rgba(10,16,24,.94));
+    border-left:3px solid #0a0f16;
+  }
+  .car-window .lbl{
+    position:absolute;bottom:10px;font-size:.72rem;font-weight:700;letter-spacing:.06em;
+    background:rgba(10,16,24,.65);padding:4px 9px;border-radius:6px;color:#eaf6fb;
+  }
+  .lbl-l{left:10px}.lbl-r{right:10px}
+  .glass-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .glass-stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:center}
+  .glass-stats b{display:block;font-size:1.02rem;color:var(--ice)}
+  .glass-stats span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+  @media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+  .svc{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;transition:border-color .15s ease, transform .15s ease;
+  }
+  .svc:hover{border-color:var(--ice-deep);transform:translateY(-3px)}
+  .svc .ico{font-size:1.6rem;margin-bottom:10px}
+  .svc h3{font-size:1.06rem;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:.93rem}
+
+  /* ---------- tool ---------- */
+  .tool-sec{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tool{
+    margin-top:34px;background:var(--panel);border:1px solid var(--line);
+    border-radius:22px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.35);
+  }
+  .tool h3{font-size:1.15rem;margin-bottom:4px}
+  .tool .hint{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .step-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);margin:20px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    padding:11px 17px;border-radius:999px;border:2px solid var(--line);
+    background:var(--bg2);color:var(--silver);font-weight:600;font-size:.94rem;cursor:pointer;
+    transition:all .13s ease;
+  }
+  .chip:hover{border-color:var(--ice)}
+  .chip.sel{border-color:var(--ice);background:rgba(95,215,242,.14);color:#dff6fd}
+  .chip .vlt{display:inline-block;width:15px;height:15px;border-radius:4px;vertical-align:-2px;margin-right:8px;border:1px solid #54687f}
+  .tool-result{
+    margin-top:26px;border-radius:16px;padding:22px;display:none;
+    border:1.5px solid var(--line);background:var(--bg2);
+  }
+  .tool-result.show{display:block}
+  .verdict{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .verdict.ok{color:var(--good)}
+  .verdict.no{color:var(--bad)}
+  .tool-result p{color:var(--muted);font-size:.97rem;max-width:640px}
+  .tool-result .benefit{margin-top:10px;color:var(--silver);font-size:.95rem}
+  .tool-result .benefit b{color:var(--ice)}
+  .tool-cta{margin-top:18px;display:flex;gap:11px;flex-wrap:wrap}
+  .tool-note{margin-top:16px;font-size:.8rem;color:var(--muted)}
+
+  /* ---------- shades ---------- */
+  .film-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  @media(max-width:760px){.film-grid{grid-template-columns:1fr}}
+  .film{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .film h3{font-size:1.2rem;margin-bottom:6px}
+  .film .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#06222e;background:var(--ice);border-radius:6px;padding:3px 9px;margin-bottom:12px}
+  .film .tag.alt{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .film ul{list-style:none;margin-top:12px}
+  .film li{color:var(--muted);font-size:.95rem;padding:5px 0 5px 22px;position:relative}
+  .film li::before{content:"—";position:absolute;left:2px;color:var(--ice)}
+  .shade-demo{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .shade-stage{
+    height:170px;border-radius:14px;border:1px solid #31435c;position:relative;overflow:hidden;
+    background:linear-gradient(180deg,#8fc3dd 0%,#bcd9e8 55%,#6d8ea3 56%,#4c667c 100%);
+    transition:background .25s ease;
+  }
+  .shade-stage .film-layer{position:absolute;inset:0;background:#05090f;opacity:.3;transition:opacity .25s ease}
+  .shade-stage .stage-lbl{
+    position:absolute;left:12px;bottom:12px;background:rgba(8,13,20,.72);color:#eaf6fb;
+    padding:6px 12px;border-radius:8px;font-weight:700;font-size:.88rem;
+  }
+  .shade-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .shade-info{margin-top:14px;color:var(--muted);font-size:.95rem;min-height:1.5em}
+  .shade-info b{color:var(--silver)}
+
+  /* ---------- reviews ---------- */
+  .rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+  @media(max-width:760px){.rev-grid{grid-template-columns:1fr}}
+  .rev{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .rev .stars{font-size:.95rem;margin-bottom:12px}
+  .rev p{font-size:1.02rem;line-height:1.6}
+  .rev footer{margin-top:14px;color:var(--muted);font-size:.86rem}
+  .rev-badge{
+    margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+    background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;
+  }
+  .rev-badge .big{font-size:2rem;font-weight:800;color:var(--ice)}
+
+  /* ---------- why ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  @media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.why-grid{grid-template-columns:1fr}}
+  .why{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center}
+  .why .num{font-size:1.7rem;font-weight:800;color:var(--ice);display:block;margin-bottom:6px}
+  .why .num-text{font-size:1.15rem;padding-top:8px}
+  .why p{color:var(--muted);font-size:.92rem}
+
+  /* ---------- contact ---------- */
+  .contact-sec{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px;align-items:start}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  .hours{width:100%;border-collapse:collapse}
+  .hours td{padding:9px 4px;border-bottom:1px solid var(--line);color:var(--muted);font-size:.97rem}
+  .hours td:last-child{text-align:right;color:var(--silver);font-weight:600}
+  .hours tr.today td{color:var(--ice);font-weight:700}
+  .contact-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .contact-card h3{margin-bottom:12px}
+  .contact-card p{color:var(--muted);margin-bottom:8px}
+  .contact-card .big-phone{font-size:1.5rem;font-weight:800;color:var(--silver);text-decoration:none;display:inline-block;margin:8px 0 18px}
+  .contact-card .big-phone:hover{color:var(--ice)}
+
+  footer.site{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;text-align:center}
+  footer.site b{color:var(--silver)}
+
+  /* sticky mobile bar */
+  .sticky-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(13,18,26,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);
+  }
+  .sticky-bar a{flex:1;text-align:center;padding:13px;border-radius:12px;font-weight:700;text-decoration:none;font-size:.98rem}
+  .sticky-bar .call{background:linear-gradient(135deg,var(--ice),var(--ice-deep));color:#06222e}
+  .sticky-bar .text{background:var(--panel2);color:var(--silver);border:1px solid var(--line)}
+  @media(max-width:760px){.sticky-bar{display:flex}}
+
+  /* floating menu pill (mockup hub) */
+  .menu-pill{
+    position:fixed;left:14px;bottom:86px;z-index:55;
+    background:#13213d;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;
+    padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);
+    box-shadow:0 8px 22px rgba(0,0,0,.4);
+  }
+  @media(min-width:761px){.menu-pill{bottom:16px}}
+  @media(max-width:760px){.menu-pill{font-size:.78rem;padding:7px 12px;bottom:88px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span><b>The Tint Place</b><span>San Bernardino, CA</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#shade-finder">Shade Finder</a>
+      <a href="#films">Films</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+19094858778">Call</a>
+      <a class="btn btn-ice" href="sms:+19094858778?&body=Hi%20The%20Tint%20Place!%20I%27d%20like%20a%20quote%20for%20window%20tint.">Text Us</a>
+    </div>
+  </div>
+</header>
+
+<!-- 1 · HERO -->
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="rating-line">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span class="score">5.0</span>
+        <span class="count">· about 190 Google reviews</span>
+      </div>
+      <h1>Cooler car. <em>Legal shade.</em> Zero guesswork.</h1>
+      <p class="lead">Ceramic window tint, paint protection film and wraps in San Bernardino — installed by a local shop your neighbors rate a perfect 5.0. By appointment, so your car gets our full attention.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-ice" href="sms:+19094858778?&body=Hi%20The%20Tint%20Place!%20I%27d%20like%20a%20quote%20for%20window%20tint.">💬 Text for a Quote</a>
+        <a class="btn btn-ghost" href="tel:+19094858778">📞 (909) 485-8778</a>
+      </div>
+      <div class="hero-points">
+        <span>Ceramic &amp; carbon films</span>
+        <span>PPF / XPEL</span>
+        <span>Dealership work welcome</span>
+      </div>
+    </div>
+    <div class="glass-card" aria-label="Tint comparison visual">
+      <h3>Same window · with and without ceramic tint</h3>
+      <div class="car-window">
+        <div class="tint-half"></div>
+        <span class="lbl lbl-l">NO TINT</span>
+        <span class="lbl lbl-r">CERAMIC TINT</span>
+      </div>
+      <div class="glass-stats">
+        <div><b>Up to 99%</b><span>UV blocked*</span></div>
+        <div><b>Less</b><span>Heat &amp; glare</span></div>
+        <div><b>Safer</b><span>Interior &amp; skin</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2 · SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2>Everything your glass — and paint — needs</h2>
+    <p class="sub">One shop for tint, protection and styling. Cars, trucks, SUVs — and fleets through our dealership partners.</p>
+    <div class="svc-grid">
+      <div class="svc"><div class="ico">🪟</div><h3>Ceramic Window Tint</h3><p>Nano-ceramic film with strong heat rejection, up to 99% UV protection and a clean, factory look.</p></div>
+      <div class="svc"><div class="ico">⬛</div><h3>Carbon Window Tint</h3><p>A deep matte finish with strong heat and glare control — a step up from basic dyed film.</p></div>
+      <div class="svc"><div class="ico">🛡️</div><h3>Paint Protection Film</h3><p>XPEL paint protection film shields your paint from rock chips, road debris and scratches — nearly invisible once installed.</p></div>
+      <div class="svc"><div class="ico">🎨</div><h3>Vinyl Wrap</h3><p>Change your car's color or add accents with a removable vinyl wrap. Full wraps, roofs, hoods and chrome deletes.</p></div>
+      <div class="svc"><div class="ico">💡</div><h3>Tail Light Tint</h3><p>A subtle smoked look for tail lights and markers, installed clean with no bubbles or peeling edges. Ask us which options stay street-legal on your vehicle.</p></div>
+      <div class="svc"><div class="ico">☀️</div><h3>Clear Windshield Film</h3><p>Nearly clear film for the windshield that blocks UV and cuts heat — protection without changing your view.</p></div>
+      <div class="svc"><div class="ico">↩️</div><h3>Tint Removal</h3><p>Old, bubbling or purple tint removed safely, including rear-window defroster lines, and ready for fresh film.</p></div>
+      <div class="svc"><div class="ico">🏢</div><h3>Dealership Services</h3><p>We serve local dealerships with consistent, on-schedule tint and PPF installs their customers love.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · THE TOOL -->
+<section class="tool-sec" id="shade-finder">
+  <div class="wrap">
+    <p class="kicker">Try it now · 15 seconds</p>
+    <h2>California Legal Shade Finder</h2>
+    <p class="sub">Pick a window and a shade. We'll instantly tell you if it's legal in California — and what that shade does for heat and glare.</p>
+
+    <div class="tool">
+      <h3>Build your setup</h3>
+      <p class="hint">Two taps. No forms, no email — just your answer.</p>
+
+      <p class="step-label">Step 1 · Which window?</p>
+      <div class="chips" id="windowChips" role="group" aria-label="Choose a window">
+        <button class="chip" data-window="front">Front side windows</button>
+        <button class="chip" data-window="rear">Rear side windows</button>
+        <button class="chip" data-window="back">Rear windshield</button>
+        <button class="chip" data-window="shield">Windshield strip</button>
+      </div>
+
+      <p class="step-label">Step 2 · How dark? (VLT = light that gets through)</p>
+      <div class="chips" id="shadeChips" role="group" aria-label="Choose a shade">
+        <button class="chip" data-shade="70"><span class="vlt" style="background:rgba(160,200,220,.25)"></span>70% · Light</button>
+        <button class="chip" data-shade="50"><span class="vlt" style="background:rgba(140,175,200,.45)"></span>50% · Medium-light</button>
+        <button class="chip" data-shade="35"><span class="vlt" style="background:rgba(110,140,170,.62)"></span>35% · Medium</button>
+        <button class="chip" data-shade="20"><span class="vlt" style="background:rgba(70,95,125,.8)"></span>20% · Dark</button>
+        <button class="chip" data-shade="5"><span class="vlt" style="background:rgba(15,22,32,.96)"></span>5% · Limo</button>
+      </div>
+
+      <p class="hint" id="toolHint" style="margin-top:18px"></p>
+      <div class="tool-result" id="toolResult" aria-live="polite">
+        <div class="verdict" id="verdict"></div>
+        <p id="verdictText"></p>
+        <p class="benefit" id="benefitText"></p>
+        <div class="tool-cta">
+          <a class="btn btn-ice" id="toolSms" href="sms:+19094858778">💬 Text Us for Your Quote</a>
+          <a class="btn btn-ghost" href="tel:+19094858778">📞 Call (909) 485-8778</a>
+        </div>
+      </div>
+      <p class="tool-note">Guide based on California Vehicle Code §26708: front side windows must let at least 70% of light through; rear windows may be darker when the vehicle has mirrors on both sides; the windshield may only be tinted on the top 4 inches. Always confirm your setup with us before installing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · FILMS & SHADES -->
+<section id="films">
+  <div class="wrap">
+    <p class="kicker">Films &amp; shades</p>
+    <h2>Ceramic or carbon? Here's the honest difference</h2>
+    <p class="sub">Both beat basic dyed film. The right choice depends on how much heat rejection you want.</p>
+
+    <div class="film-grid">
+      <div class="film">
+        <span class="tag">Best heat rejection</span>
+        <h3>Ceramic Film</h3>
+        <p style="color:var(--muted)">Nano-ceramic particles block heat before it gets in — without metal, so it never interferes with your phone, GPS or radio signal.</p>
+        <ul>
+          <li>Blocks infrared heat, not just visible light</li>
+          <li>Blocks up to 99% of UV rays*</li>
+          <li>No signal interference; color-stable over time</li>
+          <li>Well suited to Inland Empire summers</li>
+        </ul>
+      </div>
+      <div class="film">
+        <span class="tag alt">Great value</span>
+        <h3>Carbon Film</h3>
+        <p style="color:var(--muted)">Carbon particles give a rich, dark matte look with solid heat control at a friendlier price than ceramic.</p>
+        <ul>
+          <li>Deep matte finish many owners prefer</li>
+          <li>Strong glare and heat reduction</li>
+          <li>Won't fade or turn purple over time</li>
+          <li>Metal-free — no signal interference</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="shade-demo">
+      <h3 style="margin-bottom:6px">See the shades</h3>
+      <p style="color:var(--muted);font-size:.95rem">Tap a shade to preview how dark it looks on glass. Lower number = darker film = less light through (VLT).</p>
+      <div class="shade-stage" style="margin-top:16px">
+        <div class="film-layer" id="filmLayer"></div>
+        <span class="stage-lbl" id="stageLbl">35% VLT · Medium</span>
+      </div>
+      <div class="shade-btns" id="shadeBtns">
+        <button class="chip" data-demo="70">70%</button>
+        <button class="chip" data-demo="50">50%</button>
+        <button class="chip sel" data-demo="35">35%</button>
+        <button class="chip" data-demo="20">20%</button>
+        <button class="chip" data-demo="5">5%</button>
+      </div>
+      <p class="shade-info" id="shadeInfo"><b>35% VLT</b> — a balanced look: real privacy and glare control, still easy to see out at night.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · REVIEWS -->
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Reviews</p>
+    <h2>Neighbors who already made the drive</h2>
+    <div class="rev-badge">
+      <span class="big">5.0</span>
+      <span><span class="stars">★★★★★</span><br><span style="color:var(--muted)">Average rating across about 190 Google reviews</span></span>
+    </div>
+    <div class="rev-grid">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Highly recommend this local shop! Ernie was incredibly welcoming, and booking my slot over the phone was a breeze. This was my very first time getting my car windows tinted, and they finished the entire job in less time than they intended."</p>
+        <footer>— Google review</footer>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"I knew I wanted to come back and get the ceramic UV protected tint on my new car and it's GORGEOUS — he did a great job in under 3 hours."</p>
+        <footer>— Google review</footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · WHY US -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker">Why The Tint Place</p>
+    <h2>A perfect score doesn't happen by accident</h2>
+    <div class="why-grid">
+      <div class="why"><span class="num">5.0 ★</span><p>Perfect average rating from about 190 Google reviews — every job has to earn it.</p></div>
+      <div class="why"><span class="num num-text">Dealer-trusted</span><p>Local dealerships send us their cars for tint and paint protection film.</p></div>
+      <div class="why"><span class="num num-text">By appointment</span><p>Book by call or text and your slot is yours — no waiting room, no rushed installs.</p></div>
+      <div class="why"><span class="num">7 days a week</span><p>Open every day, including Sundays until 2 PM, to fit real schedules.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="wrap">
+    <p class="kicker">Visit us</p>
+    <h2>Book your appointment today</h2>
+    <p class="sub">Call or text — that's it. We'll confirm your slot and the right film for your car.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>The Tint Place</h3>
+        <p>205 W Benedict St, Ste 16<br>San Bernardino, CA 92408</p>
+        <a class="big-phone" href="tel:+19094858778">(909) 485-8778</a>
+        <div style="display:flex;gap:11px;flex-wrap:wrap">
+          <a class="btn btn-ice" href="sms:+19094858778?&body=Hi%20The%20Tint%20Place!%20I%27d%20like%20to%20book%20an%20appointment.">💬 Text to Book</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=The+Tint+Place+205+W+Benedict+St+Ste+16+San+Bernardino+CA+92408" target="_blank" rel="noopener">📍 Get Directions</a>
+        </div>
+        <p style="margin-top:16px">Instagram: <a href="https://www.instagram.com/thetintplace909" target="_blank" rel="noopener" style="color:var(--ice);font-weight:600">@thetintplace909</a></p>
+      </div>
+      <div class="contact-card">
+        <h3>Hours</h3>
+        <table class="hours" id="hoursTable">
+          <tr data-day="1"><td>Monday</td><td>8:30 AM – 6:00 PM</td></tr>
+          <tr data-day="2"><td>Tuesday</td><td>8:30 AM – 6:00 PM</td></tr>
+          <tr data-day="3"><td>Wednesday</td><td>8:30 AM – 6:00 PM</td></tr>
+          <tr data-day="4"><td>Thursday</td><td>8:30 AM – 6:00 PM</td></tr>
+          <tr data-day="5"><td>Friday</td><td>8:30 AM – 6:00 PM</td></tr>
+          <tr data-day="6"><td>Saturday</td><td>8:30 AM – 6:00 PM</td></tr>
+          <tr data-day="0"><td>Sunday</td><td>8:30 AM – 2:00 PM</td></tr>
+        </table>
+        <p style="margin-top:14px;font-size:.88rem">Open 7 days a week. Appointments recommended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <b>The Tint Place</b> · 205 W Benedict St, Ste 16, San Bernardino, CA 92408 · (909) 485-8778<br>
+    <span style="font-size:.8rem">*UV and heat figures are typical published values for ceramic window film. Shade legality guide is general information, not legal advice.</span>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <a class="call" href="tel:+19094858778">📞 Call</a>
+  <a class="text" href="sms:+19094858778?&body=Hi%20The%20Tint%20Place!%20I%27d%20like%20a%20quote%20for%20window%20tint.">💬 Text for a Quote</a>
+</div>
+
+
+<script>
+(function(){
+  "use strict";
+  var PHONE = "+19094858778";
+  var sel = { window:null, shade:null };
+
+  var windowNames = {
+    front:"Front side windows",
+    rear:"Rear side windows",
+    back:"Rear windshield",
+    shield:"Windshield strip"
+  };
+
+  var rules = {
+    front: function(v){ return v >= 70; },
+    rear:  function(v){ return true; },
+    back:  function(v){ return true; },
+    shield:function(v){ return true; }
+  };
+
+  var explanations = {
+    front: {
+      ok:  "California requires front side windows to let at least 70% of light through (VLT 70% or lighter). This shade keeps you legal.",
+      no:  "California requires front side windows to let at least 70% of light through. This shade is too dark for the front sides — it's a fix-it ticket risk. Go 70% up front and save the dark shades for the rear."
+    },
+    rear: {
+      ok: "Rear side windows can be any darkness in California, as long as your vehicle has mirrors on both sides. This shade is legal back here.",
+      no: ""
+    },
+    back: {
+      ok: "The rear windshield can be any darkness in California when your vehicle has dual side mirrors. This shade is legal — and it's where a dark shade makes the biggest difference for privacy and heat.",
+      no: ""
+    },
+    shield: {
+      ok: "Only the top 4 inches of the windshield may be tinted in California — that's the strip this refers to. Within that strip, this shade is fine. (The rest of the windshield can take nearly-clear UV film instead.)",
+      no: ""
+    }
+  };
+
+  var benefits = {
+    70:"<b>Benefit:</b> the lightest touch — strong UV protection and mild glare control while looking almost factory-clear.",
+    50:"<b>Benefit:</b> noticeable heat and glare reduction with an easy, stock-looking finish.",
+    35:"<b>Benefit:</b> the sweet spot for most drivers — real privacy, strong glare control, still comfortable at night.",
+    20:"<b>Benefit:</b> serious privacy and heat rejection; a bold look for rear glass.",
+    5:"<b>Benefit:</b> maximum privacy and glare control — the classic limo look, for rear glass only in California."
+  };
+
+  var result = document.getElementById('toolResult');
+  var verdict = document.getElementById('verdict');
+  var verdictText = document.getElementById('verdictText');
+  var benefitText = document.getElementById('benefitText');
+  var toolSms = document.getElementById('toolSms');
+  var toolHint = document.getElementById('toolHint');
+
+  var stripBenefit = "<b>Benefit:</b> cuts the worst of the sun's glare on bright Inland Empire drives, right where it hits your eyes.";
+
+  function update(){
+    if(!sel.window && !sel.shade){ toolHint.textContent = ""; return; }
+    if(!sel.window){ toolHint.textContent = "☝️ Now pick which window (Step 1)."; return; }
+    if(!sel.shade){ toolHint.textContent = "👇 Now pick how dark (Step 2)."; return; }
+    toolHint.textContent = "";
+    var v = parseInt(sel.shade, 10);
+    var legal = rules[sel.window](v);
+    verdict.className = "verdict " + (legal ? "ok" : "no");
+    verdict.textContent = legal ? "✅ Legal in California" : "⚠️ Not legal in California";
+    verdictText.textContent = explanations[sel.window][legal ? "ok" : "no"];
+    var msg;
+    if(!legal){
+      benefitText.innerHTML = "<b>The legal way to get this look:</b> 70% on the front sides keeps you legal — and you can still go as dark as you like on the rear glass, where it makes the biggest difference.";
+      msg = "Hi The Tint Place! I used your Shade Finder: I wanted " + sel.shade + "% on my " +
+            windowNames[sel.window].toLowerCase() + " but learned that's not legal in CA. " +
+            "Can I get a quote for a legal setup (70% front, darker in back)?";
+    } else {
+      benefitText.innerHTML = sel.window === "shield" ? stripBenefit : benefits[sel.shade];
+      msg = "Hi The Tint Place! I used your Shade Finder: " + windowNames[sel.window] +
+            " at " + sel.shade + "% VLT (legal in CA). Can I get a quote?";
+    }
+    toolSms.href = "sms:" + PHONE + "?&body=" + encodeURIComponent(msg);
+    result.classList.add('show');
+  }
+
+  function wireChips(containerId, key){
+    var c = document.getElementById(containerId);
+    c.addEventListener('click', function(e){
+      var btn = e.target.closest('.chip');
+      if(!btn) return;
+      var sibs = c.querySelectorAll('.chip');
+      for(var i=0;i<sibs.length;i++) sibs[i].classList.remove('sel');
+      btn.classList.add('sel');
+      sel[key] = btn.getAttribute(key === 'window' ? 'data-window' : 'data-shade');
+      update();
+    });
+  }
+  wireChips('windowChips','window');
+  wireChips('shadeChips','shade');
+
+  /* shade demo */
+  var layer = document.getElementById('filmLayer');
+  var stageLbl = document.getElementById('stageLbl');
+  var shadeInfo = document.getElementById('shadeInfo');
+  var demoNotes = {
+    70:{o:.12,t:"<b>70% VLT</b> — barely-there tint: UV protection with an almost clear, factory look."},
+    50:{o:.30,t:"<b>50% VLT</b> — a light smoke: mild privacy, easy night visibility."},
+    35:{o:.48,t:"<b>35% VLT</b> — a balanced look: real privacy and glare control, still easy to see out at night."},
+    20:{o:.66,t:"<b>20% VLT</b> — dark and private; a favorite for rear side windows and back glass."},
+    5:{o:.85,t:"<b>5% VLT</b> — limo dark: maximum privacy. Rear glass only in California."}
+  };
+  var demoBtns = document.getElementById('shadeBtns');
+  demoBtns.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    var sibs = demoBtns.querySelectorAll('.chip');
+    for(var i=0;i<sibs.length;i++) sibs[i].classList.remove('sel');
+    btn.classList.add('sel');
+    var v = btn.getAttribute('data-demo');
+    layer.style.opacity = demoNotes[v].o;
+    stageLbl.textContent = v + "% VLT" + (v==="35" ? " · Medium" : v==="70" ? " · Light" : v==="50" ? " · Medium-light" : v==="20" ? " · Dark" : " · Limo");
+    shadeInfo.innerHTML = demoNotes[v].t;
+  });
+  layer.style.opacity = demoNotes[35].o;
+
+  /* highlight today's hours */
+  var today = new Date().getDay();
+  var rows = document.querySelectorAll('#hoursTable tr');
+  for(var i=0;i<rows.length;i++){
+    if(parseInt(rows[i].getAttribute('data-day'),10) === today){
+      rows[i].classList.add('today');
+      rows[i].cells[0].textContent += " · Today";
+    }
+  }
+})();
+</script>
+</body>
+</html>

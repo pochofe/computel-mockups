@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mastercoat Auto Supplies and Paint — Highland Ave, San Bernardino</title>
+<meta name="description" content="Mastercoat Auto Supplies and Paint — automotive paint mixed by your factory code, primers, clearcoat, spray equipment and body supplies. 3525 Highland Ave, Unit D, San Bernardino, CA. (909) 936-1404.">
+<meta property="og:title" content="Mastercoat Auto Supplies and Paint">
+<meta property="og:description" content="Find your paint code and how much paint you need — before you drive over. Highland Ave, San Bernardino.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23FF3D2E'/%3E%3Cstop offset='.25' stop-color='%23FF8A00'/%3E%3Cstop offset='.45' stop-color='%23FFD500'/%3E%3Cstop offset='.65' stop-color='%232FBF71'/%3E%3Cstop offset='.85' stop-color='%230090FF'/%3E%3Cstop offset='1' stop-color='%237A3CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23101523'/%3E%3Crect x='10' y='26' width='44' height='12' rx='6' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ice:#F6F7F9;
+    --paper:#FFFFFF;
+    --ink:#12151C;
+    --ink2:#3D4454;
+    --midnight:#0E1320;
+    --midnight2:#161D2E;
+    --cobalt:#2B3FE0;
+    --cobalt-deep:#1B28A8;
+    --wa:#25D366;
+    --wa-deep:#1DA851;
+    --spectrum:linear-gradient(90deg,#FF3D2E 0%,#FF8A00 18%,#FFD500 36%,#2FBF71 54%,#0090FF 72%,#7A3CFF 88%,#FF3D8A 100%);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease2:cubic-bezier(.65,.05,0,1);
+  }
+  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Archivo',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--ice); color:var(--ink);
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--cobalt); color:#fff;}
+
+  /* ---------- fixed chrome ---------- */
+  .preview-bar{
+    position:fixed; inset:0 0 auto 0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:8px 14px;
+    background:rgba(14,19,32,.92); backdrop-filter:blur(10px);
+    color:#fff; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  }
+  .preview-bar .brand-credit{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .preview-bar .brand-credit b{color:#FFD500;}
+  .preview-bar .pb-actions{display:flex; gap:8px; flex:none;}
+  .pb-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 14px; border-radius:999px; text-decoration:none;
+    font-size:12px; font-weight:800; letter-spacing:.08em; color:#fff;
+    transition:transform .25s var(--ease);
+  }
+  .pb-btn:active{transform:scale(.96);}
+  .pb-call{background:var(--cobalt);}
+  .pb-wa{background:var(--wa-deep);}
+  .pb-btn svg{width:14px;height:14px;flex:none;}
+
+  .progress{position:fixed; top:41px; left:0; right:0; height:4px; z-index:59; background:rgba(14,19,32,.12);}
+  .progress i{display:block; height:100%; width:14.28%; background:var(--spectrum); transition:width .7s var(--ease);}
+
+  .counter{
+    position:fixed; right:16px; bottom:96px; z-index:58;
+    font-family:'Anton',sans-serif; font-size:15px; letter-spacing:.18em; color:var(--ink);
+    background:rgba(255,255,255,.85); backdrop-filter:blur(6px);
+    padding:6px 12px; border-radius:999px; border:1px solid rgba(18,21,28,.1);
+  }
+  .counter em{font-style:normal; color:var(--cobalt);}
+  body.on-dark .counter{color:#fff; background:rgba(14,19,32,.6); border-color:rgba(255,255,255,.18);}
+  body.on-dark .counter em{color:#FFD500;}
+
+  .arrows{position:fixed; right:16px; bottom:140px; z-index:58; display:flex; flex-direction:column; gap:8px;}
+  .arrow-btn{
+    width:46px; height:46px; border-radius:50%; border:1px solid rgba(18,21,28,.14);
+    background:rgba(255,255,255,.9); backdrop-filter:blur(6px); color:var(--ink);
+    font-size:19px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:transform .25s var(--ease), background .25s;
+  }
+  .arrow-btn:hover{background:#fff; transform:scale(1.06);}
+  .arrow-btn:active{transform:scale(.94);}
+  body.on-dark .arrow-btn{background:rgba(14,19,32,.65); color:#fff; border-color:rgba(255,255,255,.2);}
+
+  .dots{
+    position:fixed; left:18px; top:50%; transform:translateY(-50%); z-index:58;
+    display:none; flex-direction:column; gap:14px;
+  }
+  .dots button{
+    display:flex; align-items:center; gap:10px; background:none; border:0; cursor:pointer; padding:2px;
+    font-family:'Archivo',sans-serif; font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--ink2);
+  }
+  .dots button i{width:9px; height:9px; border-radius:50%; background:rgba(18,21,28,.25); flex:none; transition:all .3s var(--ease);}
+  .dots button.on{color:var(--ink);}
+  .dots button.on i{background:var(--cobalt); transform:scale(1.5);}
+  body.on-dark .dots button{color:rgba(255,255,255,.55);}
+  body.on-dark .dots button.on{color:#fff;}
+  @media (min-width:1100px){ .dots{display:flex;} main .scene{padding-left:200px;} }
+
+  .mobile-bar{
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    display:flex; gap:10px; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94); backdrop-filter:blur(12px);
+    border-top:1px solid rgba(18,21,28,.1);
+  }
+  .mobile-bar a{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 10px; border-radius:14px; text-decoration:none;
+    font-weight:800; font-size:15px; letter-spacing:.02em;
+    transition:transform .2s var(--ease);
+  }
+  .mobile-bar a:active{transform:scale(.97);}
+  .mobile-bar .mb-call{background:var(--ink); color:#fff;}
+  .mobile-bar .mb-wa{background:var(--wa); color:#0B3D20;}
+  .mobile-bar svg{width:18px; height:18px;}
+  @media (min-width:760px){ .mobile-bar{display:none;} .counter{bottom:28px;} .arrows{bottom:72px;} }
+
+  /* ---------- scene deck ---------- */
+  main{display:block;}
+  .scene{
+    position:relative; min-height:100svh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:96px 20px 120px; box-sizing:border-box; overflow:clip;
+  }
+  @media (min-width:760px){ .scene{padding:110px 6vw 90px;} }
+  body.deck{overflow:hidden; height:100svh;}
+  body.deck main{height:100svh;}
+  body.deck .scene{
+    position:absolute; inset:0; min-height:0; height:100svh;
+    visibility:hidden; opacity:0; pointer-events:none;
+    overflow-y:auto; overflow-x:clip; justify-content:flex-start;
+    overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  body.deck .scene::-webkit-scrollbar{display:none;}
+  body.deck .scene .inner{margin-top:auto; margin-bottom:auto; flex:none;}
+  body.deck .scene.active{visibility:visible; opacity:1; pointer-events:auto;}
+  body.deck .scene.active .bg{position:fixed;}
+  body.deck .scene.active .scene-num{position:fixed;}
+  .scene .bg{position:absolute; inset:0; z-index:0;}
+  .scene .bg img{width:100%; height:100%; object-fit:cover; display:block;}
+  .scene .bg::after{content:""; position:absolute; inset:0;}
+  .scene .inner{position:relative; z-index:2; max-width:1180px; margin:0 auto; width:100%;}
+  .scene-num{
+    position:absolute; top:64px; right:18px; z-index:1;
+    font-family:'Anton',sans-serif; font-size:clamp(64px,14vw,150px); line-height:1;
+    color:transparent; -webkit-text-stroke:1.5px rgba(18,21,28,.13);
+    user-select:none;
+  }
+  .dark .scene-num{-webkit-text-stroke:1.5px rgba(255,255,255,.14);}
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--cobalt);
+    margin:0 0 16px;
+  }
+  .kicker::before{content:""; width:34px; height:3px; background:var(--spectrum); border-radius:2px;}
+  .dark .kicker{color:#9DB2FF;}
+  h1,h2{
+    font-family:'Anton',sans-serif; font-weight:400; text-transform:uppercase;
+    line-height:.94; letter-spacing:.005em; margin:0;
+  }
+  h1{font-size:clamp(52px,13.5vw,148px); margin-bottom:.34em;}
+  h2{font-size:clamp(38px,8.6vw,92px);}
+  .lede{font-size:clamp(17px,2.4vw,22px); line-height:1.45; color:var(--ink2); max-width:34em; margin:26px 0 0; font-weight:500;}
+  .dark .lede{color:rgba(255,255,255,.78);}
+  .es{font-weight:700; color:var(--cobalt);}
+  .dark .es{color:#FFD500;}
+
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:16px 26px; border-radius:999px; text-decoration:none; border:0; cursor:pointer;
+    font-family:'Archivo',sans-serif; font-weight:800; font-size:16px; letter-spacing:.01em;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:scale(.97);}
+  .btn svg{width:19px; height:19px; flex:none;}
+  .btn-wa{background:var(--wa); color:#0B3D20; box-shadow:0 12px 28px -10px rgba(37,211,102,.55);}
+  .btn-call{background:var(--ink); color:#fff; box-shadow:0 12px 28px -12px rgba(18,21,28,.5);}
+  .btn-cobalt{background:var(--cobalt); color:#fff; box-shadow:0 12px 28px -10px rgba(43,63,224,.55);}
+  .btn-ghost{background:transparent; color:inherit; border:2px solid currentColor; box-shadow:none;}
+  .dark .btn-call{background:#fff; color:var(--ink);}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px;}
+  .chip{
+    display:inline-flex; align-items:center; gap:7px;
+    background:rgba(255,255,255,.75); border:1px solid rgba(18,21,28,.1);
+    padding:8px 14px; border-radius:999px; font-size:13.5px; font-weight:700; color:var(--ink);
+  }
+  .dark .chip{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); color:#fff;}
+  .chip .dot{width:8px; height:8px; border-radius:50%; background:#B9BFCB; flex:none;}
+  .chip .dot.open{background:#2FBF71; box-shadow:0 0 0 4px rgba(47,191,113,.18);}
+  .chip .dot.closed{background:#E5484D;}
+
+  .stock-note{font-size:12px; letter-spacing:.04em; opacity:.62; margin-top:18px; font-weight:600;}
+  .spectrum-line{height:6px; border-radius:3px; background:var(--spectrum); margin-top:26px; max-width:520px;}
+
+  /* reveal animation */
+  .rv{opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .scene.active .rv, body:not(.deck) .rv{opacity:1; transform:none;}
+  .scene.active .rv:nth-child(2){transition-delay:.06s;}
+  .d1{transition-delay:.05s !important;} .d2{transition-delay:.14s !important;} .d3{transition-delay:.23s !important;} .d4{transition-delay:.32s !important;}
+
+  /* spray-pass transition wipe */
+  .wipe{
+    position:fixed; inset:0; z-index:55; pointer-events:none;
+    background:var(--spectrum);
+    clip-path:polygon(0 0,0 0,0 100%,0 100%);
+    opacity:0;
+  }
+  .wipe.go{opacity:1; animation:spraypass .62s var(--ease2) forwards;}
+  @keyframes spraypass{
+    0%{clip-path:polygon(0 0,0 0,-12% 100%,-12% 100%);}
+    45%{clip-path:polygon(0 0,112% 0,100% 100%,-12% 100%);}
+    100%{clip-path:polygon(112% 0,112% 0,100% 100%,100% 100%);}
+  }
+
+  /* ---------- S1 hero ---------- */
+  .s1 .bg::after{background:linear-gradient(180deg,rgba(246,247,249,.34) 0%,rgba(246,247,249,.06) 34%,rgba(246,247,249,.88) 82%,var(--ice) 100%);}
+  .s1 .bg img{filter:hue-rotate(var(--hue,0deg)) saturate(1.12); transition:filter .18s linear;}
+  .s1 h1 .thin{display:block; color:transparent; -webkit-text-stroke:2px var(--ink);}
+  .dial{
+    margin-top:34px; max-width:520px;
+    background:rgba(255,255,255,.82); backdrop-filter:blur(10px);
+    border:1px solid rgba(18,21,28,.1); border-radius:20px; padding:18px 20px 14px;
+    box-shadow:0 24px 50px -30px rgba(18,21,28,.45);
+  }
+  .dial label{display:flex; justify-content:space-between; align-items:baseline; font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--ink2); margin-bottom:12px;}
+  .dial label output{font-family:'Anton',sans-serif; font-size:19px; letter-spacing:.06em; color:var(--ink); text-transform:uppercase;}
+  .dial input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:20px; border-radius:10px;
+    background:var(--spectrum); outline-offset:4px; cursor:pointer; margin:0;
+  }
+  .dial input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:32px; height:32px; border-radius:50%;
+    background:#fff; border:3px solid var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  .dial input[type=range]::-moz-range-thumb{width:28px; height:28px; border-radius:50%; background:#fff; border:3px solid var(--ink); box-shadow:0 4px 14px rgba(0,0,0,.3);}
+  .dial p{margin:10px 0 2px; font-size:13.5px; color:var(--ink2); font-weight:600;}
+
+  /* ---------- cards / shelves ---------- */
+  .shelf{display:grid; grid-template-columns:1fr; gap:12px; margin-top:32px; max-width:1060px;}
+  @media (min-width:700px){ .shelf{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1024px){ .shelf{grid-template-columns:repeat(3,1fr);} .shelf .card:first-child{grid-column:span 2;} }
+  .card{
+    background:var(--paper); border:1px solid rgba(18,21,28,.09); border-radius:20px;
+    padding:22px 22px 20px; position:relative; overflow:hidden;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 22px 40px -24px rgba(18,21,28,.35);}
+  .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--card-c,var(--cobalt));}
+  .card h3{font-family:'Anton',sans-serif; font-weight:400; font-size:23px; text-transform:uppercase; letter-spacing:.02em; margin:0 0 8px;}
+  .card p{margin:0; color:var(--ink2); font-size:15.5px; line-height:1.5; font-weight:500;}
+  .card .tag{position:absolute; top:16px; right:18px; font-size:10.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--ink2); opacity:.75;}
+
+  /* ---------- S3 tool ---------- */
+  .s3{background:var(--midnight); color:#fff;}
+  .s3 .bg::after{background:radial-gradient(1100px 600px at 85% -10%,rgba(43,63,224,.4),transparent 60%),linear-gradient(180deg,rgba(14,19,32,.55),rgba(14,19,32,.88));}
+  .tool{
+    margin-top:30px; background:var(--paper); color:var(--ink); border-radius:24px;
+    padding:24px 20px 22px; max-width:1060px; box-shadow:0 40px 80px -40px rgba(0,0,0,.65);
+  }
+  @media (min-width:760px){ .tool{padding:30px 30px 26px;} }
+  .tool-step{font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--cobalt); margin:0 0 12px; display:flex; align-items:center; gap:10px;}
+  .tool-step span{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; letter-spacing:0;}
+  .opts{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:24px;}
+  .opt{
+    border:2px solid rgba(18,21,28,.16); background:#fff; color:var(--ink);
+    padding:12px 18px; border-radius:999px; font-family:'Archivo',sans-serif;
+    font-size:15.5px; font-weight:700; cursor:pointer;
+    transition:all .22s var(--ease);
+  }
+  .opt:hover{border-color:var(--cobalt); transform:translateY(-1px);}
+  .opt.sel{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .opt:focus-visible, .btn:focus-visible, .arrow-btn:focus-visible, .dots button:focus-visible{outline:3px solid var(--cobalt); outline-offset:2px;}
+  .tool-grid{display:grid; grid-template-columns:1fr; gap:20px;}
+  @media (min-width:860px){ .tool-grid{grid-template-columns:1fr 1fr;} }
+  .sticker{
+    background:linear-gradient(160deg,#FDFDFE,#E9ECF3); border:1.5px solid rgba(18,21,28,.2); border-radius:14px;
+    padding:16px 18px; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:13px; color:#2A3040;
+  }
+  .sticker .st-head{display:flex; justify-content:space-between; font-weight:700; letter-spacing:.08em; border-bottom:1.5px dashed rgba(18,21,28,.25); padding-bottom:9px; margin-bottom:9px; font-size:12px;}
+  .sticker .row{display:flex; justify-content:space-between; gap:12px; padding:3.5px 0;}
+  .sticker .row.hl{
+    background:#FFF3BF; border:1.5px solid #E8B400; border-radius:8px; padding:7px 9px; margin:5px -4px;
+    font-weight:700; color:#5C4300;
+  }
+  .sticker .row.hl .code-dots{letter-spacing:.3em;}
+  .tool-answer h4{font-family:'Anton',sans-serif; font-weight:400; font-size:21px; text-transform:uppercase; margin:2px 0 10px; letter-spacing:.02em;}
+  .tool-answer p{margin:0 0 10px; font-size:16px; line-height:1.55; color:var(--ink2); font-weight:500;}
+  .tool-answer p b{color:var(--ink);}
+  .amounts{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 4px;}
+  .amount{background:var(--ice); border:1px solid rgba(18,21,28,.09); border-radius:14px; padding:13px 15px;}
+  .amount small{display:block; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--cobalt); margin-bottom:4px;}
+  .amount strong{font-size:16.5px; line-height:1.3; display:block;}
+  .honest{font-size:13px; color:var(--ink2); font-weight:600; margin-top:14px; position:relative; padding-left:22px;}
+  .honest::before{content:"◈"; color:var(--cobalt); position:absolute; left:0; top:0;}
+  .tool-cta{margin-top:18px; display:none;}
+  .tool-cta.show{display:block; animation:rise .5s var(--ease);}
+  @keyframes rise{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid; grid-template-columns:1fr; gap:12px; margin-top:32px; max-width:1060px;}
+  @media (min-width:820px){ .steps{grid-template-columns:repeat(3,1fr);} }
+  .step{
+    background:rgba(255,255,255,.8); border:1px solid rgba(18,21,28,.09); border-radius:20px; padding:24px 22px;
+  }
+  .step .n{font-family:'Anton',sans-serif; font-size:44px; line-height:1; background:var(--spectrum); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .step h3{font-family:'Anton',sans-serif; font-weight:400; font-size:21px; text-transform:uppercase; margin:12px 0 8px;}
+  .step p{margin:0; color:var(--ink2); font-size:15.5px; line-height:1.5; font-weight:500;}
+  .step button.linklike{background:none;border:0;padding:0;color:var(--cobalt);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+
+  /* ---------- S6 split ---------- */
+  .split{display:grid; grid-template-columns:1fr; gap:12px; margin-top:32px; max-width:1060px;}
+  @media (min-width:820px){ .split{grid-template-columns:1fr 1fr;} }
+  .side{border-radius:22px; padding:26px 24px; color:#fff; position:relative; overflow:hidden;}
+  .side.pro{background:var(--midnight2);}
+  .side.diy{background:var(--cobalt-deep);}
+  .side h3{font-family:'Anton',sans-serif; font-weight:400; font-size:26px; text-transform:uppercase; margin:0 0 6px;}
+  .side .who{font-size:12px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; opacity:.75; margin:0 0 14px;}
+  .side ul{margin:0; padding:0; list-style:none;}
+  .side li{padding:9px 0 9px 26px; position:relative; font-size:16px; font-weight:500; line-height:1.45; border-top:1px solid rgba(255,255,255,.14);}
+  .side li:first-child{border-top:0;}
+  .side li::before{content:""; position:absolute; left:2px; top:17px; width:11px; height:11px; border-radius:3px; background:var(--spectrum);}
+
+  /* ---------- S7 visit ---------- */
+  .s7{background:var(--midnight); color:#fff;}
+  .s7 .bg::after{background:linear-gradient(90deg,rgba(14,19,32,.93) 22%,rgba(14,19,32,.55) 60%,rgba(14,19,32,.3));}
+  .visit-grid{display:grid; grid-template-columns:1fr; gap:26px; margin-top:28px; max-width:1060px;}
+  @media (min-width:900px){ .visit-grid{grid-template-columns:1fr 1fr; gap:40px;} }
+  .hours{width:100%; border-collapse:collapse; font-size:16px; font-weight:600;}
+  .hours td{padding:9px 2px; border-bottom:1px solid rgba(255,255,255,.14);}
+  .hours td:last-child{text-align:right; font-weight:800;}
+  .hours tr.today td{color:#FFD500;}
+  .addr{font-size:19px; line-height:1.5; font-weight:600; margin:0 0 6px;}
+  .addr b{font-family:'Anton',sans-serif; font-weight:400; letter-spacing:.03em; font-size:22px; display:block; text-transform:uppercase;}
+  .qform{background:#fff; color:var(--ink); border-radius:22px; padding:24px 22px;}
+  .qform h3{font-family:'Anton',sans-serif; font-weight:400; font-size:23px; text-transform:uppercase; margin:0 0 4px;}
+  .qform p{margin:0 0 16px; color:var(--ink2); font-size:14.5px; font-weight:500;}
+  .qform label{display:block; font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); margin:0 0 6px;}
+  .qform input,.qform select{
+    width:100%; box-sizing:border-box; border:2px solid rgba(18,21,28,.15); border-radius:12px;
+    padding:12px 14px; font-family:'Archivo',sans-serif; font-size:16px; font-weight:600; color:var(--ink);
+    margin-bottom:14px; background:#fff;
+  }
+  .qform input:focus,.qform select:focus{border-color:var(--cobalt); outline:none;}
+  .qform .btn{width:100%; justify-content:center;}
+  .fineprint{font-size:12.5px; opacity:.65; font-weight:600; margin-top:14px; line-height:1.5;}
+  .credit{margin-top:34px; font-size:12.5px; letter-spacing:.06em; opacity:.72; font-weight:700; text-transform:uppercase;}
+  .credit b{color:#FFD500;}
+
+  @media (max-width:759px){
+    .s1 h1{font-size:clamp(36px,12vw,54px);}
+    .s1 h1 .thin{display:inline;}
+    .counter{right:auto; left:14px; bottom:94px;}
+    .arrows{bottom:138px;}
+  }
+  @media (max-width:560px){ .hide-sm{display:none;} }
+  @media (max-width:480px){
+    .kicker{font-size:11px; letter-spacing:.15em;}
+    .arrow-btn{width:42px; height:42px; font-size:17px;}
+    .counter{font-size:13px; padding:5px 10px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rv{transition:none; opacity:1; transform:none;}
+    .wipe{display:none;}
+    html{scroll-behavior:auto;}
+    .s1 .bg img{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span class="brand-credit"><span class="hide-sm">Vista previa — </span><b>Computel.dev</b></span>
+  <span class="pb-actions">
+    <a class="pb-btn pb-call" href="tel:+19099361404" aria-label="Call Mastercoat">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+      Call
+    </a>
+    <a class="pb-btn pb-wa" href="https://wa.me/19099361404?text=Hi%20Mastercoat!%20I%20need%20paint%20for%20a%20job%20%E2%80%94%20can%20you%20help%20me%20confirm%20my%20color%3F" target="_blank" rel="noopener" aria-label="WhatsApp Mastercoat">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.5 0 .1 0 .7-.2 1.2z"/></svg>
+      WhatsApp
+    </a>
+  </span>
+</div>
+<div class="progress" aria-hidden="true"><i id="progressFill"></i></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<nav class="dots" id="dots" aria-label="Scenes"></nav>
+<div class="arrows" aria-hidden="false">
+  <button class="arrow-btn" id="prevBtn" aria-label="Previous scene">↑</button>
+  <button class="arrow-btn" id="nextBtn" aria-label="Next scene">↓</button>
+</div>
+<div class="counter" aria-hidden="true"><em id="curNum">01</em> / 07</div>
+
+<main id="deck">
+  <!-- ============ SCENE 1 · COVER ============ -->
+  <section class="scene s1" data-name="Cover" data-theme="light">
+    <div class="bg" aria-hidden="true">
+      <img id="heroCar" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1600&auto=format&fit=crop" alt="" width="1600" height="1067">
+    </div>
+    <span class="scene-num" aria-hidden="true">01</span>
+    <div class="inner">
+      <p class="kicker rv">Auto Paint &amp; Supplies · Highland Ave</p>
+      <h1 class="rv d1">Master<span class="thin">coat</span></h1>
+      <p class="lede rv d2">Automotive paint mixed to your factory code — for body shops, painters and DIYers in San Bernardino. <span class="es">Trae tu código. Sal con tu color.</span></p>
+      <div class="dial rv d3">
+        <label for="hueDial">Every color starts here <output id="hueName">Factory Blue</output></label>
+        <input type="range" id="hueDial" min="0" max="360" value="0" step="1" aria-label="Drag to change the car color">
+        <p>Drag the color bar — whatever shade you land on, it starts with a code. Find yours in Scene 03.</p>
+      </div>
+      <div class="chips rv d4">
+        <span class="chip"><span class="dot" id="openDot"></span><span id="openText">3525 Highland Ave, Unit D</span></span>
+        <span class="chip">(909) 936-1404</span>
+        <span class="chip">Mon–Fri 9:30–5 · Sat 9–1</span>
+      </div>
+      <div class="cta-row rv d4">
+        <a class="btn btn-wa" href="https://wa.me/19099361404?text=Hi%20Mastercoat!%20I%20need%20paint%20for%20a%20job%20%E2%80%94%20can%20you%20help%20me%20confirm%20my%20color%3F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.5 0 .1 0 .7-.2 1.2z"/></svg>
+          Confirm my color
+        </a>
+        <a class="btn btn-call" href="tel:+19099361404">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+          (909) 936-1404
+        </a>
+        <button class="btn btn-ghost" type="button" data-goto="2">Find your paint code ↓</button>
+      </div>
+      <p class="stock-note rv d4">Stock photography — the real counter, crew and color wall get photographed for the full site.</p>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 2 · WHAT'S ON THE SHELF ============ -->
+  <section class="scene s2" data-name="The Shelf" data-theme="light">
+    <div class="bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?q=80&w=1400&auto=format&fit=crop" alt="" width="1400" height="1750" style="opacity:.16;">
+    </div>
+    <span class="scene-num" aria-hidden="true">02</span>
+    <div class="inner">
+      <p class="kicker rv">What we sell</p>
+      <h2 class="rv d1">Everything a<br>paint job eats.</h2>
+      <p class="lede rv d2">One counter, the whole job — from bare metal to final clear. <span class="es">Todo para el trabajo, en un solo lugar.</span></p>
+      <div class="shelf">
+        <article class="card rv d2" style="--card-c:#2B3FE0">
+          <span class="tag">The color</span>
+          <h3>Basecoat &amp; Clearcoat</h3>
+          <p>Color mixed to your factory code, plus the clear that makes it shine and keeps it shining. Quarts and gallons, matched to the size of your job.</p>
+        </article>
+        <article class="card rv d3" style="--card-c:#FF8A00">
+          <span class="tag">The base</span>
+          <h3>Primers &amp; Sealers</h3>
+          <p>Etch, epoxy and high-build primers and sealers — the layer that decides whether a paint job lasts a year or a decade.</p>
+        </article>
+        <article class="card rv d3" style="--card-c:#2FBF71">
+          <span class="tag">The match</span>
+          <h3>Color Matching</h3>
+          <p>Bring the paint code from your door jamb — or bring the car. Your color gets mixed to the factory formula, in the size your job needs.</p>
+        </article>
+        <article class="card rv d4" style="--card-c:#0090FF">
+          <span class="tag">The tools</span>
+          <h3>Spray Equipment</h3>
+          <p>Spray guns, cups and filters, air fittings and the small hardware that stops a job cold when it's missing from the shelf at home.</p>
+        </article>
+        <article class="card rv d4" style="--card-c:#FF3D8A">
+          <span class="tag">The prep</span>
+          <h3>Body Supplies</h3>
+          <p>Fillers, abrasives, masking paper and tape, tack cloths and solvents. The unglamorous half of every great finish.</p>
+        </article>
+      </div>
+      <p class="stock-note rv d4">Product categories shown — brands and shelf stock are confirmed at the counter or on WhatsApp.</p>
+      <div class="cta-row rv d4">
+        <a class="btn btn-wa" href="https://wa.me/19099361404?text=Hi%20Mastercoat!%20Do%20you%20have%20this%20in%20stock%3F%20" target="_blank" rel="noopener">Ask if we have it</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 3 · THE TOOL ============ -->
+  <section class="scene s3 dark" data-name="Paint Code Finder" data-theme="dark">
+    <div class="bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1536924940846-227afb31e2a5?q=80&w=1400&auto=format&fit=crop" alt="" width="1400" height="933" style="opacity:.5;">
+    </div>
+    <span class="scene-num" aria-hidden="true">03</span>
+    <div class="inner">
+      <p class="kicker rv">The 15-second tool</p>
+      <h2 class="rv d1">Find your paint code.<br>Know your amount.</h2>
+      <p class="lede rv d2">The two questions every paint buyer has — answered before you drive over. <span class="es">¿Dónde está tu código? ¿Cuánta pintura necesitas? Aquí está.</span></p>
+
+      <div class="tool rv d3" id="tool">
+        <p class="tool-step"><span>1</span> Pick your car brand</p>
+        <div class="opts" id="brandOpts" role="group" aria-label="Car brand"></div>
+
+        <p class="tool-step"><span>2</span> What are you painting?</p>
+        <div class="opts" id="jobOpts" role="group" aria-label="Painting job"></div>
+
+        <div class="tool-grid">
+          <div>
+            <div class="sticker" aria-label="Illustration of a door jamb label">
+              <div class="st-head"><span>VEHICLE LABEL</span><span>DOOR JAMB</span></div>
+              <div class="row"><span>MFD BY</span><span>••••••••••</span></div>
+              <div class="row"><span>VIN</span><span>•••••••••••••••••</span></div>
+              <div class="row hl"><span id="stickerLabel">PAINT CODE</span><span class="code-dots">▮▮ ▮▮▮</span></div>
+              <div class="row"><span>TRIM / INT</span><span>••••••••••</span></div>
+            </div>
+            <p class="honest" id="codeAnswer">Pick your brand above and we'll show you exactly where this code hides on your car.</p>
+          </div>
+          <div class="tool-answer">
+            <h4>How much paint?</h4>
+            <p id="amountIntro">Pick what you're painting and we'll size the job — basecoat and clearcoat.</p>
+            <div class="amounts">
+              <div class="amount"><small>Basecoat</small><strong id="amtBase">—</strong></div>
+              <div class="amount"><small>Clearcoat</small><strong id="amtClear">—</strong></div>
+            </div>
+            <p class="honest">Typical amounts for a standard two-stage job. Your exact mix depends on the color, coverage and your gun setup — confirm at the counter before you buy. Painting bare metal or filler? Add primer-surfacer; we'll size it with your color.</p>
+            <div class="tool-cta" id="toolCta">
+              <a class="btn btn-wa" id="toolWa" href="https://wa.me/19099361404" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.5 0 .1 0 .7-.2 1.2z"/></svg>
+                Confirm my color &amp; price
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 4 · COLOR MATCHING ============ -->
+  <section class="scene s4" data-name="Color Matching" data-theme="light">
+    <div class="bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1400&auto=format&fit=crop" alt="" width="1400" height="933" style="opacity:.14;">
+    </div>
+    <span class="scene-num" aria-hidden="true">04</span>
+    <div class="inner">
+      <p class="kicker rv">Color matching</p>
+      <h2 class="rv d1">Bring the code.<br>Leave with your color.</h2>
+      <p class="lede rv d2">A factory code is a recipe, not a guess. <span class="es">Tu código es la receta exacta de tu color.</span></p>
+      <div class="steps">
+        <article class="step rv d2">
+          <div class="n">1</div>
+          <h3>Find the code</h3>
+          <p>It's printed on a label your car already carries — most live on the driver's door jamb. <button class="linklike" data-goto="2">Use the 15-second finder ↑</button></p>
+        </article>
+        <article class="step rv d3">
+          <div class="n">2</div>
+          <h3>We mix the formula</h3>
+          <p>Your code pulls up the factory formula for your exact year and color — basecoat mixed in the amount your job actually needs, not a drop more.</p>
+        </article>
+        <article class="step rv d4">
+          <div class="n">3</div>
+          <h3>Sun-faded? Bring the car</h3>
+          <p>Ten summers of Inland Empire sun shift any color. Bring the car or a painted part, and ask the counter to compare variants against your real paint — not the brochure.</p>
+        </article>
+      </div>
+      <div class="spectrum-line rv d4" aria-hidden="true"></div>
+      <div class="cta-row rv d4">
+        <a class="btn btn-wa" href="https://wa.me/19099361404?text=Hi%20Mastercoat!%20I%20have%20my%20paint%20code%20%E2%80%94%20can%20you%20mix%20my%20color%3F" target="_blank" rel="noopener">I have my code — mix my color</a>
+        <a class="btn btn-ghost" href="tel:+19099361404">Call the counter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 5 · SPRAY & SUPPLIES ============ -->
+  <section class="scene s5" data-name="Spray & Supplies" data-theme="light">
+    <span class="scene-num" aria-hidden="true">05</span>
+    <div class="inner">
+      <p class="kicker rv">Spray equipment &amp; body supplies</p>
+      <h2 class="rv d1">Guns, cups, paper<br>&amp; patience.</h2>
+      <p class="lede rv d2">Paint is only half the job. The other half is prep — and it's all on the same shelf. <span class="es">La preparación es la mitad del acabado.</span></p>
+      <div class="shelf">
+        <article class="card rv d2" style="--card-c:#0090FF">
+          <h3>Spray Guns &amp; Cups</h3>
+          <p>Guns for primer, base and clear, plus the cups, filters and fittings that keep trash out of your finish.</p>
+        </article>
+        <article class="card rv d3" style="--card-c:#FFD500">
+          <h3>Abrasives &amp; Sanding</h3>
+          <p>From blocking out filler to the final cut before clear — the grits that make a panel straight and a finish flat.</p>
+        </article>
+        <article class="card rv d3" style="--card-c:#FF3D2E">
+          <h3>Masking &amp; Tape</h3>
+          <p>Paper, film and fine-line tape. Clean edges are bought here, not wished for in the booth.</p>
+        </article>
+        <article class="card rv d4" style="--card-c:#7A3CFF">
+          <h3>Fillers &amp; Prep</h3>
+          <p>Body fillers, glazes, degreasers and tack cloths — everything between bare metal and first primer.</p>
+        </article>
+      </div>
+      <p class="stock-note rv d4">Shelf categories — if a job is waiting on one part, call ahead and we'll confirm it's here before you drive.</p>
+      <div class="cta-row rv d4">
+        <a class="btn btn-call" href="tel:+19099361404">Call ahead — (909) 936-1404</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 6 · PROS & DIY ============ -->
+  <section class="scene s6" data-name="Shops & DIY" data-theme="light">
+    <div class="bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?q=80&w=1400&auto=format&fit=crop" alt="" width="1400" height="1400" style="opacity:.13;">
+    </div>
+    <span class="scene-num" aria-hidden="true">06</span>
+    <div class="inner">
+      <p class="kicker rv">Who walks in</p>
+      <h2 class="rv d1">Body shop or backyard —<br>same counter.</h2>
+      <div class="split">
+        <article class="side pro rv d2">
+          <p class="who">For body shops &amp; painters</p>
+          <h3>The pros</h3>
+          <ul>
+            <li>Color mixed to code, in the amount the job needs — no gallon when a quart does it.</li>
+            <li>Call or WhatsApp the code ahead — ask us to check the shelf before you make the trip.</li>
+            <li>Primers, clears and supplies restocked in one stop, on Highland Ave.</li>
+          </ul>
+        </article>
+        <article class="side diy rv d3">
+          <p class="who">For DIY painters</p>
+          <h3>First paint job?</h3>
+          <ul>
+            <li>Start with the code finder in Scene 03 — know your color and your amount before you spend a dollar.</li>
+            <li>Ask the counter anything. A straight answer here is cheaper than a redo at home.</li>
+            <li>Leave with the right amount — not a guess, not a surplus.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="cta-row rv d4">
+        <a class="btn btn-wa" href="https://wa.me/19099361404?text=Hi%20Mastercoat!%20I%27m%20planning%20a%20paint%20job%20%E2%80%94%20can%20I%20ask%20a%20couple%20of%20questions%3F" target="_blank" rel="noopener">Ask us anything</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCENE 7 · VISIT ============ -->
+  <section class="scene s7 dark" data-name="Visit Us" data-theme="dark">
+    <div class="bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600&auto=format&fit=crop" alt="" width="1600" height="1067">
+    </div>
+    <span class="scene-num" aria-hidden="true">07</span>
+    <div class="inner">
+      <p class="kicker rv">Visit us</p>
+      <h2 class="rv d1">On Highland Ave.<br>Easy to find.</h2>
+      <div class="visit-grid">
+        <div class="rv d2">
+          <p class="addr"><b>Mastercoat Auto Supplies and Paint</b>
+          3525 Highland Ave, Unit D<br>San Bernardino, CA 92346</p>
+          <p style="margin:0 0 18px; font-weight:700; font-size:19px;">(909) 936-1404</p>
+          <table class="hours" aria-label="Store hours">
+            <tr data-days="1,2,3,4,5"><td>Monday – Friday</td><td>9:30 AM – 5:00 PM</td></tr>
+            <tr data-days="6"><td>Saturday</td><td>9:00 AM – 1:00 PM</td></tr>
+            <tr data-days="0"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <div class="cta-row">
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Mastercoat+Auto+Supplies+and+Paint+3525+Highland+Ave+Unit+D+San+Bernardino+CA+92346" target="_blank" rel="noopener">Get directions</a>
+            <a class="btn btn-call" href="tel:+19099361404">Call the store</a>
+          </div>
+          <p class="credit">Preview built by <b>Computel.dev</b> · Rialto, CA</p>
+          <p class="fineprint">Stock photography. Colors shown are illustrative — your mix is made from your factory code.</p>
+        </div>
+        <form class="qform rv d3" id="quoteForm">
+          <h3>Confirm my color &amp; price</h3>
+          <p>Fill this in — it opens WhatsApp with your message already written. Nothing is stored on this page.</p>
+          <label for="qName">Your name</label>
+          <input id="qName" name="name" type="text" autocomplete="name" placeholder="e.g. Mike R.">
+          <label for="qCar">Car — year &amp; model</label>
+          <input id="qCar" name="car" type="text" placeholder="e.g. 2018 Ford F-150">
+          <label for="qCode">Paint code (if you found it)</label>
+          <input id="qCode" name="code" type="text" placeholder="From the door jamb label">
+          <label for="qJob">What are you painting?</label>
+          <select id="qJob" name="job">
+            <option>One panel</option>
+            <option>One bumper</option>
+            <option>Two panels / blend job</option>
+            <option>Full car</option>
+            <option>Motorcycle</option>
+            <option>Touch-up / small repair</option>
+            <option>Just supplies</option>
+          </select>
+          <button type="submit" class="btn btn-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.5 0 .1 0 .7-.2 1.2z"/></svg>
+            Send it on WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="mobile-bar">
+  <a class="mb-call" href="tel:+19099361404">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+    Call
+  </a>
+  <a class="mb-wa" href="https://wa.me/19099361404?text=Hi%20Mastercoat!%20I%20need%20paint%20for%20a%20job%20%E2%80%94%20can%20you%20help%20me%20confirm%20my%20color%3F" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.2.5.3.6.5 0 .1 0 .7-.2 1.2z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+  var cur = 0, animating = false;
+  var fill = document.getElementById('progressFill');
+  var curNum = document.getElementById('curNum');
+  var wipe = document.getElementById('wipe');
+  var dotsNav = document.getElementById('dots');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.body.classList.add('deck');
+
+  scenes.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.innerHTML = '<i></i><span>' + s.getAttribute('data-name') + '</span>';
+    b.setAttribute('aria-label', 'Go to scene ' + (i+1) + ': ' + s.getAttribute('data-name'));
+    b.addEventListener('click', function(){ go(i); });
+    dotsNav.appendChild(b);
+  });
+  var dotBtns = Array.prototype.slice.call(dotsNav.children);
+
+  function applyTheme(){
+    var t = scenes[cur].getAttribute('data-theme');
+    document.body.classList.toggle('on-dark', t === 'dark');
+  }
+  function render(){
+    scenes.forEach(function(s, i){ s.classList.toggle('active', i === cur); if (i === cur) s.scrollTop = 0; });
+    dotBtns.forEach(function(b, i){ b.classList.toggle('on', i === cur); });
+    fill.style.width = ((cur + 1) / scenes.length * 100) + '%';
+    curNum.textContent = ('0' + (cur + 1)).slice(-2);
+    applyTheme();
+  }
+  function go(n){
+    if (animating || n === cur || n < 0 || n >= scenes.length) return;
+    animating = true;
+    if (!reduceMotion){
+      wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
+      setTimeout(function(){ cur = n; render(); }, 260);
+      setTimeout(function(){ animating = false; }, 640);
+    } else {
+      cur = n; render(); animating = false;
+    }
+  }
+  window.__goScene = go;
+  document.getElementById('nextBtn').addEventListener('click', function(){ go(cur + 1); });
+  document.getElementById('prevBtn').addEventListener('click', function(){ go(cur - 1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
+  });
+  function atBottom(sc){ return sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 6; }
+  function atTop(sc){ return sc.scrollTop <= 0; }
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function(e){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    var sc = scenes[cur];
+    if (Math.abs(dy) > 64 && Math.abs(dy) > Math.abs(dx) * 1.4){
+      if (dy < 0 && atBottom(sc)) go(cur + 1);
+      else if (dy > 0 && atTop(sc)) go(cur - 1);
+    }
+    tx = ty = null;
+  }, {passive:true});
+  var wheelLock = false;
+  document.addEventListener('wheel', function(e){
+    if (wheelLock || Math.abs(e.deltaY) < 24) return;
+    var sc = scenes[cur];
+    if (e.deltaY > 0 && atBottom(sc)){ wheelLock = true; go(cur + 1); setTimeout(function(){ wheelLock = false; }, 900); }
+    else if (e.deltaY < 0 && atTop(sc)){ wheelLock = true; go(cur - 1); setTimeout(function(){ wheelLock = false; }, 900); }
+  }, {passive:true});
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){ go(parseInt(el.getAttribute('data-goto'), 10)); });
+  });
+  render();
+
+  /* ---- Color Dial (signature artifact) ---- */
+  var dial = document.getElementById('hueDial');
+  var hueName = document.getElementById('hueName');
+  var heroCar = document.getElementById('heroCar');
+  var colorNames = [[0,'Factory Blue'],[28,'Sunset Copper'],[52,'Solar Yellow'],[95,'Racing Green'],[140,'Lagoon Teal'],[185,'Deep Ocean'],[222,'Midnight Indigo'],[262,'Ultra Violet'],[300,'Magenta Rush'],[335,'Candy Red'],[361,'Factory Blue']];
+  dial.addEventListener('input', function(){
+    var v = parseInt(dial.value, 10);
+    heroCar.style.setProperty('--hue', v + 'deg');
+    heroCar.style.filter = 'hue-rotate(' + v + 'deg) saturate(1.12)';
+    for (var i = 0; i < colorNames.length; i++){
+      if (v <= colorNames[i][0]){ hueName.textContent = colorNames[i][1]; break; }
+    }
+  });
+
+  /* ---- Open-now chip + hours highlight (America/Los_Angeles) ---- */
+  try {
+    var now = new Date(new Date().toLocaleString('en-US', {timeZone: 'America/Los_Angeles'}));
+    var day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+    var sched = {0:null, 1:[570,1020], 2:[570,1020], 3:[570,1020], 4:[570,1020], 5:[570,1020], 6:[540,780]};
+    var dot = document.getElementById('openDot'), txt = document.getElementById('openText');
+    function fmt(m){ var h = Math.floor(m/60), mm = m%60, ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + (mm ? ':' + ('0'+mm).slice(-2) : '') + ' ' + ap; }
+    var today = sched[day];
+    if (today && mins >= today[0] && mins < today[1]){
+      dot.classList.add('open'); txt.textContent = 'Open now · closes ' + fmt(today[1]) + ' today';
+    } else if (today && mins < today[0]){
+      dot.classList.add('closed'); txt.textContent = 'Opens today at ' + fmt(today[0]) + ' · 3525 Highland Ave';
+    } else {
+      dot.classList.add('closed');
+      var names = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      for (var k = 1; k <= 7; k++){
+        var nd = (day + k) % 7;
+        if (sched[nd]){ txt.textContent = 'Closed now · opens ' + (k === 1 ? 'tomorrow' : names[nd]) + ' ' + fmt(sched[nd][0]); break; }
+      }
+    }
+    document.querySelectorAll('.hours tr').forEach(function(tr){
+      var days = tr.getAttribute('data-days').split(',').map(Number);
+      if (days.indexOf(day) !== -1) tr.classList.add('today');
+    });
+  } catch(e){ /* hours chip stays as the static address */ }
+
+  /* ---- Paint Code Finder (the tool) ---- */
+  var BRANDS = {
+    'Ford':        {label:'EXT PNT', where:'the sticker on the driver\'s door jamb (door edge or B-pillar)', text:'Open the driver\'s door and find the manufacturer sticker on the jamb. Look for <b>“EXT PNT”</b> — the short code printed right after it is your paint code.'},
+    'Chevrolet':   {label:'BC/CC', where:'the “Service Parts” label in the glove box (newer models: driver\'s door jamb)', text:'Open the glove box and find the silver “Service Parts Identification” label. Find the line starting <b>“BC/CC”</b> — your code follows it (it often starts with U or WA). Newer trucks and SUVs moved it to the driver\'s door jamb.'},
+    'Dodge · Ram · Jeep': {label:'PNT:', where:'the sticker on the driver\'s door jamb', text:'Open the driver\'s door and check the jamb sticker. Look for <b>“PNT:”</b> — the code is printed right after those letters.'},
+    'Toyota':      {label:'C/TR:', where:'the label on the driver\'s door jamb', text:'Open the driver\'s door and find the black label on the jamb. Look for <b>“C/TR:”</b> — the first code, before the slash, is your paint color.'},
+    'Honda':       {label:'PAINT CODE', where:'the sticker on the driver\'s door jamb, next to the barcode', text:'Open the driver\'s door and look at the jamb sticker — the paint code is printed beside the barcode. On some older models it\'s on a plate under the hood instead.'},
+    'Nissan':      {label:'COLOR', where:'the driver\'s door jamb sticker or the metal plate on the firewall', text:'Check the driver\'s door jamb sticker — or the metal plate on the firewall under the hood. Look for <b>“COLOR”</b> followed by a short 3-character code.'},
+    'Hyundai · Kia': {label:'PAINT CODE', where:'the sticker on the driver\'s door jamb', text:'Open the driver\'s door and find the jamb sticker near the VIN. The paint code is a short 2-character code printed on it.'},
+    'Other / not sure': {label:'PAINT CODE', where:'the driver\'s door jamb — 9 out of 10 codes live there', text:'Start at the driver\'s door jamb — that\'s where most codes live. Can\'t find it? <b>Snap a photo of the sticker and send it to us on WhatsApp</b> — we\'ll read it with you.'}
+  };
+  var JOBS = {
+    'One panel':        {base:'≈ 1 quart', clear:'≈ 1 quart', note:'One door, fender or hood.'},
+    'One bumper':       {base:'≈ 1 pint – 1 quart', clear:'≈ 1 quart', note:'Front or rear bumper cover.'},
+    'Two panels / blend': {base:'≈ 2 quarts', clear:'≈ 2 quarts', note:'Two panels, with room to blend into the neighbors.'},
+    'Full car':         {base:'≈ 1 gallon', clear:'≈ 1 gallon', note:'A full mid-size car, outside respray.'},
+    'Motorcycle':       {base:'≈ 1 pint', clear:'≈ 1 quart', note:'Tank, fenders and side covers.'},
+    'Touch-up / small repair': {base:'A spray can or ½ pint', clear:'Ask the counter', note:'Chips, scratches and small spots.'}
+  };
+  var selBrand = null, selJob = null;
+  var brandOpts = document.getElementById('brandOpts');
+  var jobOpts = document.getElementById('jobOpts');
+  var codeAnswer = document.getElementById('codeAnswer');
+  var stickerLabel = document.getElementById('stickerLabel');
+  var amtBase = document.getElementById('amtBase');
+  var amtClear = document.getElementById('amtClear');
+  var amountIntro = document.getElementById('amountIntro');
+  var toolCta = document.getElementById('toolCta');
+  var toolWa = document.getElementById('toolWa');
+
+  function buildOpts(container, obj, cb){
+    Object.keys(obj).forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = key;
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        container.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel'); o.setAttribute('aria-pressed','false'); });
+        b.classList.add('sel'); b.setAttribute('aria-pressed','true');
+        cb(key);
+      });
+      container.appendChild(b);
+    });
+  }
+  function refreshTool(){
+    if (selBrand){
+      var B = BRANDS[selBrand];
+      stickerLabel.textContent = B.label;
+      codeAnswer.innerHTML = '<b>On your ' + selBrand + ':</b> ' + B.text;
+    }
+    if (selJob){
+      var J = JOBS[selJob];
+      amtBase.textContent = J.base;
+      amtClear.textContent = J.clear;
+      amountIntro.innerHTML = '<b>' + selJob + ':</b> ' + J.note;
+    }
+    if (selBrand && selJob){
+      var msg = 'Hi Mastercoat! I have a ' + selBrand + '. I\'m painting: ' + selJob.toLowerCase() +
+        '. My paint code should be at ' + BRANDS[selBrand].where +
+        '. Typical amounts say ' + JOBS[selJob].base + ' basecoat / ' + JOBS[selJob].clear + ' clearcoat. Can you confirm my color & price?';
+      toolWa.href = 'https://wa.me/19099361404?text=' + encodeURIComponent(msg);
+      toolCta.classList.add('show');
+    }
+  }
+  buildOpts(brandOpts, BRANDS, function(k){ selBrand = k; refreshTool(); });
+  buildOpts(jobOpts, JOBS, function(k){ selJob = k; refreshTool(); });
+
+  /* ---- Quote form → WhatsApp ---- */
+  document.getElementById('quoteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('qName').value.trim();
+    var car = document.getElementById('qCar').value.trim();
+    var code = document.getElementById('qCode').value.trim();
+    var job = document.getElementById('qJob').value;
+    var lines = ['Hi Mastercoat! Can you confirm my color & price?'];
+    if (name) lines.push('Name: ' + name);
+    if (car) lines.push('Car: ' + car);
+    lines.push('Paint code: ' + (code ? code : 'not found yet — help me find it'));
+    lines.push('Painting: ' + job);
+    window.open('https://wa.me/19099361404?text=' + encodeURIComponent(lines.join('\n')), '_blank');
+  });
+})();
+</script>
+</body>
+</html>
