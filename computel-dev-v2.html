@@ -275,8 +275,32 @@
   footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   footer b{color:#fff;font-family:'Sora',sans-serif}
   /* reveal */
-  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1)}
+  html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1)}
   html.js .rv.in{opacity:1;transform:none}
+  /* ---------- hero side column (collage + demo chat) ---------- */
+  .hero-side{display:flex;flex-direction:column;gap:22px;margin-top:38px;min-width:0}
+  .hero-side .hero-visual{margin-top:0}
+  @media(min-width:1020px){.hero-side{margin-top:0}}
+  /* ---------- hero demo chat (guided simulation) ---------- */
+  .demo-chat{background:linear-gradient(165deg,rgba(23,38,70,.85),rgba(8,16,34,.94));border:1px solid var(--line2);border-radius:20px;box-shadow:0 24px 60px rgba(1,4,12,.6),0 0 44px rgba(34,211,238,.08);overflow:hidden;text-align:left}
+  .dc-head{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 13px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .dc-live{flex:none;width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399;margin-top:7px;animation:pulse 2s ease-in-out infinite}
+  .dc-title{font-family:'Sora',sans-serif;font-weight:700;color:#fff;font-size:1.02rem;line-height:1.3}
+  .dc-sub{font-size:.82rem;color:var(--muted);margin-top:2px;line-height:1.4}
+  .dc-log{padding:16px 16px 6px;display:flex;flex-direction:column;gap:9px;max-height:308px;overflow-y:auto;scrollbar-width:thin}
+  .dc-msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:.93rem;line-height:1.5;animation:dcIn .35s ease both}
+  @keyframes dcIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .dc-bot{align-self:flex-start;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);color:#EAF4FF;border-bottom-left-radius:5px}
+  .dc-user{align-self:flex-end;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;border-bottom-right-radius:5px}
+  .dc-typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+  .dc-typing span{width:7px;height:7px;border-radius:50%;background:#7DD3FC;animation:dcDot 1.1s ease-in-out infinite}
+  .dc-typing span:nth-child(2){animation-delay:.15s}
+  .dc-typing span:nth-child(3){animation-delay:.3s}
+  @keyframes dcDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+  .dc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px}
+  .dc-chip{font:inherit;font-size:.86rem;font-weight:600;color:#BFE3FF;background:rgba(34,211,238,.08);border:1.5px solid rgba(56,189,248,.45);border-radius:999px;padding:10px 15px;min-height:44px;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease}
+  .dc-chip:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px);box-shadow:0 8px 20px rgba(34,211,238,.22)}
+  .dc-chip:disabled{opacity:.45;cursor:default}
   /* ---------- responsive ---------- */
   @media(max-width:1020px){
     .steps{grid-template-columns:repeat(2,1fr)}
@@ -358,10 +382,30 @@
           <span>In-person support in Spanish</span>
         </div>
       </div>
+      <div class="hero-side">
       <figure class="hero-visual rv">
         <img src="computel-hero-samples.jpg" width="1200" height="760" alt="Sample websites built by Computel.dev for local businesses">
         <figcaption>Real work, live today — websites built for Inland Empire businesses.</figcaption>
       </figure>
+      <div class="demo-chat rv" id="demoChat">
+        <div class="dc-head">
+          <span class="dc-live" aria-hidden="true"></span>
+          <div>
+            <div class="dc-title">🤖 Recepcionista IA — demo en vivo</div>
+            <div class="dc-sub">Demostración interactiva — así contesta a tus clientes</div>
+          </div>
+        </div>
+        <div class="dc-log" id="dcLog" role="log" aria-live="polite" aria-label="Conversación de demostración">
+          <div class="dc-msg dc-user">Hola, ¿me das información?</div>
+          <div class="dc-msg dc-bot">¡Claro! Puedo contarte precios, servicios y cómo empezar. Toca una de las preguntas de abajo 👇</div>
+        </div>
+        <div class="dc-chips" id="dcChips">
+          <button type="button" class="dc-chip" data-q="0">¿Cuánto cuesta un website?</button>
+          <button type="button" class="dc-chip" data-q="1">¿Atienden en español?</button>
+          <button type="button" class="dc-chip" data-q="2">¿Cómo empiezo?</button>
+        </div>
+      </div>
+      </div>
     </div>
 
     <div class="calc rv" id="calc">
@@ -726,10 +770,10 @@
       <p class="sub">When your business outgrows off-the-shelf tools, we design and build the system around how you actually work.</p>
     </div>
     <div class="tiers">
-      <div class="tier rv"><h3>Starter / MVP</h3><div class="tp">from $6,000</div><p>A first working version of your product, ready to test with real users.</p></div>
-      <div class="tier rv"><h3>Custom Software</h3><div class="tp">from $20,000</div><p>Full systems designed, built and launched around your operation.</p></div>
-      <div class="tier rv"><h3>Dedicated Team</h3><div class="tp">from $4,000<span>/mo</span></div><p>Your own development team, working on your product every week.</p></div>
-      <div class="tier rv"><h3>Maintenance</h3><div class="tp">from $1,500<span>/mo</span></div><p>Hosting, updates, security and support for systems already in production.</p></div>
+      <div class="tier rv"><h3>Starter / MVP</h3><div class="tp">from <span data-count="6000" data-prefix="$">$6,000</span></div><p>A first working version of your product, ready to test with real users.</p></div>
+      <div class="tier rv"><h3>Custom Software</h3><div class="tp">from <span data-count="20000" data-prefix="$">$20,000</span></div><p>Full systems designed, built and launched around your operation.</p></div>
+      <div class="tier rv"><h3>Dedicated Team</h3><div class="tp">from <span data-count="4000" data-prefix="$">$4,000</span><span>/mo</span></div><p>Your own development team, working on your product every week.</p></div>
+      <div class="tier rv"><h3>Maintenance</h3><div class="tp">from <span data-count="1500" data-prefix="$">$1,500</span><span>/mo</span></div><p>Hosting, updates, security and support for systems already in production.</p></div>
     </div>
     <p class="portfolio rv">Recent custom work: <b>GMA Collision Manager</b> (auto body shop management) · <b>Impressive Exterminating</b> (pest-control operations)</p>
   </div>
@@ -780,35 +824,55 @@
       burger.textContent = '☰';
     }
   });
-  // Reveal on scroll
-  if ('IntersectionObserver' in window) {
+  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Reveal on scroll — soft fade + 18px rise, lightly staggered inside grids.
+  // Progressive enhancement: .rv elements are only hidden when JS runs (html.js);
+  // with reduced motion or no IntersectionObserver, everything is shown at once.
+  var rvEls = document.querySelectorAll('.rv');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    rvEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    rvEls.forEach(function(el){
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function(c){ return c.classList && c.classList.contains('rv'); });
+      el.setAttribute('data-rv-delay', Math.min(sibs.indexOf(el), 5) * 80);
+    });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        if (en.isIntersecting) {
+          var d = parseInt(en.target.getAttribute('data-rv-delay') || '0', 10);
+          if (d) en.target.style.transitionDelay = d + 'ms';
+          en.target.classList.add('in');
+          if (d) setTimeout(function(){ en.target.style.transitionDelay = ''; }, d + 700);
+          io.unobserve(en.target);
+        }
       });
     }, {threshold: 0.12});
-    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-  } else {
-    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    rvEls.forEach(function(el){ io.observe(el); });
   }
 
   function fmt(n){ return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fmtNum(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
-  // Animated counters (prices)
+  // Animated counters (prices + tier numbers) — run once, on first reveal.
+  // The HTML already carries the final value, so no-JS / reduced-motion /
+  // no-IntersectionObserver all simply keep the correct final number.
   function countUp(el){
     var target = parseFloat(el.getAttribute('data-count'));
     var prefix = el.getAttribute('data-prefix') || '';
+    if (reduceMotion) { el.textContent = prefix + fmtNum(target); return; }
     var start = null, dur = 750;
     function tick(ts){
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + Math.round(target * eased).toString();
+      el.textContent = prefix + fmtNum(target * eased);
       if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = prefix + fmtNum(target);
     }
     requestAnimationFrame(tick);
   }
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && !reduceMotion) {
     var cio = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); }
@@ -817,40 +881,67 @@
     document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
   }
 
-  // Missed-call cost calculator
+  // Missed-call cost calculator.
+  // The big result counts up the FIRST time the calculator scrolls into view,
+  // landing exactly on the computed value; after that, input changes update
+  // instantly. Reduced motion / no IntersectionObserver: static final value.
   var bizType = document.getElementById('bizType');
   var missed = document.getElementById('missed');
   var missedVal = document.getElementById('missedVal');
   var ticket = document.getElementById('ticket');
   var lostAmount = document.getElementById('lostAmount');
   var calcMath = document.getElementById('calcMath');
-  var shown = 12990, animId = null;
+  var calcEl = document.getElementById('calc');
+  var shown = 12990, calcAnim = null, calcRevealed = false, calcIO = null;
   function calcTarget(){
     var m = parseFloat(missed.value) || 0;
     var t = parseFloat(ticket.value) || 0;
     return { total: m * t * 4.33, m: m, t: t };
   }
-  function renderCalc(animate){
+  function renderCalcInstant(){
+    if (calcAnim) { cancelAnimationFrame(calcAnim); calcAnim = null; }
     var r = calcTarget();
     missedVal.textContent = r.m;
     calcMath.textContent = r.m + ' missed calls/week × ' + fmt(r.t) + ' avg. ticket × 4.33 weeks';
-    if (!animate) { shown = r.total; lostAmount.textContent = fmt(shown); return; }
-    if (animId) cancelAnimationFrame(animId);
-    var from = shown, to = r.total, start = null, dur = 380;
+    shown = r.total;
+    lostAmount.textContent = fmt(shown);
+  }
+  function countUpCalc(){
+    var r = calcTarget();
+    missedVal.textContent = r.m;
+    calcMath.textContent = r.m + ' missed calls/week × ' + fmt(r.t) + ' avg. ticket × 4.33 weeks';
+    var from = 0, to = r.total, start = null, dur = 1100;
     function tick(ts){
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
       shown = from + (to - from) * eased;
       lostAmount.textContent = fmt(shown);
-      if (p < 1) animId = requestAnimationFrame(tick); else shown = to;
+      if (p < 1) calcAnim = requestAnimationFrame(tick);
+      else { shown = to; lostAmount.textContent = fmt(to); calcAnim = null; }
     }
-    animId = requestAnimationFrame(tick);
+    calcAnim = requestAnimationFrame(tick);
   }
-  bizType.addEventListener('change', function(){ ticket.value = bizType.value; renderCalc(true); });
-  missed.addEventListener('input', function(){ renderCalc(true); });
-  ticket.addEventListener('input', function(){ renderCalc(true); });
-  renderCalc(false);
+  function onCalcInput(){
+    if (!calcRevealed) { calcRevealed = true; if (calcIO) calcIO.disconnect(); }
+    renderCalcInstant();
+  }
+  bizType.addEventListener('change', function(){ ticket.value = bizType.value; onCalcInput(); });
+  missed.addEventListener('input', onCalcInput);
+  ticket.addEventListener('input', onCalcInput);
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    shown = 0;
+    lostAmount.textContent = '$0';
+    calcIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && !calcRevealed) { calcRevealed = true; countUpCalc(); calcIO.disconnect(); }
+      });
+    }, {threshold: 0.35});
+    calcIO.observe(calcEl);
+  } else {
+    calcRevealed = true;
+    renderCalcInstant();
+  }
 
   // Permanencia Digital stepper
   var steps = document.querySelectorAll('.step');
@@ -861,6 +952,56 @@
       if (!wasOpen) { step.classList.add('open'); step.setAttribute('aria-expanded','true'); }
     });
   });
+</script>
+
+<script>
+  // Hero demo chat — guided, SCRIPTED simulation (self-contained, no external
+  // calls). The live Retell agent swaps in here later; the header labels it
+  // honestly as an interactive demonstration.
+  (function(){
+    var log = document.getElementById('dcLog');
+    var chipsWrap = document.getElementById('dcChips');
+    if (!log || !chipsWrap) return;
+    var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var answers = [
+      'Un website completo cuesta $199 de instalación + $59/mes, sin contrato forzoso. Incluye tu arranque en Google. ¿Te muestro ejemplos de tu giro?',
+      'Claro — atiendo a tus clientes en español e inglés, 24/7, por teléfono y por chat. Nunca pierdes una llamada.',
+      'Con una llamada corta al (909) 532-0206 o tocando la estrella de $199 arriba — tu website puede estar vivo en 10 días o menos.'
+    ];
+    var busy = false;
+    function scrollLog(){ log.scrollTop = log.scrollHeight; }
+    function addMsg(cls, text){
+      var d = document.createElement('div');
+      d.className = 'dc-msg ' + cls;
+      d.textContent = text;
+      log.appendChild(d);
+      scrollLog();
+      return d;
+    }
+    function setChips(on){
+      chipsWrap.querySelectorAll('button').forEach(function(b){ b.disabled = !on; });
+    }
+    chipsWrap.addEventListener('click', function(e){
+      var btn = e.target;
+      while (btn && !(btn.tagName === 'BUTTON' && btn.hasAttribute('data-q'))) btn = btn.parentNode;
+      if (!btn || busy) return;
+      busy = true;
+      setChips(false);
+      addMsg('dc-user', btn.textContent.trim());
+      var typing = document.createElement('div');
+      typing.className = 'dc-msg dc-bot dc-typing';
+      typing.setAttribute('aria-hidden', 'true');
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      log.appendChild(typing);
+      scrollLog();
+      setTimeout(function(){
+        typing.remove();
+        addMsg('dc-bot', answers[parseInt(btn.getAttribute('data-q'), 10)]);
+        busy = false;
+        setChips(true);
+      }, reduce ? 80 : 950);
+    });
+  })();
 </script>
 
 <script>
