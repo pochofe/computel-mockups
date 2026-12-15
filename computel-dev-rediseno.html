@@ -119,7 +119,14 @@
   .card.hot{border:2px solid var(--blue);box-shadow:var(--shadow-lg);position:relative}
   .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
   .note-strip{margin-top:30px;background:#fff7ec;border:1.5px dashed #f0b269;color:#8a4b06;border-radius:14px;padding:16px 22px;text-align:center;font-weight:600}
+  /* ---------- live websites gallery ---------- */
+  .sites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+  .site-card h3{font-size:1.14rem;margin-bottom:2px}
+  .site-meta{font-size:.8rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);margin-bottom:9px}
+  .site-card p{color:var(--muted);font-size:.97rem;margin-bottom:20px}
+  @media(max-width:1020px){.sites-grid{grid-template-columns:repeat(2,1fr)}}
   /* ---------- demos ---------- */
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:46px;max-width:820px;margin-left:auto;margin-right:auto}
   .demos{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .demo-card .ic{background:#e6fbfd}
   .demo-card p{color:var(--muted);font-size:.99rem;margin-bottom:22px}
@@ -177,7 +184,7 @@
     .tiers{grid-template-columns:repeat(2,1fr)}
   }
   @media(max-width:860px){
-    .grid3{grid-template-columns:1fr}
+    .grid3,.grid2,.sites-grid{grid-template-columns:1fr}
     section{padding:60px 0}
     .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg)}
     .nav-links.open{display:flex}
@@ -208,6 +215,7 @@
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="nav-links" id="navLinks">
       <a href="#offers">Services</a>
+      <a href="#websites">Live websites</a>
       <a href="#demos">Live demos</a>
       <a href="#work">Our work</a>
       <a href="#software">Custom software</a>
@@ -227,7 +235,7 @@
         <p class="lead">Computel.dev builds modern websites, WhatsApp bots and AI voice receptionists for local businesses — so your customers always reach you, even after hours.</p>
         <p class="cities">Proudly serving Rialto · Riverside · San Bernardino · and the whole Inland Empire — in English y en español.</p>
         <div class="hero-ctas">
-          <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/empire-v2.html" target="_blank" rel="noopener">See a live sample →</a>
+          <a class="btn btn-cta" href="#websites">See live websites ↓</a>
           <a class="btn btn-ghost" href="tel:+19095320206">📞 Call (909) 532-0206</a>
         </div>
         <div class="chip">⭐ Websites from <b>$199 setup + $59/mo</b> — year-end special through Dec 31, 2026</div>
@@ -238,8 +246,8 @@
         </div>
       </div>
       <figure class="hero-visual rv">
-        <img src="computel-hero-samples.jpg" width="1200" height="760" alt="Real sample websites built by Computel.dev for Inland Empire businesses, shown in browser frames">
-        <figcaption>Real work, live today — sample websites built for Inland Empire businesses.</figcaption>
+        <img src="computel-hero-samples.jpg" width="1200" height="760" alt="Sample websites built by Computel.dev for local businesses">
+        <figcaption>Real work, live today — websites built for Inland Empire businesses.</figcaption>
       </figure>
     </div>
 
@@ -333,7 +341,97 @@
   </div>
 </section>
 
-<!-- 3 · LIVE DEMOS -->
+<!-- 3 · LIVE WEBSITES GALLERY -->
+<section id="websites">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">Our work, live</span>
+      <h2>Live websites — see our work</h2>
+      <p class="sub">Real sample websites built for Inland Empire businesses. Open any of them.</p>
+    </div>
+    <div class="sites-grid">
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-1.2-7-4.3-7-8.5 0-3 1.8-5 4.3-5 1.1 0 2 .4 2.7 1 .7-.6 1.6-1 2.7-1C17.2 7.5 19 9.5 19 12.5c0 4.2-2.5 7.3-7 8.5z"/><path d="M12 8.5c0-2 .8-3.4 2.5-4.5M12 8.5C11.6 6.4 10.4 5 8.4 4.2"/></svg></div>
+        <h3>Abbygal Produce</h3>
+        <div class="site-meta">Produce distribution · Vernon, CA</div>
+        <p>A produce company's website with its full product catalog, running on its own domain.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/abbygal.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+        <h3>Empire Auto Glass</h3>
+        <div class="site-meta">Auto glass · Riverside, CA</div>
+        <p>An auto glass website that helps each visitor answer one question: repair or replace my windshield?</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-autoglass.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 12h16M12 5v14"/><circle cx="8" cy="8.5" r="0.4" fill="#2563EB"/><path d="M15.5 15.5l1.8 1.8M17.3 15.5l-1.8 1.8" stroke-width="1.5"/></svg></div>
+        <h3>Empire Window Tint</h3>
+        <div class="site-meta">Window tinting · Riverside, CA</div>
+        <p>A window tint website with a heat lab that lets visitors feel how much heat the film blocks.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-v2.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9c-2.5 0-3.5 1.2-4.6 2.7C15.2 16.4 13.9 18 12 18s-3.2-1.6-4.4-3.3C6.5 13.2 5.5 12 3 12a9 9 0 0 1 9-9z"/><path d="M12 18v3"/><circle cx="9" cy="8.5" r="1.1"/><circle cx="14.5" cy="10.5" r="1.1"/><circle cx="11" cy="13.5" r="1.1"/></svg></div>
+        <h3>Fast 5 Pizza</h3>
+        <div class="site-meta">Pizza restaurant · Rialto, CA</div>
+        <p>A pizza website where customers tap a pizza and order it by WhatsApp.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/fast5.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v16M15 4v16" stroke-width="1.4"/><path d="M9 7.5h6M9 12h6M9 16.5h6" stroke-width="1.4"/><path d="M7 4h10M7 20h10"/><circle cx="12" cy="2.6" r="1.3"/></svg></div>
+        <h3>Frank's Barber</h3>
+        <div class="site-meta">Barbershop · Rialto, CA</div>
+        <p>A barbershop website where clients book their chair by text, without calling.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/franks-barber.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="4.5" ry="5.5"/><path d="M12 8.5V19M7.5 12H3M7.8 16.5H3.5M16.5 12H21M16.2 16.5h4.3"/><path d="M9.5 6.5L7 3.5M14.5 6.5L17 3.5"/><circle cx="12" cy="6" r="2.2"/></svg></div>
+        <h3>Impressive Exterminating</h3>
+        <div class="site-meta">Pest control</div>
+        <p>A pest control website where customers pick their pest and choose their service plan.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/impressive.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="12" height="5" rx="1.5"/><path d="M15 6.5h3.5a2 2 0 0 1 2 2V11a2 2 0 0 1-2 2H12v3"/><path d="M12 16v2.5"/><rect x="10.2" y="18.5" width="3.6" height="3" rx="0.8"/></svg></div>
+        <h3>Mastercoat Auto Supplies and Paint</h3>
+        <div class="site-meta">Auto paint &amp; supplies</div>
+        <p>An auto paint store website that finds each car's color code and how much paint the job needs.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/mastercoat.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.8L20 19M8.2 15.2L20 5"/></svg></div>
+        <h3>Nunez Barber</h3>
+        <div class="site-meta">Barbershop · Rialto, CA</div>
+        <p>A barbershop website with live open hours, so clients can plan their visit before they leave home.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/nunez-barber.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l1.7-4.2A2 2 0 0 1 8.6 7.5h6.8a2 2 0 0 1 1.9 1.3L19 13"/><path d="M4 13h16a1 1 0 0 1 1 1v3h-2.2M3 14v3h2.2"/><path d="M5.2 17h13.6"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg></div>
+        <h3>Premier Auto Collision</h3>
+        <div class="site-meta">Auto body shop · Highland, CA</div>
+        <p>A collision shop website that turns visitors into estimate requests.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/premier-collision.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg></div>
+        <h3>The Tint Place</h3>
+        <div class="site-meta">Window tinting · San Bernardino, CA</div>
+        <p>A tint shop website with a tool that shows how dark you can legally tint in California.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/the-tint-place.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+      <article class="card site-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16"/><path d="M5 17a7 5.5 0 0 1 14 0"/><path d="M7.5 12.5c1-1.8 2.5-2.7 4.5-2.7s3.5.9 4.5 2.7"/><path d="M9 20h6"/></svg></div>
+        <h3>Tortas Ahogadas Chapala</h3>
+        <div class="site-meta">Mexican restaurant · Rialto, CA</div>
+        <p>A restaurant website where customers build their order and send it by text.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/tortas-chapala.html" target="_blank" rel="noopener">Visit live site →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · LIVE DEMOS -->
 <section class="demos" id="demos">
   <div class="wrap">
     <div class="center rv">
@@ -341,18 +439,12 @@
       <h2>Try the live demos</h2>
       <p class="sub">Everything below is real and working today — the same quality we would build for your business.</p>
     </div>
-    <div class="grid3">
+    <div class="grid2">
       <article class="card demo-card rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8.5 20h7"/></svg></div>
-        <h3>Empire Window Tint — sample website</h3>
-        <p>A real sample website we built for a window tint shop in Riverside — services, photos, reviews and a quote button, all working live. Open it and see how yours could look.</p>
-        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-v2.html" target="_blank" rel="noopener">See the Empire sample →</a>
-      </article>
-      <article class="card demo-card rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18"/><path d="M4 12h16"/></svg></div>
-        <h3>Empire Window Tint — live AI demo</h3>
-        <p>A working AI assistant demo built for a real Riverside tint shop: chat with it and see how it answers questions and guides a customer to a quote.</p>
-        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-v2-demo.html" target="_blank" rel="noopener">Try the Empire demo →</a>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V4.5M12 4.5h.01" stroke-width="2.2"/><circle cx="9" cy="13" r="1.1" fill="#2563EB" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="#2563EB" stroke="none"/><path d="M9.5 16.2c.8.6 1.6.9 2.5.9s1.7-.3 2.5-.9"/></svg></div>
+        <h3>Live AI assistant demo</h3>
+        <p>Chat with a working AI assistant and see how it answers questions, explains services and guides a customer to a quote — the same assistant we can put on your website and your phone line.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-v2-demo.html" target="_blank" rel="noopener">Try the live demo →</a>
       </article>
       <article class="card demo-card rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.6C10.9 4 9.2 3.2 7.5 3.5 5.3 3.9 4 5.8 4.2 8c.2 1.9 1 3.4 1.4 5.2.3 1.5.5 3.1 1 4.6.3.9 1.5 1 2-.1.6-1.3.7-3.2 2.4-3.2s1.8 1.9 2.4 3.2c.5 1.1 1.7 1 2 .1.5-1.5.7-3.1 1-4.6.4-1.8 1.2-3.3 1.4-5.2.2-2.2-1.1-4.1-3.3-4.5-1.7-.3-3.4.5-4.5 2.1z"/></svg></div>
@@ -364,7 +456,7 @@
   </div>
 </section>
 
-<!-- 4 · NAMED PROOF -->
+<!-- 5 · NAMED PROOF -->
 <section id="work">
   <div class="wrap">
     <div class="center rv">
@@ -392,7 +484,7 @@
   </div>
 </section>
 
-<!-- 5 · PERMANENCIA DIGITAL -->
+<!-- 6 · PERMANENCIA DIGITAL -->
 <section class="route">
   <div class="wrap">
     <div class="center rv">
@@ -411,7 +503,7 @@
   </div>
 </section>
 
-<!-- 6 · CUSTOM SOFTWARE -->
+<!-- 7 · CUSTOM SOFTWARE -->
 <section id="software">
   <div class="wrap">
     <div class="center rv">
@@ -429,7 +521,7 @@
   </div>
 </section>
 
-<!-- 7 · CONTACT / CLOSE -->
+<!-- 8 · CONTACT / CLOSE -->
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="center rv">
