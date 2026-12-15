@@ -1,0 +1,170 @@
+{
+ "general": {
+  "canvas": [
+   880,
+   523
+  ],
+  "pivot": [
+   0.34,
+   0.42
+  ],
+  "esc": [
+   20,
+   -58
+  ],
+  "aspect": 1.6826,
+  "files": {
+   "general-photo.jpg": 59,
+   "general-empty.jpg": 30,
+   "general-cutout.webp": 42,
+   "general-head.webp": 14
+  }
+ },
+ "termite": {
+  "canvas": [
+   880,
+   457
+  ],
+  "pivot": [
+   0.385,
+   0.52
+  ],
+  "esc": [
+   45,
+   30
+  ],
+  "aspect": 1.9256,
+  "files": {
+   "termite-photo.jpg": 78,
+   "termite-empty.jpg": 59,
+   "termite-cutout.webp": 30,
+   "termite-head.webp": 14
+  }
+ },
+ "rodent": {
+  "canvas": [
+   615,
+   301
+  ],
+  "pivot": [
+   0.4,
+   0.6
+  ],
+  "esc": [
+   -52,
+   18
+  ],
+  "aspect": 2.0432,
+  "files": {
+   "rodent-photo.jpg": 34,
+   "rodent-empty.jpg": 21,
+   "rodent-cutout.webp": 20,
+   "rodent-head.webp": 12
+  }
+ },
+ "bedbug": {
+  "canvas": [
+   620,
+   870
+  ],
+  "pivot": [
+   0.47,
+   0.4
+  ],
+  "esc": [
+   8,
+   55
+  ],
+  "aspect": 0.7126,
+  "files": {
+   "bedbug-photo.jpg": 93,
+   "bedbug-empty.jpg": 15,
+   "bedbug-cutout.webp": 88,
+   "bedbug-head.webp": 32
+  }
+ },
+ "mosquito": {
+  "canvas": [
+   880,
+   658
+  ],
+  "pivot": [
+   0.555,
+   0.47
+  ],
+  "esc": [
+   35,
+   -50
+  ],
+  "aspect": 1.3374,
+  "files": {
+   "mosquito-photo.jpg": 43,
+   "mosquito-empty.jpg": 32,
+   "mosquito-cutout.webp": 19,
+   "mosquito-head.webp": 16
+  }
+ },
+ "roach": {
+  "canvas": [
+   880,
+   874
+  ],
+  "pivot": [
+   0.47,
+   0.52
+  ],
+  "esc": [
+   42,
+   35
+  ],
+  "aspect": 1.0069,
+  "files": {
+   "roach-photo.jpg": 36,
+   "roach-empty.jpg": 14,
+   "roach-cutout.webp": 25,
+   "roach-head.webp": 9
+  }
+ },
+ "spider": {
+  "canvas": [
+   880,
+   710
+  ],
+  "pivot": [
+   0.465,
+   0.56
+  ],
+  "esc": [
+   -6,
+   55
+  ],
+  "aspect": 1.2394,
+  "files": {
+   "spider-photo.jpg": 130,
+   "spider-empty.jpg": 21,
+   "spider-cutout.webp": 112,
+   "spider-head.webp": 52
+  }
+ },
+ "ant": {
+  "canvas": [
+   600,
+   710
+  ],
+  "pivot": [
+   0.583,
+   0.465
+  ],
+  "esc": [
+   52,
+   34
+  ],
+  "aspect": 0.8451,
+  "files": {
+   "ant-photo.jpg": 36,
+   "ant-empty.jpg": 18,
+   "ant-cutout.webp": 27,
+   "ant-head.webp": 28
+  }
+ }
+}
