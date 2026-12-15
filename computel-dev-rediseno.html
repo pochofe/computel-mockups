@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Computel.dev — Websites, AI Receptionist & WhatsApp Bots in Rialto & the Inland Empire</title>
-<meta name="description" content="Computel.dev builds websites ($199 + $59/mo), WhatsApp bots and 24/7 AI voice receptionists for local businesses in Rialto, Riverside, San Bernardino and Fontana. No forced contract — live sample before you pay.">
+<title>Computel.dev: Websites, AI Receptionist & WhatsApp — Rialto</title>
+<meta name="description" content="Websites ($199 + $59/mo), AI receptionists and WhatsApp bots for local businesses in Rialto & the Inland Empire. No forced contract — see a live sample.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Computel.dev">
 <meta property="og:title" content="Computel.dev — Websites & AI that answer your customers">
@@ -13,6 +13,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Computel.dev — Websites, AI Receptionist & WhatsApp Bots">
 <meta name="twitter:description" content="Local-business websites from $199 + $59/mo, WhatsApp automation and 24/7 AI receptionists — Rialto, Riverside, San Bernardino, Fontana.">
+<link rel="canonical" href="https://pochofe.github.io/computel-mockups/computel-dev-rediseno.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Ctext x='29' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3EC%3C/text%3E%3Ccircle cx='48' cy='43' r='5.5' fill='%2306B6D4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -75,6 +77,13 @@
   .chip b{color:var(--orange-d)}
   .hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.95rem;font-weight:500}
   .hero-points span::before{content:"✓";color:var(--cyan);font-weight:800;margin-right:7px}
+  .hero-visual{margin-top:36px}
+  .hero-visual img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+  .hero-visual figcaption{margin-top:11px;font-size:.88rem;color:var(--muted);text-align:center;font-weight:500}
+  @media(min-width:1020px){
+    .hero-top{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
+    .hero-visual{margin-top:0}
+  }
   /* ---------- calculator ---------- */
   .calc{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:32px 34px;max-width:880px}
   .calc-head h3{font-size:1.3rem;margin-bottom:4px}
@@ -93,11 +102,12 @@
   .calc-pitch{margin:14px 0 18px;font-size:1rem;color:#fff}
   .calc-pitch b{color:#ffb37a}
   .calc-result .btn{margin-top:auto;justify-content:center;font-size:.95rem;padding:13px 18px;text-align:center}
-  @media(max-width:700px){.calc-grid{grid-template-columns:1fr}.calc{padding:26px 22px}}
+  @media(max-width:700px){.calc-grid{grid-template-columns:1fr}.calc{padding:26px 22px}.calc-result .btn{margin-left:52px}}
   /* ---------- cards ---------- */
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
   .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
   .card .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;background:#e8effd;margin-bottom:18px}
+  .card .ic svg{width:30px;height:30px;flex:none}
   .card h3{font-size:1.28rem;margin-bottom:6px}
   .price{font-family:'Sora',sans-serif;color:var(--navy);margin:10px 0 4px}
   .price .setup{font-size:1.9rem;font-weight:800}
@@ -180,7 +190,10 @@
     .kicker{font-size:.66rem;letter-spacing:.09em;padding:6px 11px;text-align:center;line-height:1.5}
     .chip{display:block;text-align:center;border-radius:18px;line-height:1.55;padding:13px 16px}
     .steps,.tiers{grid-template-columns:1fr}
-    .hero{padding:56px 0 54px}
+    .hero{padding:36px 0 54px}
+    .hero p.cities{margin-bottom:20px}
+    .chip{margin-top:18px}
+    footer{padding-bottom:84px}
     .hero-ctas .btn{width:100%;justify-content:center}
     .contact-box{padding:32px 22px}
     .contact-ctas .btn{width:100%;justify-content:center}
@@ -207,19 +220,27 @@
 <!-- 1 · HERO -->
 <section class="hero">
   <div class="wrap">
-    <span class="kicker">Websites · WhatsApp · AI Receptionists</span>
-    <h1>A website that sells. <span class="hl">An AI that answers</span> — every call, every message.</h1>
-    <p class="lead">Computel.dev builds modern websites, WhatsApp bots and AI voice receptionists for local businesses — so your customers always reach you, even after hours.</p>
-    <p class="cities">Proudly serving Rialto · Riverside · San Bernardino · and the whole Inland Empire — in English y en español.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/" target="_blank" rel="noopener">See live samples →</a>
-      <a class="btn btn-ghost" href="tel:+19095320206">📞 Call (909) 532-0206</a>
-    </div>
-    <div class="chip">⭐ Websites from <b>$199 setup + $59/mo</b> — year-end special through Dec 31, 2026</div>
-    <div class="hero-points">
-      <span>No forced contract</span>
-      <span>Live sample before you pay</span>
-      <span>In-person support in Spanish</span>
+    <div class="hero-top">
+      <div class="hero-copy">
+        <span class="kicker">Websites · WhatsApp · AI Receptionists</span>
+        <h1>A website that sells. <span class="hl">An AI that answers</span> — every call, every message.</h1>
+        <p class="lead">Computel.dev builds modern websites, WhatsApp bots and AI voice receptionists for local businesses — so your customers always reach you, even after hours.</p>
+        <p class="cities">Proudly serving Rialto · Riverside · San Bernardino · and the whole Inland Empire — in English y en español.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/" target="_blank" rel="noopener">See live samples →</a>
+          <a class="btn btn-ghost" href="tel:+19095320206">📞 Call (909) 532-0206</a>
+        </div>
+        <div class="chip">⭐ Websites from <b>$199 setup + $59/mo</b> — year-end special through Dec 31, 2026</div>
+        <div class="hero-points">
+          <span>No forced contract</span>
+          <span>Live sample before you pay</span>
+          <span>In-person support in Spanish</span>
+        </div>
+      </div>
+      <figure class="hero-visual rv">
+        <img src="computel-hero-samples.jpg" width="1200" height="760" alt="Real sample websites built by Computel.dev: the Empire Window Tint website and the Computel.dev samples menu, shown in browser frames">
+        <figcaption>Real work, live today — the Empire Window Tint sample site and our samples menu.</figcaption>
+      </figure>
     </div>
 
     <div class="calc rv" id="calc">
@@ -271,7 +292,7 @@
     <div class="grid3">
       <article class="card hot rv">
         <span class="tag">Most popular</span>
-        <div class="ic">🌐</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div>
         <h3>Website</h3>
         <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $59/mo</span></div>
         <ul>
@@ -284,7 +305,7 @@
         <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/oferta-websites.html" target="_blank" rel="noopener">See the website offer</a>
       </article>
       <article class="card rv">
-        <div class="ic">💬</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7"/><path d="M8.5 13.8h4.5"/></svg></div>
         <h3>WhatsApp Bot</h3>
         <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $79/mo</span></div>
         <ul>
@@ -296,7 +317,7 @@
         <a class="btn btn-blue" href="#contact">Ask about the bot</a>
       </article>
       <article class="card rv">
-        <div class="ic">🎙️</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></div>
         <h3>AI Receptionist</h3>
         <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $99/mo</span></div>
         <ul>
@@ -322,19 +343,19 @@
     </div>
     <div class="grid3">
       <article class="card demo-card rv">
-        <div class="ic">🖥️</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8.5 20h7"/></svg></div>
         <h3>Website samples</h3>
         <p>Real sample websites built for local businesses — barbershops, restaurants, window tint, auto glass and more. Open one and see how yours could look.</p>
         <a class="demo-link" href="https://pochofe.github.io/computel-mockups/" target="_blank" rel="noopener">Open the samples menu →</a>
       </article>
       <article class="card demo-card rv">
-        <div class="ic">🪟</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18"/><path d="M4 12h16"/></svg></div>
         <h3>Empire Window Tint — live AI demo</h3>
         <p>A working AI assistant demo built for a real Riverside tint shop: chat with it and see how it answers questions and guides a customer to a quote.</p>
         <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-v2-demo.html" target="_blank" rel="noopener">Try the Empire demo →</a>
       </article>
       <article class="card demo-card rv">
-        <div class="ic">🦷</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.6C10.9 4 9.2 3.2 7.5 3.5 5.3 3.9 4 5.8 4.2 8c.2 1.9 1 3.4 1.4 5.2.3 1.5.5 3.1 1 4.6.3.9 1.5 1 2-.1.6-1.3.7-3.2 2.4-3.2s1.8 1.9 2.4 3.2c.5 1.1 1.7 1 2 .1.5-1.5.7-3.1 1-4.6.4-1.8 1.2-3.3 1.4-5.2.2-2.2-1.1-4.1-3.3-4.5-1.7-.3-3.4.5-4.5 2.1z"/></svg></div>
         <h3>AI dental receptionist</h3>
         <p>Our AI receptionist answers a dental clinic's phone in English and Spanish, takes appointment requests and messages — day or night. Call us and we'll run it live for your business.</p>
         <a class="demo-link" href="tel:+19095320206">📞 Call (909) 532-0206 to hear it</a>
@@ -355,7 +376,7 @@
       <article class="card proof-card rv">
         <div class="who">Website client · Vernon, CA</div>
         <h3>Abbygal Fruits — Abbygal Produce</h3>
-        <p>Our first paying website client: a produce company in Vernon, CA, with its own domain (abbygalproduce.com), a website built around its products, and ongoing maintenance from Computel.dev.</p>
+        <p>Our first paying website client: a produce company in Vernon, CA. We built a custom website on her own domain — abbygalproduce.com — with her product catalog, and we keep it current under ongoing maintenance.</p>
       </article>
       <article class="card proof-card rv">
         <div class="who">Custom software · Highland, CA</div>
@@ -365,7 +386,7 @@
       <article class="card proof-card rv">
         <div class="who">Software customer</div>
         <h3>Impressive Exterminating</h3>
-        <p>A paying Computel.dev software customer: a pest-control company running its business on systems built and maintained by our team.</p>
+        <p>A pest-control company that runs its day-to-day operations on software built by Computel.dev — a paying software customer whose systems our team built and maintains.</p>
       </article>
     </div>
   </div>
@@ -377,7 +398,7 @@
     <div class="center rv">
       <span class="kicker">How it works</span>
       <h2>Permanencia Digital — the route</h2>
-      <p class="sub">You don't buy a loose page. You buy a permanent presence that keeps bringing customers, step by step.</p>
+      <p class="sub">Don't buy a page. Buy the machine that brings you customers while you work — and while you sleep.</p>
     </div>
     <div class="steps">
       <button type="button" class="step rv open" aria-expanded="true"><span class="n">1</span><h3>Your website <span class="chev">+</span></h3><span class="detail">A fast, professional site built around your services and your city — designed to turn searches into calls.</span></button>
