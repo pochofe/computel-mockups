@@ -135,9 +135,9 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 .scene[data-name="Home"] .chip b{color:#FFFFFF}
 
 /* hero */
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
-.disc-wrap{display:grid;place-items:center}
-.disc{position:relative;width:min(400px,74vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:34px;align-items:center}
+.disc-wrap{display:grid;place-items:center;min-width:0;grid-template-columns:minmax(0,1fr)}
+.disc{position:relative;width:min(400px,74vw);max-width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
   background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.28),rgba(255,255,255,.07) 62%,transparent 72%)}
 .disc::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,255,255,.55);animation:spin 46s linear infinite}
 .disc::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
@@ -223,6 +223,13 @@ h2 em,h1 em{font-style:normal;color:var(--acc)}
 /* responsive */
 @media(min-width:1021px){
   .scene-scroll{padding-right:216px} /* content never enters the scene-index zone */
+}
+@media(min-width:821px) and (max-width:1336px){
+  /* tight zone: the h1 word + 400px disc min-content widths used to overflow the
+     hero grid past the 216px reserve, under the fixed scene-index pills.
+     Scale both down so the disc always stays inside the content box. */
+  .scene[data-name="Home"] h1{font-size:10.5vw}
+  .disc{width:min(340px,74vw)}
 }
 @media(max-width:1020px){
   .index{display:none}
@@ -637,6 +644,6 @@ document.documentElement.classList.add('js');
   chrome();
 })();
 </script>
-<style>@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes ctaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes ctaRing{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.25);opacity:0}}.cta-quiero{animation:ctaFloat 2.8s ease-in-out infinite;isolation:isolate}.cta-quiero::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(249,115,22,.45);opacity:0;pointer-events:none;z-index:-1;animation:ctaRing 2.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.cta-quiero{animation:none}.cta-quiero::after{animation:none;opacity:0}}</style><a href="https://pochofe.github.io/computel-mockups/pub-oferta-websites.html" class="cta-quiero" style="position:fixed;left:14px;bottom:145px;z-index:9999;background:linear-gradient(135deg,#F97316,#ea6a0c);color:#fff;font:700 15px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none;display:inline-block;line-height:1.25;white-space:nowrap">🚀 Quiero el mío · $199</a>
+<style>@keyframes ctaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}@keyframes ctaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes ctaRing{0%{transform:scale(1);opacity:.45}100%{transform:scale(1.25);opacity:0}}.cta-quiero{animation:ctaFloat 2.8s ease-in-out infinite;isolation:isolate}.cta-quiero::after{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(249,115,22,.45);opacity:0;pointer-events:none;z-index:-1;animation:ctaRing 2.8s ease-out infinite}@media (prefers-reduced-motion:reduce){.cta-quiero{animation:none}.cta-quiero::after{animation:none;opacity:0}}</style><a href="https://pochofe.github.io/computel-mockups/pub-oferta-websites.html" class="cta-quiero" style="position:fixed;right:16px;bottom:180px;z-index:9999;background:linear-gradient(135deg,#F97316,#ea6a0c);color:#fff;font:700 15px system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:12px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-decoration:none;display:inline-block;line-height:1.25;white-space:nowrap">🚀 Quiero el mío · $199</a>
 </body>
 </html>
