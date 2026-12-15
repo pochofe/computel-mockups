@@ -114,16 +114,28 @@
     .hero-top{display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
     .hero-visual{margin-top:0}
   }
-  /* ---------- marquee ---------- */
-  .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(59,130,246,.07),rgba(34,211,238,.05),rgba(139,92,246,.07));padding:16px 0;position:relative}
-  .marquee-track{display:flex;width:max-content;animation:mq 32s linear infinite}
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .mq-group{display:flex;align-items:center;gap:2.4rem;padding-right:2.4rem}
-  .mq-group span{font-family:'Sora',sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;color:#E8EEF9;white-space:nowrap}
-  .mq-group span.o{color:transparent;-webkit-text-stroke:1.2px rgba(165,199,255,.75)}
-  @supports not (-webkit-text-stroke:1px black){.mq-group span.o{color:#8FA8C8}}
-  .mq-group i{font-style:normal;color:var(--cyan);font-size:.8rem;text-shadow:0 0 12px rgba(34,211,238,.8)}
+  /* ---------- trades ticker (picture chips) ---------- */
+  .trades{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(59,130,246,.07),rgba(34,211,238,.05),rgba(139,92,246,.07));padding:18px 0;position:relative}
+  .trades::before,.trades::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:2;pointer-events:none}
+  .trades::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+  .trades::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+  .trades-track{display:flex;width:max-content;animation:tradesMove 40s linear infinite}
+  .trades:hover .trades-track{animation-play-state:paused}
+  @keyframes tradesMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .t-group{display:flex;align-items:center;gap:1.6rem;padding-right:1.6rem}
+  .t-chip{display:flex;align-items:center;gap:11px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:5px 18px 5px 5px;white-space:nowrap;box-shadow:0 8px 22px rgba(1,4,12,.35);text-decoration:none;cursor:pointer;min-height:48px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  .t-chip:hover{transform:translateY(-2px) scale(1.045);border-color:rgba(249,115,22,.7);box-shadow:0 14px 30px rgba(1,4,12,.55),0 0 22px rgba(249,115,22,.35)}
+  .t-chip img{width:64px;height:44px;object-fit:cover;border-radius:999px;display:block;flex:none;border:1px solid var(--line2)}
+  .t-chip span{font-family:'Sora',sans-serif;font-weight:600;font-size:.98rem;letter-spacing:.02em;color:#E8EEF9}
+  .t-chip:hover span{color:#fff}
+  .t-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px rgba(249,115,22,.8);flex:none}
+  @media (prefers-reduced-motion: reduce){
+    .trades{overflow:visible}
+    .trades::before,.trades::after{display:none}
+    .trades-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:1rem;padding:0 16px}
+    .t-group{flex-wrap:wrap;justify-content:center;padding-right:0}
+    .t-group.t-dup{display:none}
+  }
   /* ---------- calculator : the money machine ---------- */
   .calc{margin-top:38px;position:relative;background:var(--glass2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:24px;padding:36px 38px;max-width:900px;box-shadow:0 34px 90px rgba(1,4,12,.65),0 0 90px rgba(34,211,238,.09)}
   .calc::before{content:"";position:absolute;inset:0;border-radius:24px;padding:1.5px;background:linear-gradient(120deg,rgba(56,189,248,.75),rgba(59,130,246,.12) 40%,rgba(249,115,22,.6) 85%,rgba(56,189,248,.75));background-size:220% 220%;animation:borderflow 7s ease-in-out infinite alternate;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
@@ -301,7 +313,6 @@
     .hero-ctas .btn{width:100%;justify-content:center}
     .contact-box{padding:34px 22px}
     .contact-ctas .btn{width:100%;justify-content:center}
-    .mq-group span{font-size:.9rem}
   }
   @media (prefers-reduced-motion: reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -391,36 +402,6 @@
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-label="Trades and cities we serve">
-  <div class="marquee-track">
-    <div class="mq-group">
-        <span>Dentistas</span><i>✦</i>
-        <span class="o">Talleres</span><i>✦</i>
-        <span>Restaurantes</span><i>✦</i>
-        <span class="o">Barberías</span><i>✦</i>
-        <span>Pizzerías</span><i>✦</i>
-        <span class="o">Salones</span><i>✦</i>
-        <span>Rialto</span><i>✦</i>
-        <span class="o">Riverside</span><i>✦</i>
-        <span>San Bernardino</span><i>✦</i>
-        <span class="o">Fontana</span><i>✦</i>
-      </div>
-    <div class="mq-group" aria-hidden="true">
-        <span>Dentistas</span><i>✦</i>
-        <span class="o">Talleres</span><i>✦</i>
-        <span>Restaurantes</span><i>✦</i>
-        <span class="o">Barberías</span><i>✦</i>
-        <span>Pizzerías</span><i>✦</i>
-        <span class="o">Salones</span><i>✦</i>
-        <span>Rialto</span><i>✦</i>
-        <span class="o">Riverside</span><i>✦</i>
-        <span>San Bernardino</span><i>✦</i>
-        <span class="o">Fontana</span><i>✦</i>
-      </div>
-  </div>
-</div>
-
 <!-- 2 · THE 3 LOCAL OFFERS -->
 <section id="offers">
   <div class="wrap">
@@ -472,6 +453,32 @@
     <div class="note-strip rv">🎉 Year-end special: <b>$199 setup on every service through December 31, 2026.</b> Sign today, and your price is locked.</div>
   </div>
 </section>
+
+<!-- TRADES TICKER · every chip opens the matching live website -->
+<div class="trades" aria-label="Trades we build websites for — tap one to see a live example">
+  <div class="trades-track">
+    <div class="t-group">
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-fast5.html"><img src="gallery/fast5.jpg" width="64" height="44" loading="lazy" alt="Fast 5 Pizza website"><span>Restaurants</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-premier-collision.html"><img src="gallery/premier.jpg" width="64" height="44" loading="lazy" alt="Premier Auto Collision website"><span>Auto repair</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-empire-v2.html"><img src="gallery/empire-tint.jpg" width="64" height="44" loading="lazy" alt="Empire Window Tint website"><span>Window tint</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-tortas-chapala.html"><img src="gallery/tortas.jpg" width="64" height="44" loading="lazy" alt="Tortas Ahogadas Chapala website"><span>Taquerias</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-franks-barber.html"><img src="gallery/franks.jpg" width="64" height="44" loading="lazy" alt="Frank's Barber and Beauty website"><span>Salons</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-impressive.html"><img src="gallery/impressive.jpg" width="64" height="44" loading="lazy" alt="Impressive Exterminating — home services website"><span>Contractors</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-nunez-barber.html"><img src="gallery/nunez.jpg" width="64" height="44" loading="lazy" alt="Nunez Barber website"><span>Barbershops</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-mastercoat.html"><img src="gallery/mastercoat.jpg" width="64" height="44" loading="lazy" alt="Mastercoat Auto Paint and Supplies website"><span>Detailers</span></a><i class="t-dot"></i>
+    </div>
+    <div class="t-group t-dup" aria-hidden="true">
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-fast5.html" tabindex="-1"><img src="gallery/fast5.jpg" width="64" height="44" loading="lazy" alt=""><span>Restaurants</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-premier-collision.html" tabindex="-1"><img src="gallery/premier.jpg" width="64" height="44" loading="lazy" alt=""><span>Auto repair</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-empire-v2.html" tabindex="-1"><img src="gallery/empire-tint.jpg" width="64" height="44" loading="lazy" alt=""><span>Window tint</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-tortas-chapala.html" tabindex="-1"><img src="gallery/tortas.jpg" width="64" height="44" loading="lazy" alt=""><span>Taquerias</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-franks-barber.html" tabindex="-1"><img src="gallery/franks.jpg" width="64" height="44" loading="lazy" alt=""><span>Salons</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-impressive.html" tabindex="-1"><img src="gallery/impressive.jpg" width="64" height="44" loading="lazy" alt=""><span>Contractors</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-nunez-barber.html" tabindex="-1"><img src="gallery/nunez.jpg" width="64" height="44" loading="lazy" alt=""><span>Barbershops</span></a><i class="t-dot"></i>
+      <a class="t-chip" href="https://pochofe.github.io/computel-mockups/pub-mastercoat.html" tabindex="-1"><img src="gallery/mastercoat.jpg" width="64" height="44" loading="lazy" alt=""><span>Detailers</span></a><i class="t-dot"></i>
+    </div>
+  </div>
+</div>
 
 <!-- 3 · LIVE WEBSITES GALLERY -->
 <section id="websites">
