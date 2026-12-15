@@ -95,8 +95,15 @@
   .hero p.lead{margin:24px 0 8px;font-size:clamp(1.06rem,2vw,1.27rem);color:var(--ink);max-width:680px}
   .hero p.cities{color:var(--muted);font-weight:500;margin-bottom:34px}
   .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .chip{display:inline-block;margin-top:32px;background:rgba(249,115,22,.09);border:1.5px solid rgba(249,115,22,.45);color:#FCD9B0;font-weight:600;font-size:.95rem;line-height:1.5;padding:11px 19px;border-radius:999px;box-shadow:0 0 30px rgba(249,115,22,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .chip{display:inline-flex;align-items:center;gap:12px;min-height:52px;margin:0 0 30px;background:rgba(249,115,22,.09);border:1.5px solid rgba(249,115,22,.45);color:#FCD9B0;font-weight:600;font-size:.95rem;line-height:1.45;padding:8px 20px 8px 10px;border-radius:999px;box-shadow:0 0 30px rgba(249,115,22,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+  .chip:hover{transform:translateY(-2px);border-color:rgba(249,115,22,.85);box-shadow:0 8px 34px rgba(249,115,22,.28),0 0 44px rgba(249,115,22,.18)}
   .chip b{color:var(--orange-t)}
+  .chip-star{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#F97316,#EA6A0C);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;box-shadow:0 0 18px rgba(249,115,22,.55),0 4px 10px rgba(0,0,0,.35)}
+  .chip-star::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(249,115,22,.55);animation:chipRing 2.4s ease-out infinite;pointer-events:none}
+  @keyframes chipRing{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
+  .chip-text{flex:1 1 auto}
+  .chip-arrow{flex:none;font-weight:800;color:var(--orange-t);transition:transform .25s ease}
+  .chip:hover .chip-arrow{transform:translateX(4px)}
   .hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:.95rem;font-weight:500}
   .hero-points span::before{content:"✓";color:var(--cyan);font-weight:800;margin-right:7px;text-shadow:0 0 12px rgba(34,211,238,.7)}
   .hero-visual{margin-top:38px;position:relative;isolation:isolate}
@@ -285,12 +292,12 @@
   }
   @media(max-width:520px){
     .kicker{font-size:.66rem;letter-spacing:.1em;padding:7px 12px;text-align:center;line-height:1.5}
-    .chip{display:block;text-align:center;border-radius:18px;line-height:1.55;padding:14px 16px}
+    .chip{display:flex;width:100%;line-height:1.5;padding:9px 16px 9px 9px}
     .steps,.tiers{grid-template-columns:1fr}
     .hero{padding:44px 0 58px}
     .hero h1{font-size:clamp(2.35rem,11.5vw,2.9rem)}
     .hero p.cities{margin-bottom:22px}
-    .chip{margin-top:20px}
+    .chip{margin-bottom:22px}
     .hero-ctas .btn{width:100%;justify-content:center}
     .contact-box{padding:34px 22px}
     .contact-ctas .btn{width:100%;justify-content:center}
@@ -323,6 +330,7 @@
 <!-- 1 · HERO -->
 <section class="hero">
   <div class="wrap">
+    <a class="chip" href="https://pochofe.github.io/computel-mockups/pub-oferta-websites.html"><span class="chip-star" aria-hidden="true">★</span><span class="chip-text">Websites from <b>$199 setup + $59/mo</b> — year-end special through Dec 31, 2026</span><span class="chip-arrow" aria-hidden="true">→</span></a>
     <div class="hero-top">
       <div class="hero-copy">
         <span class="kicker">Websites · WhatsApp · AI Receptionists</span>
@@ -333,7 +341,6 @@
           <a class="btn btn-cta" href="#websites">See live websites ↓</a>
           <a class="btn btn-ghost" href="tel:+19095320206">📞 Call (909) 532-0206</a>
         </div>
-        <div class="chip">⭐ Websites from <b>$199 setup + $59/mo</b> — year-end special through Dec 31, 2026</div>
         <div class="hero-points">
           <span>No forced contract</span>
           <span>Live sample before you pay</span>
