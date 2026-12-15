@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computel.dev — Websites, AI Receptionist & WhatsApp Bots in Rialto & the Inland Empire</title>
+<meta name="description" content="Computel.dev builds websites ($199 + $59/mo), WhatsApp bots and 24/7 AI voice receptionists for local businesses in Rialto, Riverside, San Bernardino and Fontana. No forced contract — live sample before you pay.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Computel.dev">
+<meta property="og:title" content="Computel.dev — Websites & AI that answer your customers">
+<meta property="og:description" content="Websites from $199 + $59/mo, WhatsApp bots and AI receptionists (English & Spanish, 24/7) for Inland Empire businesses. No forced contract.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Computel.dev — Websites, AI Receptionist & WhatsApp Bots">
+<meta name="twitter:description" content="Local-business websites from $199 + $59/mo, WhatsApp automation and 24/7 AI receptionists — Rialto, Riverside, San Bernardino, Fontana.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Computel.dev","description":"Websites, WhatsApp bots and AI voice receptionists for local businesses in the Inland Empire.","telephone":"+1-909-532-0206","email":"computel4554@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Rialto","addressRegion":"CA","addressCountry":"US"},"areaServed":["Rialto","Riverside","San Bernardino","Fontana","Inland Empire"],"priceRange":"$$","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Business Website","description":"Professional website with Google launch (Business Profile, listings, review link, local SEO) and a maintenance & growth plan. No forced contract."},"priceSpecification":{"@type":"PriceSpecification","price":"199","priceCurrency":"USD","description":"$199 setup + $59/mo"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"WhatsApp Bot","description":"WhatsApp automation that answers customer questions and books appointments automatically, 24/7."},"priceSpecification":{"@type":"PriceSpecification","price":"199","priceCurrency":"USD","description":"$199 setup + $79/mo"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI Voice Receptionist","description":"AI receptionist that answers the phone 24/7 in English and Spanish, takes appointment requests and messages. 300 minutes included every month."},"priceSpecification":{"@type":"PriceSpecification","price":"199","priceCurrency":"USD","description":"$199 setup + $99/mo, 300 minutes included"}}]}
+</script>
+<style>
+  :root{
+    --bg:#F7F9FC; --white:#FFFFFF; --navy:#0B1F3A; --navy2:#12294d;
+    --ink:#33475f; --muted:#5b6b82; --line:#e2e9f2;
+    --blue:#2563EB; --cyan:#06B6D4; --orange:#F97316; --orange-d:#ea6a0c;
+    --grad:linear-gradient(92deg,#2563EB,#06B6D4);
+    --shadow:0 10px 30px rgba(11,31,58,.08);
+    --shadow-lg:0 22px 50px rgba(11,31,58,.13);
+    --r:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.wordmark{font-family:'Sora',sans-serif;color:var(--navy);line-height:1.16;letter-spacing:-.01em}
+  a{color:var(--blue)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{padding:84px 0}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:#e8effd;border:1px solid #cfddfa;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+  .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+  h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:640px;font-size:1.06rem}
+  .center{text-align:center}
+  .center .sub{margin:0 auto}
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .wordmark{font-size:1.42rem;font-weight:800;text-decoration:none;color:var(--navy)}
+  .wordmark em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.97rem}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-call{background:var(--orange);color:#fff !important;font-weight:600;padding:10px 20px;border-radius:999px;box-shadow:0 6px 16px rgba(249,115,22,.35)}
+  .nav-call:hover{background:var(--orange-d)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;font-size:1.25rem;color:var(--navy)}
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;padding:15px 30px;border-radius:999px;font-size:1.02rem;transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-cta{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(249,115,22,.38)}
+  .btn-cta:hover{background:var(--orange-d)}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid #c9d6e8}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+  .btn-blue{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.3)}
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#eef4fd 0%,var(--bg) 88%);padding:86px 0 78px}
+  .hero::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.20),rgba(37,99,235,.05) 65%,transparent 72%)}
+  .hero::after{content:"";position:absolute;left:-220px;bottom:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.14),transparent 68%)}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.15rem,5.2vw,3.6rem);font-weight:800;max-width:820px}
+  .hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{margin:22px 0 8px;font-size:clamp(1.05rem,2vw,1.25rem);color:var(--ink);max-width:680px}
+  .hero p.cities{color:var(--muted);font-weight:500;margin-bottom:32px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:9px;margin-top:30px;background:#fff;border:1.5px solid #f5cf9f;color:#8a4b06;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;box-shadow:var(--shadow)}
+  .chip b{color:var(--orange-d)}
+  .hero-points{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.95rem;font-weight:500}
+  .hero-points span::before{content:"✓";color:var(--cyan);font-weight:800;margin-right:7px}
+  /* ---------- calculator ---------- */
+  .calc{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:32px 34px;max-width:880px}
+  .calc-head h3{font-size:1.3rem;margin-bottom:4px}
+  .calc-head p{color:var(--muted);font-size:.96rem}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
+  .calc-inputs label{display:block;font-weight:600;color:var(--navy);font-size:.95rem;margin-bottom:18px}
+  .calc-inputs select,.calc-inputs input[type=number]{width:100%;margin-top:7px;padding:12px 14px;border:1.5px solid #c9d6e8;border-radius:11px;font:inherit;font-size:1rem;color:var(--ink);background:#fff}
+  .calc-inputs select:focus,.calc-inputs input[type=number]:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+  .calc-inputs input[type=range]{width:100%;margin-top:10px;accent-color:var(--blue);height:32px;cursor:pointer}
+  .calc-inputs .val{color:var(--blue);font-weight:800}
+  .calc-result{background:linear-gradient(160deg,#0B1F3A,#12294d);border-radius:16px;padding:26px 26px;color:#dbe6f5;display:flex;flex-direction:column}
+  .calc-label{font-size:.82rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#8fd8ea}
+  .calc-amount{font-family:'Sora',sans-serif;font-size:clamp(2rem,4.5vw,2.7rem);font-weight:800;color:#fff;line-height:1.1;margin:6px 0 0}
+  .calc-per{color:#9db4d2;font-weight:600;margin-bottom:10px}
+  .calc-math{font-size:.86rem;color:#9db4d2}
+  .calc-pitch{margin:14px 0 18px;font-size:1rem;color:#fff}
+  .calc-pitch b{color:#ffb37a}
+  .calc-result .btn{margin-top:auto;justify-content:center;font-size:.95rem;padding:13px 18px;text-align:center}
+  @media(max-width:700px){.calc-grid{grid-template-columns:1fr}.calc{padding:26px 22px}}
+  /* ---------- cards ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .card .ic{width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.55rem;background:#e8effd;margin-bottom:18px}
+  .card h3{font-size:1.28rem;margin-bottom:6px}
+  .price{font-family:'Sora',sans-serif;color:var(--navy);margin:10px 0 4px}
+  .price .setup{font-size:1.9rem;font-weight:800}
+  .price .per{font-size:1.02rem;font-weight:600;color:var(--muted)}
+  .card ul{list-style:none;margin:16px 0 24px}
+  .card ul li{padding:6px 0 6px 26px;position:relative;font-size:.99rem}
+  .card ul li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .card .btn{margin-top:auto;justify-content:center}
+  .card.hot{border:2px solid var(--blue);box-shadow:var(--shadow-lg);position:relative}
+  .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .note-strip{margin-top:30px;background:#fff7ec;border:1.5px dashed #f0b269;color:#8a4b06;border-radius:14px;padding:16px 22px;text-align:center;font-weight:600}
+  /* ---------- demos ---------- */
+  .demos{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .demo-card .ic{background:#e6fbfd}
+  .demo-card p{color:var(--muted);font-size:.99rem;margin-bottom:22px}
+  .demo-link{margin-top:auto;font-weight:700;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+  .demo-link:hover{text-decoration:underline}
+  /* ---------- proof ---------- */
+  .proof-card .who{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+  .proof-card p{color:var(--muted);font-size:.99rem}
+  .proof-card h3{font-size:1.18rem}
+  /* ---------- route ---------- */
+  .route{background:linear-gradient(180deg,#eef4fd,#f7f9fc);border-top:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px;align-items:start}
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 20px;box-shadow:var(--shadow);position:relative;font:inherit;text-align:left;cursor:pointer;width:100%;transition:border-color .2s ease, box-shadow .2s ease}
+  .step:hover{border-color:#b9cdf3}
+  .step.open{border-color:var(--blue);box-shadow:var(--shadow-lg)}
+  .step .n{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+  .step h3{font-size:1.02rem;margin:8px 0 2px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .step .chev{color:var(--blue);font-weight:800;font-size:1.05rem;transition:transform .25s ease;flex:none}
+  .step.open .chev{transform:rotate(45deg)}
+  .step .detail{display:block;font-size:.9rem;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease,margin .3s ease}
+  .step.open .detail{max-height:220px;opacity:1;margin-top:8px}
+  .steps-hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px;font-weight:500}
+  .step::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:800;font-size:1.15rem;z-index:2}
+  .step:last-child::after{display:none}
+  /* ---------- software ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+  .tier{background:var(--navy);color:#dbe6f5;border-radius:16px;padding:28px 24px}
+  .tier h3{color:#fff;font-size:1.05rem;margin-bottom:8px}
+  .tier .tp{font-family:'Sora',sans-serif;font-size:1.45rem;font-weight:800;color:#fff}
+  .tier .tp span{font-size:.85rem;font-weight:600;color:#9db4d2}
+  .tier p{font-size:.9rem;color:#aebfd8;margin-top:8px}
+  .portfolio{margin-top:26px;text-align:center;color:var(--muted);font-weight:500}
+  .portfolio b{color:var(--navy)}
+  /* ---------- contact ---------- */
+  .contact{background:var(--white);border-top:1px solid var(--line)}
+  .contact-box{max-width:760px;margin:40px auto 0;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:42px 38px;text-align:center;box-shadow:var(--shadow)}
+  .big-phone{font-family:'Sora',sans-serif;font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:800;color:var(--navy);text-decoration:none;display:inline-block;margin:6px 0 4px}
+  .big-phone:hover{color:var(--blue)}
+  .contact-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:24px 0 8px}
+  .btn-wa{background:#22c55e;color:#fff;box-shadow:0 10px 24px rgba(34,197,94,.32)}
+  .btn-wa:hover{background:#1da851}
+  .contact-meta{color:var(--muted);font-size:.99rem}
+  .contact-meta a{font-weight:600}
+  .closing{margin-top:34px;font-family:'Sora',sans-serif;font-size:1.22rem;font-weight:600;color:var(--navy);text-align:center}
+  footer{background:var(--navy);color:#9db4d2;padding:34px 0;font-size:.93rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer b{color:#fff;font-family:'Sora',sans-serif}
+  /* reveal */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .rv.in{opacity:1;transform:none}
+  /* ---------- responsive ---------- */
+  @media(max-width:1020px){
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step::after{display:none}
+    .tiers{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:860px){
+    .grid3{grid-template-columns:1fr}
+    section{padding:60px 0}
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg)}
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+    .nav-links a:last-child{border-bottom:none}
+    .nav-call{text-align:center;margin-top:10px}
+    .burger{display:block}
+  }
+  @media(max-width:520px){
+    .kicker{font-size:.66rem;letter-spacing:.09em;padding:6px 11px;text-align:center;line-height:1.5}
+    .chip{display:block;text-align:center;border-radius:18px;line-height:1.55;padding:13px 16px}
+    .steps,.tiers{grid-template-columns:1fr}
+    .hero{padding:56px 0 54px}
+    .hero-ctas .btn{width:100%;justify-content:center}
+    .contact-box{padding:32px 22px}
+    .contact-ctas .btn{width:100%;justify-content:center}
+  }
+</style>
+</head>
+<body id="top">
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#top">Computel<em>.dev</em></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#offers">Services</a>
+      <a href="#demos">Live demos</a>
+      <a href="#work">Our work</a>
+      <a href="#software">Custom software</a>
+      <a class="nav-call" href="tel:+19095320206">📞 (909) 532-0206</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1 · HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">Websites · WhatsApp · AI Receptionists</span>
+    <h1>A website that sells. <span class="hl">An AI that answers</span> — every call, every message.</h1>
+    <p class="lead">Computel.dev builds modern websites, WhatsApp bots and AI voice receptionists for local businesses — so your customers always reach you, even after hours.</p>
+    <p class="cities">Proudly serving Rialto · Riverside · San Bernardino · and the whole Inland Empire — in English y en español.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/" target="_blank" rel="noopener">See live samples →</a>
+      <a class="btn btn-ghost" href="tel:+19095320206">📞 Call (909) 532-0206</a>
+    </div>
+    <div class="chip">⭐ Websites from <b>$199 setup + $59/mo</b> — year-end special through Dec 31, 2026</div>
+    <div class="hero-points">
+      <span>No forced contract</span>
+      <span>Live sample before you pay</span>
+      <span>In-person support in Spanish</span>
+    </div>
+
+    <div class="calc rv" id="calc">
+      <div class="calc-head">
+        <h3>💸 What are missed calls costing you?</h3>
+        <p>Three quick taps — see the number for your business. No sign-up, no submit.</p>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <label for="bizType">Your type of business
+            <select id="bizType">
+              <option value="250">Dental / medical clinic</option>
+              <option value="45">Restaurant / food</option>
+              <option value="35">Barbershop / salon</option>
+              <option value="300" selected>Auto services / glass / tint</option>
+              <option value="350">Home services (plumbing, HVAC…)</option>
+              <option value="80">Retail / store</option>
+              <option value="100">Other local business</option>
+            </select>
+          </label>
+          <label for="missed">Calls you miss each week: <span class="val" id="missedVal">10</span>
+            <input type="range" id="missed" min="0" max="40" step="1" value="10">
+          </label>
+          <label for="ticket">Average value of one customer ($)
+            <input type="number" id="ticket" min="0" max="10000" step="5" value="300">
+          </label>
+        </div>
+        <div class="calc-result">
+          <div class="calc-label">You could be losing up to</div>
+          <div class="calc-amount" id="lostAmount">$12,990</div>
+          <div class="calc-per">per month in missed calls</div>
+          <p class="calc-math" id="calcMath">10 missed calls/week × $300 avg. ticket × 4.33 weeks</p>
+          <p class="calc-pitch">An AI receptionist that never misses a call: <b>$199 + $99/mo</b> — answers 24/7, in English &amp; Spanish.</p>
+          <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 Stop missing calls — WhatsApp us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · THE 3 LOCAL OFFERS -->
+<section id="offers">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">Local business services</span>
+      <h2>Websites, WhatsApp bots &amp; AI receptionists — everything starts at $199</h2>
+      <p class="sub">One simple ladder. Pick the piece your business needs today — add the next one when you're ready.</p>
+    </div>
+    <div class="grid3">
+      <article class="card hot rv">
+        <span class="tag">Most popular</span>
+        <div class="ic">🌐</div>
+        <h3>Website</h3>
+        <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $59/mo</span></div>
+        <ul>
+          <li>Professional website built for your business</li>
+          <li><b>Google launch included:</b> Business Profile, listings on Google, Yelp &amp; Apple Maps, review link, local SEO</li>
+          <li><b>Maintenance &amp; Growth Plan:</b> monthly visits &amp; calls report, 1 update a month, Google listing check, backup &amp; security</li>
+          <li>$59 rate guaranteed 12 months while your account stays active</li>
+          <li><b>No forced contract</b> — stay because it works</li>
+        </ul>
+        <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/oferta-websites.html" target="_blank" rel="noopener">See the website offer</a>
+      </article>
+      <article class="card rv">
+        <div class="ic">💬</div>
+        <h3>WhatsApp Bot</h3>
+        <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $79/mo</span></div>
+        <ul>
+          <li>Answers customer questions on WhatsApp automatically</li>
+          <li>Takes orders and books appointments for you</li>
+          <li>We set up the line, the registration and the bot — you don't touch anything technical</li>
+          <li>Works 24/7, even while you're with a customer</li>
+        </ul>
+        <a class="btn btn-blue" href="#contact">Ask about the bot</a>
+      </article>
+      <article class="card rv">
+        <div class="ic">🎙️</div>
+        <h3>AI Receptionist</h3>
+        <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $99/mo</span></div>
+        <ul>
+          <li>Answers your phone 24/7 — in English &amp; Spanish</li>
+          <li>Takes appointment requests and messages, never misses a call</li>
+          <li><b>300 minutes included</b> every month</li>
+          <li>You get notified of every call, right away</li>
+        </ul>
+        <a class="btn btn-blue" href="#demos">Hear it in the demos ↓</a>
+      </article>
+    </div>
+    <div class="note-strip rv">🎉 Year-end special: <b>$199 setup on every service through December 31, 2026.</b> Sign today, and your price is locked.</div>
+  </div>
+</section>
+
+<!-- 3 · LIVE DEMOS -->
+<section class="demos" id="demos">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">Don't take our word for it</span>
+      <h2>Try the live demos</h2>
+      <p class="sub">Everything below is real and working today — the same quality we would build for your business.</p>
+    </div>
+    <div class="grid3">
+      <article class="card demo-card rv">
+        <div class="ic">🖥️</div>
+        <h3>Website samples</h3>
+        <p>Real sample websites built for local businesses — barbershops, restaurants, window tint, auto glass and more. Open one and see how yours could look.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/" target="_blank" rel="noopener">Open the samples menu →</a>
+      </article>
+      <article class="card demo-card rv">
+        <div class="ic">🪟</div>
+        <h3>Empire Window Tint — live AI demo</h3>
+        <p>A working AI assistant demo built for a real Riverside tint shop: chat with it and see how it answers questions and guides a customer to a quote.</p>
+        <a class="demo-link" href="https://pochofe.github.io/computel-mockups/empire-v2-demo.html" target="_blank" rel="noopener">Try the Empire demo →</a>
+      </article>
+      <article class="card demo-card rv">
+        <div class="ic">🦷</div>
+        <h3>AI dental receptionist</h3>
+        <p>Our AI receptionist answers a dental clinic's phone in English and Spanish, takes appointment requests and messages — day or night. Call us and we'll run it live for your business.</p>
+        <a class="demo-link" href="tel:+19095320206">📞 Call (909) 532-0206 to hear it</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · NAMED PROOF -->
+<section id="work">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">Real clients, real work</span>
+      <h2>Businesses already running on Computel.dev</h2>
+      <p class="sub">No stock photos, no made-up reviews — just the work, with names.</p>
+    </div>
+    <div class="grid3">
+      <article class="card proof-card rv">
+        <div class="who">Website client · Vernon, CA</div>
+        <h3>Abbygal Fruits — Abbygal Produce</h3>
+        <p>Our first paying website client: a produce company in Vernon, CA, with its own domain (abbygalproduce.com), a website built around its products, and ongoing maintenance from Computel.dev.</p>
+      </article>
+      <article class="card proof-card rv">
+        <div class="who">Custom software · Highland, CA</div>
+        <h3>GMA Collision Manager</h3>
+        <p>A complete shop-management system built by Computel.dev for an auto body shop: estimates, work orders, invoicing and customer records — running live every day at gmageneralcollision.com.</p>
+      </article>
+      <article class="card proof-card rv">
+        <div class="who">Software customer</div>
+        <h3>Impressive Exterminating</h3>
+        <p>A paying Computel.dev software customer: a pest-control company running its business on systems built and maintained by our team.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PERMANENCIA DIGITAL -->
+<section class="route">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">How it works</span>
+      <h2>Permanencia Digital — the route</h2>
+      <p class="sub">You don't buy a loose page. You buy a permanent presence that keeps bringing customers, step by step.</p>
+    </div>
+    <div class="steps">
+      <button type="button" class="step rv open" aria-expanded="true"><span class="n">1</span><h3>Your website <span class="chev">+</span></h3><span class="detail">A fast, professional site built around your services and your city — designed to turn searches into calls.</span></button>
+      <button type="button" class="step rv" aria-expanded="false"><span class="n">2</span><h3>Google launch <span class="chev">+</span></h3><span class="detail">Business Profile set up for you, with your name, address and phone consistent everywhere Google looks.</span></button>
+      <button type="button" class="step rv" aria-expanded="false"><span class="n">3</span><h3>Reviews &amp; maps <span class="chev">+</span></h3><span class="detail">Listed on Yelp and Apple Maps, with a simple review link you can send to every happy customer.</span></button>
+      <button type="button" class="step rv" aria-expanded="false"><span class="n">4</span><h3>Maintenance &amp; growth <span class="chev">+</span></h3><span class="detail">Monthly visits &amp; calls report, one update a month, listing checks, backup and security — handled for you.</span></button>
+      <button type="button" class="step rv" aria-expanded="false"><span class="n">5</span><h3>AI that answers <span class="chev">+</span></h3><span class="detail">Add the WhatsApp bot and the AI receptionist, so every message and call gets an answer — even at midnight.</span></button>
+    </div>
+    <p class="steps-hint">Tap each step to see what it includes 👆</p>
+  </div>
+</section>
+
+<!-- 6 · CUSTOM SOFTWARE -->
+<section id="software">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">For bigger projects</span>
+      <h2>Custom software, built to order</h2>
+      <p class="sub">When your business outgrows off-the-shelf tools, we design and build the system around how you actually work.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier rv"><h3>Starter / MVP</h3><div class="tp">from $6,000</div><p>A first working version of your product, ready to test with real users.</p></div>
+      <div class="tier rv"><h3>Custom Software</h3><div class="tp">from $20,000</div><p>Full systems designed, built and launched around your operation.</p></div>
+      <div class="tier rv"><h3>Dedicated Team</h3><div class="tp">from $4,000<span>/mo</span></div><p>Your own development team, working on your product every week.</p></div>
+      <div class="tier rv"><h3>Maintenance</h3><div class="tp">from $1,500<span>/mo</span></div><p>Hosting, updates, security and support for systems already in production.</p></div>
+    </div>
+    <p class="portfolio rv">Recent custom work: <b>GMA Collision Manager</b> (auto body shop management) · <b>Impressive Exterminating</b> (pest-control operations)</p>
+  </div>
+</section>
+
+<!-- 7 · CONTACT / CLOSE -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">Let's talk</span>
+      <h2>Tell us about your business</h2>
+      <p class="sub">We'll build you a live sample with your name on it — before you pay anything. Así de simple.</p>
+    </div>
+    <div class="contact-box rv">
+      <div style="font-weight:600;color:var(--muted)">Call or text us</div>
+      <a class="big-phone" href="tel:+19095320206">(909) 532-0206</a>
+      <div class="contact-ctas">
+        <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 WhatsApp us</a>
+        <a class="btn btn-cta" href="https://pochofe.github.io/computel-mockups/" target="_blank" rel="noopener">See live samples →</a>
+      </div>
+      <p class="contact-meta">✉️ <a href="mailto:computel4554@gmail.com">computel4554@gmail.com</a> · 📍 Rialto, California — we visit you in person across the Inland Empire.</p>
+    </div>
+    <p class="closing rv">Your customers are searching right now. Let's make sure they find you. 🚀</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Computel.dev</b> — Websites, WhatsApp automation &amp; AI receptionists for local businesses.</div>
+    <div>Rialto, California · (909) 532-0206 · © 2026 Computel.dev</div>
+  </div>
+</footer>
+
+<a href="https://pochofe.github.io/computel-mockups/" style="position:fixed;left:14px;bottom:14px;z-index:9999;background:#13213D;color:#fff;text-decoration:none;font:600 15px system-ui,sans-serif;padding:10px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)">🚩 Menú</a>
+
+<script>
+  // Mobile menu
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if (e.target.tagName === 'A' && navLinks.classList.contains('open')) {
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  function fmt(n){ return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  // Animated counters (prices)
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var prefix = el.getAttribute('data-prefix') || '';
+    var start = null, dur = 750;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased).toString();
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); }
+      });
+    }, {threshold: 0.5});
+    document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+  }
+
+  // Missed-call cost calculator
+  var bizType = document.getElementById('bizType');
+  var missed = document.getElementById('missed');
+  var missedVal = document.getElementById('missedVal');
+  var ticket = document.getElementById('ticket');
+  var lostAmount = document.getElementById('lostAmount');
+  var calcMath = document.getElementById('calcMath');
+  var shown = 12990, animId = null;
+  function calcTarget(){
+    var m = parseFloat(missed.value) || 0;
+    var t = parseFloat(ticket.value) || 0;
+    return { total: m * t * 4.33, m: m, t: t };
+  }
+  function renderCalc(animate){
+    var r = calcTarget();
+    missedVal.textContent = r.m;
+    calcMath.textContent = r.m + ' missed calls/week × ' + fmt(r.t) + ' avg. ticket × 4.33 weeks';
+    if (!animate) { shown = r.total; lostAmount.textContent = fmt(shown); return; }
+    if (animId) cancelAnimationFrame(animId);
+    var from = shown, to = r.total, start = null, dur = 380;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      shown = from + (to - from) * eased;
+      lostAmount.textContent = fmt(shown);
+      if (p < 1) animId = requestAnimationFrame(tick); else shown = to;
+    }
+    animId = requestAnimationFrame(tick);
+  }
+  bizType.addEventListener('change', function(){ ticket.value = bizType.value; renderCalc(true); });
+  missed.addEventListener('input', function(){ renderCalc(true); });
+  ticket.addEventListener('input', function(){ renderCalc(true); });
+  renderCalc(false);
+
+  // Permanencia Digital stepper
+  var steps = document.querySelectorAll('.step');
+  steps.forEach(function(step){
+    step.addEventListener('click', function(){
+      var wasOpen = step.classList.contains('open');
+      steps.forEach(function(s){ s.classList.remove('open'); s.setAttribute('aria-expanded','false'); });
+      if (!wasOpen) { step.classList.add('open'); step.setAttribute('aria-expanded','true'); }
+    });
+  });
+</script>
+</body>
+</html>
