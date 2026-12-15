@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-poc="static">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living Photo — POC | Impressive Exterminating × Computel.dev</title>
+<style>
+  :root{
+    --navy:#0A2B7E; --acc:#1A56E8; --acc-deep:#0F3FA8;
+    --grad:linear-gradient(180deg,#0A2B7E,#1446C0);
+    --ink:#24344E; --muted:#3459B5; --line:rgba(10,43,126,.16);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:Arial,Helvetica,sans-serif; color:#fff;
+    background:var(--grad); min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:42px 18px 56px;
+  }
+  .kicker{font-size:11px; letter-spacing:.28em; font-weight:700; opacity:.75; text-transform:uppercase}
+  h1{font-size:clamp(28px,4.6vw,44px); font-weight:900; letter-spacing:-.01em; margin:10px 0 6px; text-align:center}
+  h1 em{font-style:normal; color:#9DB9FF}
+  .sub{font-size:14.5px; opacity:.85; text-align:center; max-width:560px; line-height:1.5}
+  .card{
+    margin-top:30px; background:#fff; color:var(--ink); border-radius:22px;
+    padding:14px 14px 18px; width:min(520px,94vw);
+    box-shadow:0 30px 60px rgba(2,12,48,.45);
+  }
+  /* ---------- the living-photo stage ---------- */
+  .stage{
+    position:relative; width:100%; aspect-ratio:600/710;
+    border-radius:14px; overflow:hidden; background:#0b0f0c;
+    isolation:isolate;
+  }
+  .stage img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+  .par-bg,.par-fg{position:absolute; inset:0; will-change:transform}
+  .plate-full,.plate-empty{transition:opacity .55s var(--ease)}
+  .plate-empty{opacity:0}
+  .ant-group{position:absolute; inset:0}
+  .ant-group img{pointer-events:none}
+  /* micro-life: body breathing (very subtle) */
+  @keyframes breathe{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-2px) rotate(.35deg)}
+  }
+  /* micro-life: head + antennae sway, pivoting at the neck */
+  @keyframes sway{
+    0%,100%{transform:rotate(0deg) translateX(0)}
+    30%{transform:rotate(1.5deg) translateX(1px)}
+    62%{transform:rotate(-.9deg) translateX(0)}
+  }
+  .stage.alive .ant-group{animation:breathe 7s ease-in-out infinite; transform-origin:50% 82%}
+  .stage.alive .head-layer{
+    animation:sway 5.2s ease-in-out infinite;
+    transform-origin:58.3% 46.5%; /* neck pivot of the ant in the photo */
+  }
+  .stage.alive{cursor:pointer}
+  /* the escape: ant darts down-right, out of the photograph */
+  .stage.escaping .ant-group{
+    animation:none;
+    transform:translate(52%,34%) rotate(6deg) scale(.93);
+    filter:blur(2.5px); opacity:0;
+    transition:transform .45s cubic-bezier(.55,0,.9,.4), opacity .4s ease-in, filter .45s ease-in;
+  }
+  .stage.escaping .plate-full{opacity:0}
+  .stage.escaping .plate-empty{opacity:1}
+  /* the return: she glides back to her exact spot */
+  .stage.returning .ant-group{
+    animation:none;
+    transition:transform .95s var(--ease), opacity .8s var(--ease), filter .95s var(--ease);
+    transform:translate(0,0) rotate(0deg) scale(1); filter:blur(0); opacity:1;
+  }
+  .stage .frame-shade{
+    position:absolute; inset:0; border-radius:14px; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), inset 0 -60px 70px -30px rgba(0,0,0,.45);
+  }
+  .badge{
+    position:absolute; left:12px; top:12px; z-index:5;
+    background:rgba(6,20,54,.72); color:#fff; backdrop-filter:blur(4px);
+    font-size:10.5px; font-weight:700; letter-spacing:.18em;
+    padding:6px 10px; border-radius:999px; text-transform:uppercase;
+  }
+  .badge .dot{display:inline-block; width:7px; height:7px; border-radius:50%; background:#7CFC9A; margin-right:6px; vertical-align:1px}
+  .badge.off .dot{background:#FFB3B3}
+  /* ---------- card copy ---------- */
+  .card h2{font-size:21px; font-weight:900; color:var(--navy); margin:16px 6px 4px}
+  .card p{font-size:13.5px; line-height:1.55; color:var(--ink); margin:0 6px}
+  .card p.small{font-size:12px; color:var(--muted); margin-top:10px}
+  .hint{
+    margin:14px 6px 0; padding:10px 12px; border:1px dashed var(--line);
+    border-radius:10px; font-size:12.5px; color:var(--muted); line-height:1.5;
+    background:linear-gradient(165deg,rgba(26,86,232,.07),#fff);
+  }
+  .hint b{color:var(--navy)}
+  .foot{margin-top:26px; font-size:11.5px; opacity:.65; text-align:center; max-width:520px; line-height:1.6}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+  <div class="kicker">Impressive Exterminating — Concept Test</div>
+  <h1>The <em>Living Photograph</em></h1>
+  <p class="sub">A real pest photograph that quietly comes alive on desktop — and runs away when you click it. Proof of concept, 2.5D technique (no AI video).</p>
+
+  <div class="card">
+    <div class="stage" id="stage" role="img" aria-label="Macro photograph of a red wood ant on a leaf">
+      <div class="par-bg" id="parBg">
+        <img class="plate-empty" id="plateEmpty" alt="" aria-hidden="true" data-src="living-photo/ant-empty.jpg">
+        <img class="plate-full" id="plateFull" alt="Macro photograph of a red wood ant standing on a green leaf" src="living-photo/ant-photo.jpg">
+      </div>
+      <div class="par-fg" id="parFg">
+        <div class="ant-group" id="antGroup">
+          <img class="cutout-layer" id="cutout" alt="" aria-hidden="true" data-src="living-photo/ant-cutout.png">
+          <img class="head-layer" id="headLayer" alt="" aria-hidden="true" data-src="living-photo/ant-head.png">
+        </div>
+      </div>
+      <div class="frame-shade"></div>
+      <div class="badge off" id="badge"><span class="dot"></span><span id="badgeText">Still photo</span></div>
+    </div>
+
+    <h2>Ant Control</h2>
+    <p>She&rsquo;s been sitting on this leaf all day. On a desktop, move your mouse over the photo and she notices you. Click her — if you can — and she&rsquo;ll make a run for it.</p>
+    <div class="hint" id="hint"><b>Desktop:</b> hover the photo to wake her up, click to watch her escape.<br><b>Phone / reduced motion:</b> the photo stays perfectly still, by design — nothing extra is downloaded.</div>
+    <p class="small">SEE THE FIX &rarr; (she is the fix&rsquo;s #1 most wanted)</p>
+  </div>
+
+  <p class="foot">POC built by Computel.dev — test page only, not linked from the sample site.<br>Photograph: real macro photo (Pexels, free license). Motion: layered 2.5D CSS — the animal is never redrawn.</p>
+
+<script>
+(function(){
+  "use strict";
+  var stage   = document.getElementById('stage'),
+      badge   = document.getElementById('badge'),
+      badgeTx = document.getElementById('badgeText'),
+      parBg   = document.getElementById('parBg'),
+      parFg   = document.getElementById('parFg'),
+      root    = document.documentElement;
+
+  /* ---- hard gates: desktop fine pointer + hover, and no reduced motion ---- */
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var reduced     = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || reduced) {
+    root.dataset.poc = reduced ? 'static-reduced-motion' : 'static-touch-or-mobile';
+    return; /* stay a still photograph; layer assets are never requested */
+  }
+  root.dataset.poc = 'armed';
+
+  var assets = ['plateEmpty','cutout','headLayer'].map(function(id){ return document.getElementById(id); });
+  var loaded = false, busy = false;
+
+  function arm(){
+    if (loaded) return; loaded = true;
+    var pending = assets.length;
+    assets.forEach(function(img){
+      img.addEventListener('load', function(){
+        if (--pending === 0) wake();
+      }, { once:true });
+      img.src = img.dataset.src; /* first hover intent is the first byte spent */
+    });
+  }
+
+  function wake(){
+    stage.classList.add('alive');
+    badge.classList.remove('off');
+    badgeTx.textContent = 'She\u2019s awake';
+    root.dataset.poc = 'alive';
+  }
+
+  /* ---- gentle parallax: background drifts one way, the ant leans the other ---- */
+  stage.addEventListener('pointerenter', arm);
+  stage.addEventListener('pointermove', function(e){
+    if (!stage.classList.contains('alive') || busy) return;
+    var r = stage.getBoundingClientRect(),
+        x = ((e.clientX - r.left) / r.width  - .5) * 2,
+        y = ((e.clientY - r.top)  / r.height - .5) * 2;
+    parBg.style.transform = 'scale(1.05) translate(' + (-x*5).toFixed(1) + 'px,' + (-y*5).toFixed(1) + 'px)';
+    parFg.style.transform = 'translate(' + (x*4).toFixed(1) + 'px,' + (y*3).toFixed(1) + 'px)';
+  });
+  stage.addEventListener('pointerleave', function(){
+    parBg.style.transform = ''; parFg.style.transform = '';
+  });
+
+  /* ---- the escape, and the glide home ---- */
+  stage.addEventListener('click', function(){
+    if (!stage.classList.contains('alive') || busy) return;
+    busy = true;
+    root.dataset.poc = 'escaping';
+    badgeTx.textContent = 'And she\u2019s gone';
+    stage.classList.add('escaping');
+    setTimeout(function(){
+      stage.classList.remove('escaping');
+      stage.classList.add('returning');
+      root.dataset.poc = 'returning';
+      badgeTx.textContent = 'She\u2019s back';
+      setTimeout(function(){
+        stage.classList.remove('returning');
+        root.dataset.poc = 'alive';
+        busy = false;
+      }, 1000);
+    }, 1500);
+  });
+})();
+</script>
+</body>
+</html>
