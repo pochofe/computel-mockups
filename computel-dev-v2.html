@@ -186,12 +186,22 @@
   .prob{font-size:1rem;font-style:italic;color:#FDE9D3;background:rgba(249,115,22,.07);border-left:3px solid var(--orange);border-radius:0 12px 12px 0;padding:12px 14px;margin:14px 0 16px;line-height:1.5}
   .sol{color:var(--muted);font-size:.99rem}
   .sol b{color:#EAF1FC}
+  .cta-row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:16px 0 2px}
+  .cta-row .price{margin:0}
+  .cta-row .btn{margin-top:0;flex:0 1 auto;min-width:0;white-space:normal;text-align:center}
   .ai-vis{margin:0 0 24px;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.42);border-radius:12px;padding:13px 15px;font-size:.92rem;color:var(--ink);line-height:1.5}
   .ai-vis b{display:block;color:#D6BCFA;font-family:'Sora',sans-serif;font-size:.95rem;margin-bottom:3px}
   .honest{margin-top:18px;text-align:center;color:var(--muted);font-size:.95rem;font-weight:500}
   .hero p.meta{margin:14px 0 0;font-size:1.03rem;font-weight:600;color:#7DD3FC;max-width:680px}
   @media(max-width:1020px){.grid-offers{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:640px){.grid-offers{grid-template-columns:1fr}}
+  /* ---------- value : more than a website — WhatsApp for everything ---------- */
+  .value{padding:6px 0 0}
+  .value .grid-offers{margin-top:38px}
+  .vpoint p{color:var(--muted);font-size:.99rem}
+  .vpoint p b{color:#EAF1FC}
+  .value-close{margin-top:36px;text-align:center;font-family:'Sora',sans-serif;font-size:1.22rem;font-weight:600;color:#fff}
+  .value-close .arr{color:var(--cyan);text-shadow:0 0 12px rgba(34,211,238,.6)}
   /* ---------- live websites gallery ---------- */
   #websites{background:radial-gradient(900px 480px at 110% 0%,rgba(59,130,246,.07),transparent 60%),radial-gradient(800px 420px at -10% 100%,rgba(34,211,238,.05),transparent 60%)}
   .sites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px}
@@ -458,6 +468,40 @@
   </div>
 </section>
 
+<!-- VALUE · MORE THAN A WEBSITE : WhatsApp for everything -->
+<section class="value">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker">More than a website</span>
+      <h2>Anyone can have a website. Yours answers.</h2>
+      <p class="sub">In today's digital world, customers want everything <b>NOW</b> — and they go with the business that answers first. A Computel.dev website isn't a page people just look at: it's your WhatsApp, working for you around the clock.</p>
+    </div>
+    <div class="grid-offers">
+      <article class="card vpoint rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>They find you</h3>
+        <p>On Google — and when they ask ChatGPT which business to call. Your name, your services and your WhatsApp, ready in one tap.</p>
+      </article>
+      <article class="card vpoint rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7"/><path d="M8.5 13.8h4.5"/></svg></div>
+        <h3>They write you</h3>
+        <p>One tap and they're talking to you on WhatsApp. No forms to fill, no waiting on hold, no app to download.</p>
+      </article>
+      <article class="card vpoint rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M9 15.5l2 2 4-4.5"/></svg></div>
+        <h3>They book you</h3>
+        <p>Appointments and orders straight through WhatsApp — day or night, even while you're busy with another customer.</p>
+      </article>
+      <article class="card vpoint rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.8 22 19 10h-6.5L13 2z"/></svg></div>
+        <h3>Nobody gets lost</h3>
+        <p>An instant answer, 24/7 — the bot on WhatsApp, the receptionist on the phone. <b>A customer who waits is a customer who leaves.</b></p>
+      </article>
+    </div>
+    <p class="value-close rv">That's the machine. Pick your piece of it <span class="arr">↓</span></p>
+  </div>
+</section>
+
 <!-- 2 · THE 4 OFFERS : problem → solution → WhatsApp -->
 <section id="offers">
   <div class="wrap">
@@ -473,53 +517,61 @@
         <h3>Website</h3>
         <p class="prob">“Customers Google my business… and find my competitor instead.”</p>
         <p class="sol"><b>The fix:</b> a professional website built to turn searches into calls — with your Google launch included.</p>
-        <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $59/mo</span></div>
+        <div class="cta-row">
+          <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $59/mo</span></div>
+          <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 I want a website</a>
+        </div>
         <ul>
           <li><b>Google launch included:</b> Business Profile, listings on Google, Yelp &amp; Apple Maps, review link, local SEO</li>
           <li><b>Maintenance &amp; Growth Plan:</b> monthly report, 1 update a month, Google listing check, backup &amp; security</li>
           <li>$59 rate guaranteed 12 months — <b>no forced contract</b></li>
         </ul>
         <div class="ai-vis"><b>✦ Visibilidad en IA — included</b>We prepare your business to be found on Google — and when a customer asks ChatGPT which business to call.</div>
-        <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 I want a website</a>
       </article>
       <article class="card rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7"/><path d="M8.5 13.8h4.5"/></svg></div>
         <h3>WhatsApp Bot</h3>
         <p class="prob">“Customers message me on WhatsApp at midnight — by morning, they've bought from someone else.”</p>
         <p class="sol"><b>The fix:</b> a bot that answers instantly, takes orders and books appointments — 24/7, even while you're with a customer.</p>
-        <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $79/mo</span></div>
+        <div class="cta-row">
+          <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $79/mo</span></div>
+          <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 I want the bot</a>
+        </div>
         <ul>
           <li>Answers customer questions automatically, in seconds</li>
           <li>Takes orders and books appointments for you</li>
           <li>We set up the line, the registration and the bot — you don't touch anything technical</li>
         </ul>
-        <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 I want the bot</a>
       </article>
       <article class="card rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></svg></div>
         <h3>AI Receptionist</h3>
         <p class="prob">“When I'm with a customer, the phone rings and rings — and that job goes to the next shop.”</p>
         <p class="sol"><b>The fix:</b> an AI receptionist that answers every call, 24/7, in English &amp; Spanish — no customer ever reaches voicemail again.</p>
-        <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $99/mo</span></div>
+        <div class="cta-row">
+          <div class="price"><span class="setup" data-count="199" data-prefix="$">$199</span> <span class="per">setup + $99/mo</span></div>
+          <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 I want the receptionist</a>
+        </div>
         <ul>
           <li>Takes appointment requests and messages, never misses a call</li>
           <li><b>300 minutes included</b> every month</li>
           <li>You get notified of every call, right away</li>
         </ul>
-        <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 I want the receptionist</a>
       </article>
       <article class="card rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg></div>
         <h3>Custom Software</h3>
         <p class="prob">“I'm running my whole business on spreadsheets and sticky notes — and nothing talks to anything.”</p>
         <p class="sol"><b>The fix:</b> software built around how you actually work — like the shop-management system we built for GMA Collision Manager.</p>
-        <div class="price"><span class="per">from</span> <span class="setup" data-count="6000" data-prefix="$">$6,000</span></div>
+        <div class="cta-row">
+          <div class="price"><span class="per">from</span> <span class="setup" data-count="6000" data-prefix="$">$6,000</span></div>
+          <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 Talk about my project</a>
+        </div>
         <ul>
           <li>Designed around your operation, not a template</li>
           <li>Estimates, orders, invoicing and records in one place</li>
           <li>Built, launched and maintained by our team</li>
         </ul>
-        <a class="btn btn-wa" href="https://wa.me/19095320206" target="_blank" rel="noopener">💬 Talk about my project</a>
       </article>
     </div>
     <div class="note-strip rv">🎉 Year-end special: <b>$199 setup on websites, WhatsApp bots &amp; AI receptionists through December 31, 2026.</b> Sign today, and your price is locked.</div>
