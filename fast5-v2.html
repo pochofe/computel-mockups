@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fast 5 Pizza — Rialto | Hot, fresh, made when you call</title>
+<meta name="description" content="Fast 5 Pizza, 304 E Foothill Blvd, Rialto CA. Hot fresh pizza, made when you call. Rated 4.3 stars by 32 customers on Google.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,700;1,9..144,900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6E9; --cream2:#FFEDD3; --paper:#FFFDF8;
+  --tomato:#CE2B27; --tomato-d:#A91E1B;
+  --basil:#2E7D46; --crust:#E9A13B; --ink:#33231A; --ink-soft:#6B5443;
+  --bar-h:74px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.disp{font-family:'Fraunces',serif}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,246,233,.94);backdrop-filter:blur(8px);border-bottom:2px solid #F3DFC2}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.logo{font-family:'Fraunces',serif;font-weight:900;font-size:26px;letter-spacing:-.5px;line-height:1}
+.logo .five{display:inline-grid;place-items:center;background:var(--tomato);color:#fff;width:34px;height:34px;border-radius:10px;font-size:22px;transform:rotate(-4deg);margin:0 1px}
+.logo small{display:block;font-family:'Outfit',sans-serif;font-weight:700;font-size:10px;letter-spacing:3.5px;color:var(--basil);margin-top:2px}
+.rate-chip{margin-left:auto;display:flex;align-items:center;gap:7px;background:#fff;border:2px solid #F3DFC2;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.rate-chip .st{color:var(--crust);letter-spacing:1px}
+.top-call{display:inline-flex;align-items:center;gap:7px;background:var(--tomato);color:#fff;font-weight:800;font-size:14.5px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 0 var(--tomato-d);transition:transform .15s}
+.top-call:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tomato-d)}
+@media(max-width:560px){.rate-chip{display:none}.logo{font-size:23px}}
+
+/* ---------- hero ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:34px 18px 8px;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:#FDEBD3;color:#9A5A12;font-weight:800;font-size:12px;letter-spacing:2.2px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--basil);box-shadow:0 0 0 4px #DDEEDD}
+.hero h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(42px,6.2vw,74px);line-height:.98;letter-spacing:-1.5px;margin:18px 0 6px}
+.hero h1 em{font-style:italic;color:var(--tomato)}
+.hero .sub{font-size:clamp(16.5px,2vw,19.5px);color:var(--ink-soft);max-width:46ch;margin-top:12px}
+.hero .sub b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:16.5px;padding:15px 26px;border-radius:999px;transition:transform .15s, box-shadow .15s;cursor:pointer;border:none}
+.btn-call{background:var(--tomato);color:#fff;box-shadow:0 5px 0 var(--tomato-d)}
+.btn-call:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tomato-d)}
+.btn-wa{background:var(--basil);color:#fff;box-shadow:0 5px 0 #1F5C33}
+.btn-wa:active{transform:translateY(4px);box-shadow:0 1px 0 #1F5C33}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14.5px;font-weight:600;color:var(--ink-soft)}
+.hero-meta span b{color:var(--ink)}
+.hero-photo{position:relative}
+.hero-photo .main{width:100%;height:520px;object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 24px 50px rgba(120,60,10,.22)}
+.badge-rot{position:absolute;top:-24px;left:-24px;width:118px;height:118px;animation:spin 16s linear infinite}
+.badge-rot svg{width:100%;height:100%}
+.badge-rot .disc{fill:var(--crust)}
+.badge-rot text{font-family:'Outfit',sans-serif;font-weight:800;font-size:11.5px;letter-spacing:2.6px;fill:#5C3A06}
+.badge-rot .flame{font-size:30px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-card{position:absolute;right:14px;bottom:16px;background:#fff;border-radius:18px;padding:13px 17px;box-shadow:0 14px 34px rgba(120,60,10,.25);display:flex;gap:12px;align-items:center;max-width:82%}
+.hero-card img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.hero-card b{font-family:'Fraunces',serif;font-size:16.5px;line-height:1.15;display:block}
+.hero-card span{font-size:13px;color:var(--ink-soft);font-weight:600}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:22px}
+  .hero-photo .main{height:340px}
+  .badge-rot{width:92px;height:92px;top:-14px;left:auto;right:12px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--tomato);color:#FFE9C9;overflow:hidden;margin-top:34px;transform:rotate(-1.1deg) scale(1.02);box-shadow:0 10px 24px rgba(169,30,27,.25)}
+.marquee-in{display:flex;gap:0;white-space:nowrap;animation:mq 22s linear infinite;padding:11px 0;font-family:'Fraunces',serif;font-weight:700;font-style:italic;font-size:17px}
+.marquee-in span{padding:0 16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{max-width:1180px;margin:0 auto;padding:56px 18px 8px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head h2{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(32px,4.4vw,50px);letter-spacing:-1px;line-height:1.02}
+.sec-head h2 em{font-style:italic;color:var(--tomato)}
+.sec-head p{color:var(--ink-soft);font-weight:600;font-size:16px}
+.sec-head .hint{margin-left:auto;background:#fff;border:2px dashed var(--crust);color:#9A5A12;font-weight:800;font-size:13.5px;padding:9px 15px;border-radius:999px}
+@media(max-width:640px){.sec-head .hint{margin-left:0}}
+
+/* ---------- menu grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.card{background:var(--paper);border:2px solid #F1E2CB;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px rgba(120,60,10,.16)}
+.card .ph{position:relative}
+.card .ph img{width:100%;height:158px;object-fit:cover}
+.card .num{position:absolute;top:10px;left:10px;background:rgba(255,253,248,.95);font-family:'Fraunces',serif;font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;color:var(--tomato)}
+.card .tag{position:absolute;top:10px;right:10px;background:var(--crust);color:#5C3A06;font-weight:800;font-size:11px;letter-spacing:.6px;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.card .bd{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card h3{font-family:'Fraunces',serif;font-weight:900;font-size:20.5px;line-height:1.1}
+.card p{font-size:14px;color:var(--ink-soft);flex:1}
+.add-btn{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;background:#FDEBD3;color:var(--tomato-d);border:2px solid #F5D9AE;font-weight:800;font-size:14.5px;padding:11px 10px;border-radius:13px;cursor:pointer;transition:all .15s;font-family:'Outfit',sans-serif;width:100%}
+.add-btn:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.add-btn.added{background:var(--basil);border-color:var(--basil);color:#fff}
+@media(max-width:480px){.card .ph img{height:118px}.card h3{font-size:17.5px}.card p{font-size:12.8px}.card .bd{padding:11px 12px 13px}}
+
+/* ---------- proof band ---------- */
+.proof{margin-top:58px;background:var(--basil);color:#EAF6EC;transform:rotate(0)}
+.proof-in{max-width:1180px;margin:0 auto;padding:38px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}
+.proof .big{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(52px,7vw,84px);line-height:.9;color:#fff}
+.proof .stars{color:#FFD23F;font-size:24px;letter-spacing:3px;margin-top:4px}
+.proof p{font-size:clamp(16px,2vw,19px);font-weight:600;max-width:44ch}
+.proof p b{color:#fff}
+.proof .g-chip{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;font-weight:800;font-size:14.5px;text-align:center;line-height:1.35;box-shadow:0 10px 22px rgba(0,0,0,.15)}
+.proof .g-chip .g{font-family:'Fraunces',serif;font-size:21px}
+@media(max-width:760px){.proof-in{grid-template-columns:1fr;text-align:left;gap:14px}}
+
+/* ---------- find us ---------- */
+.find{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:760px){.find{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid #F1E2CB;border-radius:22px;padding:24px}
+.panel h3{font-family:'Fraunces',serif;font-weight:900;font-size:23px;margin-bottom:10px}
+.panel .addr{font-size:19px;font-weight:700;line-height:1.35}
+.panel .addr span{color:var(--ink-soft);font-weight:600;font-size:15.5px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px;font-weight:600}
+.hours td{padding:8px 0;border-bottom:1.5px dashed #F1E2CB}
+.hours tr:last-child td{border-bottom:none}
+.hours td:last-child{text-align:right;font-weight:800}
+.hours tr.today td{color:var(--tomato)}
+.open-pill{display:inline-block;background:#E3F2E6;color:#1F5C33;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:.4px}
+.dir-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--ink);color:#FFF3DF;font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px}
+.panel .ph-big{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(26px,3.4vw,34px);color:var(--tomato);line-height:1.1}
+.panel .note{color:var(--ink-soft);font-weight:600;font-size:15px;margin-top:8px}
+
+/* ---------- footer ---------- */
+footer{max-width:1180px;margin:0 auto;padding:44px 18px 130px;text-align:center;color:var(--ink-soft);font-weight:600;font-size:14px}
+footer .fl{font-family:'Fraunces',serif;font-weight:900;font-style:italic;font-size:21px;color:var(--ink);margin-bottom:6px}
+
+/* ---------- order tray bar ---------- */
+.traybar{position:fixed;left:50%;transform:translate(-50%,120px);bottom:16px;z-index:80;width:min(680px,calc(100% - 24px));background:var(--ink);color:#FFF3DF;border-radius:20px;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px rgba(40,20,5,.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.traybar.show{transform:translate(-50%,0)}
+.traybar .cnt{background:var(--tomato);color:#fff;font-family:'Fraunces',serif;font-weight:900;font-size:19px;min-width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.traybar .lbl{font-weight:700;font-size:14.5px;line-height:1.25;flex:1}
+.traybar .lbl span{display:block;font-size:12.5px;color:#D8C3AC;font-weight:600}
+.traybar .view{background:var(--crust);color:#4A2E04;font-weight:800;font-size:14.5px;border:none;padding:12px 18px;border-radius:13px;cursor:pointer;font-family:'Outfit',sans-serif;white-space:nowrap}
+
+/* ---------- tray sheet ---------- */
+.sheet-wrap{position:fixed;inset:0;z-index:90;background:rgba(43,25,10,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-wrap.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,100%);max-height:86dvh;overflow-y:auto;background:var(--cream);border-radius:26px 26px 0 0;padding:24px 20px 30px;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.sheet-wrap.open .sheet{transform:translate(-50%,0)}
+.sheet h3{font-family:'Fraunces',serif;font-weight:900;font-size:27px}
+.sheet .sub2{color:var(--ink-soft);font-weight:600;font-size:14.5px;margin:4px 0 14px}
+.sheet .row{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #F1E2CB;border-radius:14px;padding:11px 14px;margin-bottom:9px}
+.sheet .row b{font-family:'Fraunces',serif;font-size:16.5px;flex:1}
+.sheet .row .rm{background:#FDEBD3;border:none;color:var(--tomato-d);font-weight:800;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:16px}
+.sheet .empty{color:var(--ink-soft);font-weight:600;padding:16px 4px}
+.sheet .cta-col{display:grid;gap:10px;margin-top:16px}
+.sheet .cta-col .btn{justify-content:center;width:100%}
+.sheet .close-x{position:absolute;top:16px;right:16px;background:#fff;border:2px solid #F1E2CB;width:38px;height:38px;border-radius:12px;font-size:17px;cursor:pointer;color:var(--ink)}
+.sheet .finep{font-size:12.8px;color:var(--ink-soft);font-weight:600;text-align:center;margin-top:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
+
+/* menu pill (private sales sample) */
+.menu-pill{position:fixed;top:76px;right:12px;z-index:70;background:#fff;color:var(--ink);padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 6px 18px rgba(90,50,10,.22);border:2px solid #F1E2CB}
+@media(max-width:860px){.menu-pill{position:static;display:table;margin:10px auto 2px}}
+@media (max-height:540px) and (min-width:861px){
+  .hero{padding-top:16px;gap:26px}
+  .hero h1{font-size:52px}
+  .hero .sub{margin-top:8px}
+  .hero-cta{margin-top:16px}
+  .hero-photo .main{height:308px}
+  .hero-card{bottom:10px}
+}
+</style>
+</head>
+<body>
+
+<a class="menu-pill" href="https://pochofe.github.io/computel-mockups/">🚩 Menú</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">Fast <span class="five">5</span> Pizza<small>RIALTO · CALIFORNIA</small></div>
+    <div class="rate-chip"><span class="st">★★★★☆</span> 4.3 · 32 Google reviews</div>
+    <a class="top-call" href="tel:+19098740774">📞 (909) 874-0774</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="kicker">Now serving · Foothill Blvd</span>
+    <h1>We don't sell pizza.<br>We sell the <em>5 o'clock craving.</em></h1>
+    <p class="sub">No shortcuts, no frozen mystery dough. Just the pizzas Rialto keeps ordering — <b>made when you call</b>, ready when you arrive.</p>
+    <div class="hero-cta">
+      <a class="btn btn-call" href="tel:+19098740774">📞 Call the shop</a>
+      <a class="btn btn-wa" href="https://wa.me/19098740774?text=Hi%20Fast%205%20Pizza!%20I%27d%20like%20to%20order%20a%20pizza." target="_blank" rel="noopener">💬 WhatsApp us</a>
+    </div>
+    <div class="hero-meta">
+      <span>📍 <b>304 E Foothill Blvd</b>, Rialto</span>
+      <span>🕒 Open today — <b>see hours below</b></span>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="badge-rot" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle class="disc" cx="60" cy="60" r="58"></circle>
+        <defs><path id="cir" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path></defs>
+        <text><textPath href="#cir">FRESH FROM THE OVEN • FAST 5 • </textPath></text>
+        <text class="flame" x="60" y="72" text-anchor="middle">🍕</text>
+      </svg>
+    </div>
+    <img class="main" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=1400&auto=format&fit=crop" alt="Fresh pizza with basil, straight from the oven">
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=300&auto=format&fit=crop" alt="Pizza oven flames">
+      <div><b>Made when you call</b><span>Hot &amp; ready when you pull up</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-in" id="mq"></div>
+</div>
+
+<section class="sec" id="menu">
+  <div class="sec-head">
+    <div>
+      <h2>The <em>Menu</em></h2>
+      <p>Eight house favorites. Tap <b>+ Add</b> to build your order.</p>
+    </div>
+    <div class="hint">👇 Build your order below — then call or WhatsApp it in</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="proof">
+  <div class="proof-in">
+    <div>
+      <div class="big">4.3★</div>
+      <div class="stars">★★★★☆</div>
+    </div>
+    <p>Rated by <b>32 customers on Google</b> — and counting. Rialto keeps coming back for pizza that tastes like it should.</p>
+    <div class="g-chip"><span class="g">Google</span><br>4.3 · 32 reviews<br>Fast 5 Pizza · Rialto</div>
+  </div>
+</section>
+
+<section class="sec" id="find">
+  <div class="sec-head">
+    <div>
+      <h2>Find <em>Us</em></h2>
+      <p>Walk in, or call ahead and pick it up hot.</p>
+    </div>
+  </div>
+  <div class="find">
+    <div class="panel">
+      <span class="open-pill" id="openPill">🟢 Checking hours…</span>
+      <h3>The shop</h3>
+      <p class="addr">304 E Foothill Blvd<br><span>Rialto, CA 92376</span></p>
+      <a class="dir-btn" href="https://www.google.com/maps/search/?api=1&query=Fast+5+Pizza+304+E+Foothill+Blvd+Rialto+CA" target="_blank" rel="noopener">🧭 Get directions</a>
+      <p class="ph-big" style="margin-top:22px">(909) 874-0774</p>
+      <p class="note">Call ahead — your pizza goes in the oven when you call, not before.</p>
+    </div>
+    <div class="panel">
+      <h3>Hours</h3>
+      <table class="hours">
+        <tr data-days="1,2,3,4"><td>Monday — Thursday</td><td>11:00 AM – 9:00 PM</td></tr>
+        <tr data-days="5,6,0"><td>Friday — Sunday</td><td>10:00 AM – 10:00 PM</td></tr>
+      </table>
+      <p class="note" style="margin-top:14px">Weekend crew? We open an hour earlier Fri–Sun. 🍕</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Fast 5 Pizza — Rialto, California · Foothill Blvd</div>
+  Hot, fresh pizza at 304 E Foothill Blvd · (909) 874-0774
+</footer>
+
+<!-- order tray bar -->
+<div class="traybar" id="traybar">
+  <div class="cnt" id="trayCnt">0</div>
+  <div class="lbl">Your order tray<span id="trayNames">Nothing added yet</span></div>
+  <button class="view" id="trayView">Review &amp; order →</button>
+</div>
+
+<!-- tray sheet -->
+<div class="sheet-wrap" id="sheetWrap">
+  <div class="sheet" role="dialog" aria-label="Your order">
+    <button class="close-x" id="sheetClose" aria-label="Close">✕</button>
+    <h3>Your order 🧾</h3>
+    <p class="sub2">Send it in and we'll have it hot when you arrive. Pay at pickup.</p>
+    <div id="sheetRows"></div>
+    <div class="cta-col">
+      <a class="btn btn-call" id="sheetCall" href="tel:+19098740774">📞 Call to order — (909) 874-0774</a>
+      <a class="btn btn-wa" id="sheetWa" href="https://wa.me/19098740774" target="_blank" rel="noopener">💬 Send order by WhatsApp</a>
+    </div>
+    <p class="finep">Fast 5 Pizza · 304 E Foothill Blvd, Rialto · Made when you call</p>
+  </div>
+</div>
+
+<script>
+const MENU=[
+ {n:"Pepperoni",d:"Loaded pepperoni over mozzarella and our rich tomato sauce. The one everybody starts with.",img:"1506354666786-959d6d497f1a",tag:"The classic"},
+ {n:"Meat Lover's",d:"Pepperoni, sausage, ham, bacon and seasoned beef on mozzarella.",img:"1590947132387-155cc02f3212",tag:""},
+ {n:"Supreme",d:"Pepperoni, sausage, peppers, onions and mushrooms — the full house.",img:"1604382354936-07c5d9983bd3",tag:""},
+ {n:"BBQ Chicken",d:"Grilled chicken, smoky BBQ sauce, red onion and mozzarella.",img:"1585238342024-78d387f4a707",tag:""},
+ {n:"Hawaiian",d:"Ham and pineapple over mozzarella and tomato sauce. Sweet meets salty.",img:"1565299624946-b28f40a0ae38",tag:""},
+ {n:"Fiesta",d:"A colorful mix of peppers, onion and savory toppings with a little heat in every bite.",img:"1571407970349-bc81e7e96d47",tag:"With a kick"},
+ {n:"Vegetarian",d:"Peppers, onions, mushrooms and olives over mozzarella.",img:"1552539618-7eec9b4d1796",tag:""},
+ {n:"Cheese",d:"Just mozzarella and our tomato sauce. Simple — and perfect.",img:"1513104890138-7c749659a591",tag:""}
+];
+const grid=document.getElementById('grid');
+const order=[];
+MENU.forEach((m,i)=>{
+  const c=document.createElement('article');c.className='card rv';
+  c.innerHTML=`<div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-${m.img}?q=80&w=800&auto=format&fit=crop" alt="${m.n} pizza"><span class="num">0${i+1}</span>${m.tag?`<span class="tag">${m.tag}</span>`:''}</div>
+  <div class="bd"><h3>${m.n}</h3><p>${m.d}</p><button class="add-btn" data-i="${i}">＋ Add to order</button></div>`;
+  grid.appendChild(c);
+});
+const traybar=document.getElementById('traybar'),trayCnt=document.getElementById('trayCnt'),trayNames=document.getElementById('trayNames');
+const sheetWrap=document.getElementById('sheetWrap'),sheetRows=document.getElementById('sheetRows'),sheetWa=document.getElementById('sheetWa');
+function refresh(){
+  trayCnt.textContent=order.length;
+  trayNames.textContent=order.length?order.map(o=>MENU[o].n).join(' · '):'Nothing added yet';
+  traybar.classList.toggle('show',order.length>0);
+  document.querySelectorAll('.add-btn').forEach(b=>{
+    const i=+b.dataset.i,has=order.includes(i);
+    b.classList.toggle('added',has);
+    b.textContent=has?'✓ Added — tap to remove':'＋ Add to order';
+  });
+  if(!order.length){sheetRows.innerHTML='<p class="empty">Your tray is empty — add a pizza or two from the menu. 🍕</p>';}
+  else{
+    sheetRows.innerHTML=order.map(i=>`<div class="row"><b>${MENU[i].n}</b><button class="rm" data-rm="${i}" aria-label="Remove ${MENU[i].n}">✕</button></div>`).join('');
+    sheetRows.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>toggle(+x.dataset.rm));
+  }
+  const list=order.map(o=>MENU[o].n).join(', ');
+  sheetWa.href='https://wa.me/19098740774?text='+encodeURIComponent(`Hi Fast 5 Pizza! I'd like to order: ${list}. For pickup, please.`);
+}
+function toggle(i){
+  const k=order.indexOf(i);
+  if(k>=0)order.splice(k,1);else order.push(i);
+  refresh();
+}
+document.querySelectorAll('.add-btn').forEach(b=>b.onclick=()=>toggle(+b.dataset.i));
+document.getElementById('trayView').onclick=()=>sheetWrap.classList.add('open');
+document.getElementById('sheetClose').onclick=()=>sheetWrap.classList.remove('open');
+sheetWrap.addEventListener('click',e=>{if(e.target===sheetWrap)sheetWrap.classList.remove('open')});
+refresh();
+
+/* marquee */
+const items='HOT &amp; FRESH ✦ MADE WHEN YOU CALL ✦ RIALTO, CALIFORNIA ✦ 4.3★ ON GOOGLE ✦ ';
+document.getElementById('mq').innerHTML=`<span>${items.repeat(4)}</span><span>${items.repeat(4)}</span>`;
+
+/* open-now + today highlight */
+(function(){
+  const now=new Date(),day=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+  const wknd=[0,5,6].includes(day);
+  const open=wknd?600:660, close=wknd?1320:1260;
+  const isOpen=mins>=open&&mins<close;
+  const pill=document.getElementById('openPill');
+  pill.textContent=isOpen?'🟢 Open now — call and we\'ll fire up the oven':'🔴 Closed right now — check the hours and call when we open';
+  document.querySelectorAll('.hours tr').forEach(tr=>{
+    if(tr.dataset.days.split(',').map(Number).includes(day))tr.classList.add('today');
+  });
+})();
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

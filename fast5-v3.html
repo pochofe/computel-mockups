@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fast 5 Pizza — Rialto | Pizza night, solved</title>
+<meta name="description" content="Fast 5 Pizza, 304 E Foothill Blvd, Rialto CA. Pizza night, solved: use the crowd calculator, call, pick it up hot. 4.3 stars · 32 Google reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --mint:#DFF5EA; --mint2:#C9EDDA;
+  --teal:#0B7285; --teal-d:#084C5C; --sun:#FFC53D; --sun-d:#E8A90C;
+  --coral:#EE4D2D; --ink:#14323B; --ink-soft:#4E6B72;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--white);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.slab{font-family:'Alfa Slab One',serif;font-weight:400}
+
+/* checkerboard strip */
+.checker{height:18px;background:repeating-conic-gradient(var(--teal) 0% 25%, #fff 0% 50%) 0 0/36px 36px;border-block:3px solid var(--ink)}
+.checker.sun{background:repeating-conic-gradient(var(--sun) 0% 25%, #fff 0% 50%) 0 0/36px 36px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:3px solid var(--ink)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{font-family:'Alfa Slab One',serif;font-size:25px;letter-spacing:.5px;line-height:1;color:var(--ink)}
+.logo .n5{color:var(--coral)}
+.logo small{display:block;font-family:'Work Sans',sans-serif;font-weight:800;font-size:10px;letter-spacing:4px;color:var(--teal);margin-top:3px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.open-chip{font-weight:800;font-size:13px;background:var(--mint);color:var(--teal-d);border:2px solid var(--teal);padding:7px 13px;border-radius:999px;white-space:nowrap}
+.top-call{background:var(--coral);color:#fff;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:12px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:all .12s;white-space:nowrap}
+.top-call:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+@media(max-width:620px){.open-chip{display:none}.logo{font-size:21px}.logo small{white-space:nowrap;letter-spacing:2.4px;font-size:9px}}
+
+/* hero */
+.hero{max-width:1160px;margin:0 auto;padding:36px 18px 30px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.kick{display:inline-block;background:var(--sun);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:800;font-size:12.5px;letter-spacing:2px;padding:7px 14px;border-radius:10px;text-transform:uppercase}
+.hero h1{font-family:'Alfa Slab One',serif;font-size:clamp(40px,6vw,68px);line-height:1.04;margin:20px 0 14px;color:var(--ink)}
+.hero h1 .hl{color:var(--teal)}
+.hero h1 .hl2{color:var(--coral)}
+.hero p{font-size:clamp(16.5px,2vw,19px);color:var(--ink-soft);font-weight:500;max-width:44ch}
+.hero p b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:16.5px;padding:15px 24px;border-radius:14px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:all .12s;cursor:pointer;font-family:'Work Sans',sans-serif}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn-call{background:var(--coral);color:#fff}
+.btn-wa{background:#22A35A;color:#fff}
+.btn-calc{background:var(--sun);color:var(--ink)}
+.hero-photo{position:relative}
+.hero-photo .frame{border:3.5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:10px 10px 0 var(--mint2)}
+.hero-photo img{width:100%;height:500px;object-fit:cover}
+.ticket{position:absolute;left:-14px;bottom:22px;background:#fff;border:2.5px dashed var(--ink);border-radius:14px;padding:12px 18px;box-shadow:5px 5px 0 rgba(20,50,59,.18);transform:rotate(-2deg)}
+.ticket .r1{font-family:'Alfa Slab One',serif;font-size:21px;line-height:1}
+.ticket .r1 .st{color:var(--sun-d)}
+.ticket .r2{font-size:13px;font-weight:700;color:var(--ink-soft)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:24px}.hero-photo img{height:320px}.ticket{left:10px}}
+
+/* ticker */
+.ticker{background:var(--teal);color:#fff;overflow:hidden;padding:12px 0;border-block:3px solid var(--ink)}
+.ticker-in{display:flex;white-space:nowrap;animation:tk 26s linear infinite;font-family:'Alfa Slab One',serif;font-size:16px;letter-spacing:1px}
+.ticker-in span{padding:0 14px}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* sections */
+.sec{max-width:1160px;margin:0 auto;padding:54px 18px 6px}
+.sec-head h2{font-family:'Alfa Slab One',serif;font-size:clamp(30px,4.4vw,48px);line-height:1.05}
+.sec-head h2 .u{box-shadow:inset 0 -14px 0 var(--sun)}
+.sec-head p{color:var(--ink-soft);font-weight:600;font-size:16.5px;margin-top:8px;max-width:58ch}
+
+/* the board (menu) */
+.board{margin-top:26px;border:3.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 var(--mint2)}
+.brow{display:grid;grid-template-columns:110px 1fr;gap:0;border-bottom:2.5px dashed #BFD9D2;background:#fff}
+.brow:last-child{border-bottom:none}
+.brow:nth-child(even){background:#F4FBF7}
+.brow .ph{position:relative;min-height:118px}
+.brow .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.brow .tx{padding:16px 18px 16px 16px;min-width:0}
+.brow .line1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brow .no{font-family:'Alfa Slab One',serif;color:#fff;background:var(--teal);font-size:13px;min-width:34px;height:34px;border-radius:10px;display:grid;place-items:center;border:2px solid var(--ink);flex:none;transform:rotate(-3deg)}
+.brow h3{font-family:'Alfa Slab One',serif;font-size:20px;letter-spacing:.3px}
+.brow .dots{flex:1;border-bottom:3px dotted #9FC4B8;transform:translateY(-5px);min-width:18px}
+.brow .fav{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--coral);text-transform:uppercase;white-space:nowrap}
+.brow p{color:var(--ink-soft);font-weight:500;font-size:14.8px;margin-top:5px;max-width:62ch}
+@media(max-width:560px){.brow{grid-template-columns:86px 1fr}.brow .fav{order:3}.brow h3{font-size:17px}.brow .tx{padding:13px 13px 13px 12px}.brow p{font-size:13.6px}}
+
+/* calculator */
+.calc{margin-top:26px;background:var(--sun);border:3.5px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--teal);padding:28px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px}
+@media(max-width:820px){.calc{grid-template-columns:1fr;padding:22px}}
+.calc h3{font-family:'Alfa Slab One',serif;font-size:clamp(24px,3.4vw,34px);line-height:1.12}
+.calc .q{font-weight:700;font-size:15.5px;margin-top:20px}
+.people-out{font-family:'Alfa Slab One',serif;font-size:44px;line-height:1;color:var(--ink)}
+.people-out small{font-size:16px;font-family:'Work Sans',sans-serif;font-weight:800}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--teal);height:34px;cursor:pointer}
+.seg{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.seg button{flex:1;min-width:96px;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:11px 8px;font-family:'Work Sans',sans-serif;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:all .12s}
+.seg button:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.seg button.on{background:var(--teal);color:#fff}
+.result{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:20px;align-self:start}
+.result .big{font-family:'Alfa Slab One',serif;font-size:clamp(30px,4vw,42px);line-height:1.05;color:var(--teal-d)}
+.result .big.pop{animation:pop .3s ease}
+@keyframes pop{40%{transform:scale(1.05)}}
+.result .lineup{font-weight:600;color:var(--ink-soft);font-size:15.5px;margin-top:10px}
+.result .lineup b{color:var(--ink)}
+.result .cta-col{display:grid;gap:10px;margin-top:16px}
+.result .cta-col .btn{justify-content:center;font-size:15.5px;padding:13px 18px}
+.result .finep{font-size:12.8px;color:var(--ink-soft);font-weight:600;margin-top:10px;text-align:center}
+
+/* find us — tickets */
+.find{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+@media(max-width:760px){.find{grid-template-columns:1fr}}
+.stub{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:24px;position:relative;box-shadow:6px 6px 0 var(--mint2)}
+.stub::before,.stub::after{content:"";position:absolute;top:50%;width:26px;height:26px;background:var(--white);border:3px solid var(--ink);border-radius:50%}
+.stub::before{left:-16px}.stub::after{right:-16px}
+.stub h3{font-family:'Alfa Slab One',serif;font-size:22px;margin-bottom:10px}
+.stub .addr{font-size:19px;font-weight:800;line-height:1.35}
+.stub .addr span{color:var(--ink-soft);font-weight:600;font-size:15.5px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px;font-weight:600}
+.hours td{padding:8px 0;border-bottom:2px dashed #BFD9D2;white-space:nowrap}
+.hours tr:last-child td{border-bottom:none}
+.hours td:last-child{text-align:right;font-weight:800;padding-left:10px}
+.hours tr.today td{color:var(--coral)}
+.stub .ph-big{font-family:'Alfa Slab One',serif;font-size:clamp(25px,3.4vw,33px);color:var(--teal-d);line-height:1.1}
+.stub .note{color:var(--ink-soft);font-weight:600;font-size:15px;margin-top:8px}
+.dir-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:13px 22px;border-radius:12px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--teal);transition:all .12s}
+.dir-btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--teal)}
+
+/* footer */
+footer{max-width:1160px;margin:0 auto;padding:40px 18px 120px;text-align:center;color:var(--ink-soft);font-weight:600;font-size:14px}
+footer .fl{font-family:'Alfa Slab One',serif;font-size:20px;color:var(--ink);margin-bottom:6px}
+
+/* sticky CTA (appears after hero) */
+.stickybar{position:fixed;left:50%;transform:translate(-50%,130%);bottom:14px;z-index:80;width:min(620px,calc(100% - 20px));background:var(--ink);border-radius:18px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;box-shadow:0 16px 36px rgba(10,40,50,.35);transition:transform .35s cubic-bezier(.2,.9,.3,1.15)}
+.stickybar.show{transform:translate(-50%,0)}
+.stickybar a{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15.5px;padding:14px 10px;border-radius:12px;color:#fff}
+.stickybar .c1{background:var(--coral)}
+.stickybar .c2{background:#22A35A}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:none}
+
+/* menu pill (private sales sample) */
+.menu-pill{position:fixed;top:78px;right:12px;z-index:70;background:#fff;color:var(--ink);padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 6px 18px rgba(10,40,50,.2);border:2.5px solid var(--ink)}
+@media(max-width:860px){.menu-pill{position:static;display:table;margin:10px auto 2px}}
+</style>
+</head>
+<body>
+
+<a class="menu-pill" href="https://pochofe.github.io/computel-mockups/">🚩 Menú</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="logo">FAST <span class="n5">5</span> PIZZA<small>RIALTO · FOOTHILL BLVD</small></div>
+    <div class="top-right">
+      <span class="open-chip" id="openChip">🕒 Checking hours…</span>
+      <a class="top-call" href="tel:+19098740774">📞 (909) 874-0774</a>
+    </div>
+  </div>
+</header>
+<div class="checker"></div>
+
+<section class="hero" id="hero">
+  <div>
+    <span class="kick">★ Rialto's own · On Foothill Blvd</span>
+    <h1>Pizza night?<br><span class="hl">Solved</span> in <span class="hl2">5.</span></h1>
+    <p>Eight house favorites, made when you call and hot when you arrive. Tell us how many are eating — <b>we'll do the pizza math for you.</b></p>
+    <div class="hero-cta">
+      <a class="btn btn-call" href="tel:+19098740774">📞 Call the shop</a>
+      <a class="btn btn-calc" href="#calc">🧮 Do the pizza math</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <div class="frame"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1400&auto=format&fit=crop" alt="Fresh Fast 5 pizza on a wooden board, ready to slice"></div>
+    <div class="ticket">
+      <div class="r1">4.3 <span class="st">★★★★☆</span></div>
+      <div class="r2">32 reviews on Google — Rialto approved</div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-in" id="tk"></div></div>
+
+<section class="sec" id="board">
+  <div class="sec-head">
+    <h2>THE <span class="u">BOARD</span></h2>
+    <p>Eight house favorites, straight off the board. Every pizza is made when you call — never sitting under a heat lamp.</p>
+  </div>
+  <div class="board" id="boardList"></div>
+</section>
+
+<section class="sec" id="calc">
+  <div class="sec-head">
+    <h2>FEEDING A <span class="u">CROWD?</span></h2>
+    <p>Slide to your crew size, pick an appetite, and we'll tell you exactly how many pizzas to order. No leftovers math at the counter.</p>
+  </div>
+  <div class="calc">
+    <div>
+      <h3>How many are eating? 🍕</h3>
+      <p class="q">People</p>
+      <div class="people-out"><span id="pplNum">5</span> <small>people</small></div>
+      <input type="range" id="ppl" min="1" max="24" value="5" step="1" aria-label="How many people">
+      <p class="q">Appetite</p>
+      <div class="seg" id="seg">
+        <button data-s="2">Light<br><small>2 slices each</small></button>
+        <button data-s="3" class="on">Regular<br><small>3 slices each</small></button>
+        <button data-s="4">Hungry<br><small>4 slices each</small></button>
+      </div>
+    </div>
+    <div class="result">
+      <div class="big" id="resBig">You need 2 pizzas</div>
+      <p class="lineup" id="resLineup"></p>
+      <div class="cta-col">
+        <a class="btn btn-call" id="resCall" href="tel:+19098740774">📞 Call it in — <span style="white-space:nowrap">(909) 874-0774</span></a>
+        <a class="btn btn-wa" id="resWa" href="https://wa.me/19098740774" target="_blank" rel="noopener">💬 WhatsApp this order</a>
+      </div>
+      <p class="finep">Fast 5 Pizza · 304 E Foothill Blvd, Rialto · Pay at pickup</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="find">
+  <div class="sec-head">
+    <h2>FIND <span class="u">US</span></h2>
+    <p>On Foothill Blvd in Rialto. Walk in, or call ahead and skip the wait.</p>
+  </div>
+  <div class="find">
+    <div class="stub">
+      <h3>📍 The shop</h3>
+      <p class="addr">304 E Foothill Blvd<br><span>Rialto, CA 92376</span></p>
+      <a class="dir-btn" href="https://www.google.com/maps/search/?api=1&query=Fast+5+Pizza+304+E+Foothill+Blvd+Rialto+CA" target="_blank" rel="noopener">🧭 Get directions</a>
+      <p class="ph-big" style="margin-top:20px">(909) 874-0774</p>
+      <p class="note">Call ahead — your pizza goes in the oven when you call.</p>
+    </div>
+    <div class="stub">
+      <h3>🕒 Hours</h3>
+      <table class="hours">
+        <tr data-days="1,2,3,4"><td>Monday — Thursday</td><td>11:00 AM – 9:00 PM</td></tr>
+        <tr data-days="5,6,0"><td>Friday — Sunday</td><td>10:00 AM – 10:00 PM</td></tr>
+      </table>
+      <p class="note" style="margin-top:14px">Open an hour earlier on weekends. 🍕</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">FAST 5 PIZZA — RIALTO, CALIFORNIA</div>
+  304 E Foothill Blvd · (909) 874-0774 · 4.3★ · 32 Google reviews
+</footer>
+<div class="checker sun"></div>
+
+<!-- sticky CTA -->
+<div class="stickybar" id="stickybar">
+  <a class="c1" href="tel:+19098740774">📞 Call to order</a>
+  <a class="c2" href="https://wa.me/19098740774?text=Hi%20Fast%205%20Pizza!%20I%27d%20like%20to%20order%20a%20pizza." target="_blank" rel="noopener">💬 WhatsApp us</a>
+</div>
+
+<script>
+const MENU=[
+ {n:"Pepperoni",d:"Loaded pepperoni over mozzarella and our rich tomato sauce. The one everybody starts with.",img:"1506354666786-959d6d497f1a",fav:"Crowd favorite"},
+ {n:"Meat Lover's",d:"Pepperoni, sausage, ham, bacon and seasoned beef on mozzarella.",img:"1590947132387-155cc02f3212",fav:""},
+ {n:"Supreme",d:"Pepperoni, sausage, peppers, onions and mushrooms — the full house.",img:"1604382354936-07c5d9983bd3",fav:""},
+ {n:"BBQ Chicken",d:"Grilled chicken, smoky BBQ sauce, red onion and mozzarella.",img:"1585238342024-78d387f4a707",fav:""},
+ {n:"Hawaiian",d:"Ham and pineapple over mozzarella and tomato sauce. Sweet meets salty.",img:"1565299624946-b28f40a0ae38",fav:""},
+ {n:"Fiesta",d:"A colorful mix of peppers, onion and savory toppings with a little heat in every bite.",img:"1571407970349-bc81e7e96d47",fav:"Has a kick"},
+ {n:"Vegetarian",d:"Peppers, onions, mushrooms and olives over mozzarella.",img:"1552539618-7eec9b4d1796",fav:""},
+ {n:"Cheese",d:"Just mozzarella and our tomato sauce. Simple — and perfect.",img:"1513104890138-7c749659a591",fav:""}
+];
+const board=document.getElementById('boardList');
+MENU.forEach((m,i)=>{
+  const r=document.createElement('div');r.className='brow rv';
+  r.innerHTML=`<div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-${m.img}?q=80&w=500&auto=format&fit=crop" alt="${m.n} pizza"></div>
+  <div class="tx"><div class="line1"><span class="no">0${i+1}</span><h3>${m.n}</h3><span class="dots"></span>${m.fav?`<span class="fav">★ ${m.fav}</span>`:''}</div><p>${m.d}</p></div>`;
+  board.appendChild(r);
+});
+
+/* ticker */
+const t='FRESH ✦ HOT ✦ MADE WHEN YOU CALL ✦ 4.3★ ON GOOGLE ✦ RIALTO, CA ✦ ';
+document.getElementById('tk').innerHTML=`<span>${t.repeat(4)}</span><span>${t.repeat(4)}</span>`;
+
+/* calculator */
+const PICKS=["Pepperoni","Supreme","Cheese","Meat Lover's","BBQ Chicken","Hawaiian","Vegetarian","Fiesta"];
+const ppl=document.getElementById('ppl'),pplNum=document.getElementById('pplNum');
+const resBig=document.getElementById('resBig'),resLineup=document.getElementById('resLineup'),resWa=document.getElementById('resWa');
+let slicesPer=3;
+function calc(){
+  const people=+ppl.value;
+  pplNum.textContent=people;
+  const pizzas=Math.max(1,Math.ceil(people*slicesPer/8));
+  const lineup=Array.from({length:pizzas},(_,i)=>PICKS[i%PICKS.length]);
+  resBig.textContent=`You need ${pizzas} pizza${pizzas>1?'s':''}`;
+  resBig.classList.remove('pop');void resBig.offsetWidth;resBig.classList.add('pop');
+  resLineup.innerHTML=`For <b>${people} ${people>1?'people':'person'}</b> at ${slicesPer} slices each (${people*slicesPer} slices): go with <b>${lineup.join(', ')}</b>.`;
+  resWa.href='https://wa.me/19098740774?text='+encodeURIComponent(`Hi Fast 5 Pizza! We're ${people} people. I'd like to order ${pizzas} pizzas: ${lineup.join(', ')}. For pickup, please.`);
+}
+ppl.addEventListener('input',calc);
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#seg button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');slicesPer=+b.dataset.s;calc();
+});
+calc();
+
+/* open-now chip + today highlight */
+(function(){
+  const now=new Date(),day=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+  const wknd=[0,5,6].includes(day);
+  const open=wknd?600:660, close=wknd?1320:1260;
+  const isOpen=mins>=open&&mins<close;
+  document.getElementById('openChip').textContent=isOpen?'🟢 Open now':'🔴 Closed now';
+  document.querySelectorAll('.hours tr').forEach(tr=>{
+    if(tr.dataset.days.split(',').map(Number).includes(day))tr.classList.add('today');
+  });
+})();
+
+/* sticky bar after hero */
+const hero=document.getElementById('hero'),bar=document.getElementById('stickybar'),calcSec=document.getElementById('calc');
+let heroOut=false,calcIn=false;
+function updBar(){bar.classList.toggle('show',heroOut&&!calcIn)}
+new IntersectionObserver(es=>es.forEach(e=>{heroOut=!e.isIntersecting;updBar()}),{threshold:.15}).observe(hero);
+new IntersectionObserver(es=>es.forEach(e=>{calcIn=e.isIntersecting;updBar()}),{threshold:.25}).observe(calcSec);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
