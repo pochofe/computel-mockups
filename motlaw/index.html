@@ -450,19 +450,27 @@ function orderDetailPlain(o){
   (o.specials||[]).forEach(function(s){ var sp=specialById(s.id); if(sp&&s.qty>0) parts.push(s.qty+" × "+sp.name); });
   return parts.join(", ") || "tu ropa";
 }
+function waBreakdown(o){
+  var lines=[];
+  if(o.lbs>0) lines.push("• Lavado: "+o.lbs+" lb × "+money(data.prices.washPerLb)+" = "+money(o.lbs*data.prices.washPerLb));
+  if(o.dryMin>0) lines.push("• Secado: "+o.dryMin+" min × "+money(data.prices.dryPerMin)+" = "+money(o.dryMin*data.prices.dryPerMin));
+  (o.specials||[]).forEach(function(s){ var sp=specialById(s.id); if(sp&&s.qty>0) lines.push("• "+sp.name+": "+s.qty+" × "+money(sp.price)+" = "+money(sp.price*s.qty)); });
+  return lines.join("\n");
+}
 function waOrderMsg(o,total){
   var fn = firstName(o.name);
   var det = orderDetailPlain(o);
+  var cuenta = waBreakdown(o);
   if(o.status==="Listo"){
-    return "✅ ¡Hola, "+fn+"! Tu ropa ya está LISTA y doblada 🧺\n\nPedido #"+o.folio+": "+det+"\n💰 Total: "+money(total)+" — pagas al recoger.\n\nPuedes pasar por ella hoy, estamos hasta las 6:00 PM.\n👉 Respóndeme a qué hora vienes y te la entrego de inmediato.\n\n— MOTLAW · Lavandería";
+    return "✅ ¡Hola, "+fn+"! Tu ropa ya está LISTA y doblada 🧺\n\nPedido #"+o.folio+"\n"+cuenta+"\n💰 Total: "+money(total)+" — pagas al recoger.\n\nPuedes pasar por ella hoy, estamos hasta las 6:00 PM.\n👉 Respóndeme a qué hora vienes y te la entrego de inmediato.\n\n— MOTLAW · Lavandería";
   }
   if(o.status==="En proceso"){
-    return "Hola, "+fn+" 👋 Soy de MOTLAW. Tu pedido #"+o.folio+" ("+det+") ya está en proceso.\nTotal: "+money(total)+".\nTe aviso por aquí en cuanto esté listo y doblado para que pases por él. ¡Gracias!";
+    return "Hola, "+fn+" 👋 Soy de MOTLAW. Tu pedido #"+o.folio+" ya está en proceso.\n\nTu cuenta completa:\n"+cuenta+"\n💰 Total: "+money(total)+"\n\nTe aviso por aquí en cuanto esté listo y doblado para que pases por él. ¡Gracias!";
   }
   if(o.status==="Entregado"){
     return "Hola, "+fn+" 👋 Soy de MOTLAW. Ya recogiste tu pedido #"+o.folio+" — ¡gracias por tu visita! 🙏 ¿Quedó todo bien con tu ropa? Cuéntame por aquí.";
   }
-  return "Hola, "+fn+" 👋 Soy de MOTLAW. Recibí tu pedido #"+o.folio+": "+det+".\nTotal: "+money(total)+".\nTe aviso por aquí en cuanto esté listo y doblado. ¿Este es tu mejor número para avisarte?";
+  return "Hola, "+fn+" 👋 Soy de MOTLAW. Ya recibí tu pedido #"+o.folio+" y aquí va tu cuenta completa desde ya, para que no tengas que preguntar cuánto es:\n\n"+cuenta+"\n💰 Total: "+money(total)+"\n\nTe aviso por aquí en cuanto esté listo y doblado. Solo si al final tu ropa pesa menos o es diferente, te ajustamos el total al entregarla.";
 }
 function waClientMsg(c){
   var fn = firstName(c.name);
