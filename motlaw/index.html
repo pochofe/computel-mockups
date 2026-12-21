@@ -131,6 +131,32 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
 .price-row{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:end}
 @media(max-width:560px){.price-row{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:50;max-width:92vw;text-align:center}
+
+/* ---------- Impresión / Factura ---------- */
+.printer-ask{background:var(--blue-bg);border-radius:14px;padding:14px 15px;font-size:.92rem;line-height:1.6;margin-bottom:14px;color:var(--ink)}
+.printer-ask b{color:var(--ink)}
+.paper-stage{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden}
+.paper-label{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.receipt{background:#fff;color:#111;width:302px;max-width:92vw;padding:18px 16px 14px;font-family:"Courier New",Courier,monospace;font-size:12.5px;line-height:1.45;box-shadow:0 6px 24px rgba(0,0,0,.22);border-radius:2px}
+.receipt.w58{width:224px;font-size:11.5px}
+.receipt.center{text-align:center}
+.receipt h3{margin:0;font-size:20px;letter-spacing:.14em;text-align:center;font-family:"Courier New",Courier,monospace}
+.receipt .r-sub{text-align:center;font-size:11.5px;margin:2px 0}
+.receipt .r-dash{border-top:2px dashed #111;margin:9px 0}
+.receipt .r-row{display:flex;justify-content:space-between;gap:8px}
+.receipt .r-row span:last-child{white-space:nowrap}
+.receipt .r-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;border-top:2px solid #111;border-bottom:2px solid #111;padding:6px 0;margin:8px 0}
+.receipt .r-foot{text-align:center;font-size:11.5px;margin-top:6px}
+.receipt .r-folio-big{text-align:center;font-weight:700;letter-spacing:.2em;font-size:12px}
+.zebra-label{background:#fff;color:#111;width:384px;max-width:94vw;aspect-ratio:4/3;padding:16px 18px;font-family:Arial,Helvetica,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.22);border:1.5px solid #111;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between}
+.zebra-label .z-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #111;padding-bottom:8px}
+.zebra-label .z-brand{font-size:22px;font-weight:900;letter-spacing:.08em}
+.zebra-label .z-folio{font-size:22px;font-weight:900;background:#111;color:#fff;padding:4px 10px}
+.zebra-label .z-client{font-size:26px;font-weight:900;line-height:1.1;margin:10px 0 2px}
+.zebra-label .z-detail{font-size:15px;line-height:1.4}
+.zebra-label .z-total{font-size:20px;font-weight:900}
+.print-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.print-actions .btn{flex:1 1 auto;justify-content:center}
 </style>
 </head>
 <body>
@@ -166,6 +192,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
     <button class="tab" data-tab="nuevo">＋ Nuevo pedido</button>
     <button class="tab" data-tab="clientes">Clientes</button>
     <button class="tab" data-tab="finanzas">Finanzas</button>
+    <button class="tab" data-tab="impresion">🖨️ Impresión</button>
     <button class="tab" data-tab="equipo">Equipo</button>
     <button class="tab" data-tab="precios">Precios</button>
   </nav>
@@ -247,6 +274,75 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
     </div>
     <h2 class="section-title">Trabajos terminados</h2>
     <div id="financeList"></div>
+  </section>
+
+  <!-- IMPRESIÓN / FACTURA -->
+  <section id="view-impresion" class="hidden">
+    <div class="printer-ask">
+      <b>¿Usan una impresora de esas Zebra?</b> Si es así, pásame el <b>nombre exacto del modelo</b> (el que dice la etiqueta de la impresora, ej.: <b>ZD220, ZD421, GK420d, ZQ511</b>) y con eso dejo los settings exactos aquí: ancho del papel/etiqueta, tipo de papel y conexión. Si no es Zebra, dime qué impresora es. Mientras tanto queda el recibo estándar de 80&nbsp;mm. Escribe el modelo abajo y toca <b>Guardar settings</b>.
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Settings de la impresora</h2>
+      <form id="printerForm">
+        <label for="prType">Tipo de impresora</label>
+        <select id="prType">
+          <option value="termica80">Térmica de recibos — rollo 80 mm (la más común)</option>
+          <option value="termica58">Térmica de recibos — rollo 58 mm</option>
+          <option value="zebra-etiqueta">Zebra — etiqueta 4 × 3 in (para pegar en la bolsa)</option>
+          <option value="zebra-recibo">Zebra — rollo continuo (recibo)</option>
+        </select>
+        <div class="grid2">
+          <div>
+            <label for="prModel">Modelo exacto (si es Zebra, el de la etiqueta)</label>
+            <input id="prModel" type="text" placeholder="Ej.: Zebra ZD421" autocomplete="off">
+          </div>
+          <div>
+            <label for="prConn">¿Cómo se conecta?</label>
+            <select id="prConn">
+              <option value="">No sé todavía</option>
+              <option value="USB">USB</option>
+              <option value="Bluetooth">Bluetooth</option>
+              <option value="Wi-Fi">Wi-Fi / Red</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2" id="zebraFields">
+          <div>
+            <label for="prMedia">Papel en la Zebra</label>
+            <select id="prMedia">
+              <option value="etiqueta">Etiqueta con espacio entre cada una</option>
+              <option value="continuo">Rollo continuo (sin espacios)</option>
+              <option value="marca">Etiqueta con marca negra atrás</option>
+            </select>
+          </div>
+          <div>
+            <label for="prDpi">Resolución (DPI)</label>
+            <select id="prDpi">
+              <option value="203">203 dpi (la mayoría)</option>
+              <option value="300">300 dpi</option>
+              <option value="">No sé</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="printerSummary" style="margin-top:12px"></p>
+        <button type="submit" class="save-btn">Guardar settings</button>
+      </form>
+    </div>
+
+    <h2 class="section-title">Así saldría la factura en el printer</h2>
+    <div class="card">
+      <label for="prOrder">Pedido para la vista previa</label>
+      <select id="prOrder"></select>
+      <div class="paper-stage" style="margin-top:16px">
+        <span class="paper-label" id="paperLabel">Rollo 80 mm · vista al tamaño real aprox.</span>
+        <div id="receiptPreview"></div>
+      </div>
+      <div class="print-actions">
+        <button type="button" class="btn" id="copyReceiptBtn">📋 Copiar texto de la factura</button>
+      </div>
+      <p class="hint" style="margin-top:10px">La vista de arriba es el papel tal como sale: mismo ancho, mismo orden y mismo total del pedido. En una Zebra de etiquetas sale la versión etiqueta: folio grande, cliente y detalle para pegarla en la bolsa de ropa. Cuando la impresora esté conectada, esta misma factura se manda a imprimir con el papel del ancho guardado en los settings de arriba.</p>
+    </div>
   </section>
 
   <!-- EQUIPO -->
@@ -342,7 +438,8 @@ function seedData(){
       dryers:[1,2,3,4].map(function(n){return {id:"S"+n,label:"Secadora "+n,status:"Libre"};})
     },
     nextFolio:4,
-    hasExamples:true
+    hasExamples:true,
+    printer:{ type:"termica80", model:"", conn:"", media:"etiqueta", dpi:"203" }
   };
 }
 
@@ -350,6 +447,7 @@ var data;
 try{ data = JSON.parse(localStorage.getItem(KEY)) || seedData(); }
 catch(e){ data = seedData(); }
 if(!data || !data.prices){ data = seedData(); }
+if(!data.printer){ data.printer = { type:"termica80", model:"", conn:"", media:"etiqueta", dpi:"203" }; }
 
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
 save();
@@ -408,7 +506,7 @@ tabs.forEach(function(tab){
   tab.addEventListener("click", function(){
     tabs.forEach(function(t){ t.classList.remove("active"); });
     tab.classList.add("active");
-    ["pedidos","nuevo","clientes","finanzas","equipo","precios"].forEach(function(v){
+    ["pedidos","nuevo","clientes","finanzas","impresion","equipo","precios"].forEach(function(v){
       $("view-"+v).classList.toggle("hidden", v!==tab.getAttribute("data-tab"));
     });
     window.scrollTo({top:0});
@@ -512,6 +610,7 @@ function renderOrders(){
     }
     if(o.phone) html += '<a class="btn" href="tel:+'+digits(o.phone)+'">📞 Llamar</a>';
     if(o.phone && o.status!=="Listo") html += '<a class="btn" target="_blank" rel="noopener" href="'+waLink(o.phone, waOrderMsg(o,total))+'">💬 WhatsApp</a>';
+    html += '<button class="btn" data-invoice="'+o.id+'">🧾 Factura</button>';
     html += '<button class="btn danger" data-del-order="'+o.id+'">Eliminar</button>';
     html += '</div></article>';
     return html;
@@ -529,6 +628,9 @@ function renderOrders(){
       data.orders = data.orders.filter(function(x){ return x.id!==b.getAttribute("data-del-order"); });
       save(); renderAll(); toast("Pedido eliminado");
     });
+  });
+  list.querySelectorAll("[data-invoice]").forEach(function(b){
+    b.addEventListener("click", function(){ previewInvoice(b.getAttribute("data-invoice")); });
   });
 }
 $("removeSeedsBtn").addEventListener("click", function(){
@@ -661,9 +763,13 @@ function renderFinance(){
     html += '<div class="order-head"><div><span class="order-name">'+esc(o.name)+'</span>'+(o.example?'<span class="tag-ejemplo">EJEMPLO</span>':'')+'<div class="folio">Pedido #'+o.folio+' · '+esc(when)+'</div></div><span class="status st-entregado">Entregado</span></div>';
     html += '<p class="order-detail">'+orderDetailText(o)+'</p>';
     html += '<div class="order-total">'+money(total)+' <small>total del trabajo</small></div>';
+    html += '<div class="actions"><button class="btn" data-invoice-fin="'+o.id+'">🧾 Factura</button></div>';
     html += '</article>';
     return html;
   }).join("");
+  list.querySelectorAll("[data-invoice-fin]").forEach(function(b){
+    b.addEventListener("click", function(){ previewInvoice(b.getAttribute("data-invoice-fin")); });
+  });
 }
 
 /* ---------- Machines ---------- */
@@ -712,9 +818,124 @@ $("priceForm").addEventListener("submit", function(ev){
   save(); renderAll(); toast("Precios guardados ✓");
 });
 
+/* ---------- Impresión / Factura ---------- */
+var PR_TYPES = {
+  "termica80":{label:"Térmica de recibos — rollo 80 mm", paper:"Rollo 80 mm"},
+  "termica58":{label:"Térmica de recibos — rollo 58 mm", paper:"Rollo 58 mm"},
+  "zebra-etiqueta":{label:"Zebra — etiqueta 4 × 3 in", paper:"Etiqueta Zebra 4 × 3 in (102 × 76 mm)"},
+  "zebra-recibo":{label:"Zebra — rollo continuo", paper:"Rollo continuo Zebra 80 mm"}
+};
+function isZebra(){ return data.printer.type.indexOf("zebra")===0; }
+function receiptRows(o){
+  var rows=[];
+  if(o.lbs>0) rows.push({label:"Lavado "+o.lbs+" lb × "+money(data.prices.washPerLb), amount:money(o.lbs*data.prices.washPerLb)});
+  if(o.dryMin>0) rows.push({label:"Secado "+o.dryMin+" min × "+money(data.prices.dryPerMin), amount:money(o.dryMin*data.prices.dryPerMin)});
+  (o.specials||[]).forEach(function(s){ var sp=specialById(s.id); if(sp&&s.qty>0) rows.push({label:sp.name+" × "+s.qty+" ("+money(sp.price)+")", amount:money(sp.price*s.qty)}); });
+  if(!rows.length) rows.push({label:"Servicio de lavandería", amount:money(0)});
+  return rows;
+}
+function receiptHTML(o){
+  var total=orderTotal(o);
+  var when=new Date(o.created).toLocaleString("es-NI",{day:"2-digit",month:"2-digit",year:"numeric",hour:"numeric",minute:"2-digit"});
+  var cls = data.printer.type==="termica58" ? "receipt w58" : "receipt";
+  var h='<div class="'+cls+'">';
+  h+='<h3>MOTLAW</h3><div class="r-sub">LAVANDERÍA</div>';
+  h+='<div class="r-sub">WhatsApp +505 8404-4075</div><div class="r-sub">Horario 8:00 AM – 6:00 PM</div>';
+  h+='<div class="r-dash"></div>';
+  h+='<div class="r-folio-big">FACTURA · PEDIDO #'+o.folio+'</div>';
+  h+='<div class="r-row"><span>Fecha:</span><span>'+esc(when)+'</span></div>';
+  h+='<div class="r-row"><span>Cliente:</span><span>'+esc(o.name)+'</span></div>';
+  if(o.phone) h+='<div class="r-row"><span>Teléfono:</span><span>'+esc(o.phone)+'</span></div>';
+  h+='<div class="r-row"><span>Estado:</span><span>'+esc(o.status)+'</span></div>';
+  h+='<div class="r-dash"></div>';
+  receiptRows(o).forEach(function(r){ h+='<div class="r-row"><span>'+esc(r.label)+'</span><span>'+r.amount+'</span></div>'; });
+  h+='<div class="r-total"><span>TOTAL</span><span>'+money(total)+'</span></div>';
+  h+='<div class="r-sub">Pago al recoger · Ropa doblada</div><div class="r-sub">Recoger en tienda · Sin domicilio</div>';
+  if(o.notes) h+='<div class="r-sub">Nota: '+esc(o.notes)+'</div>';
+  h+='<div class="r-folio-big" style="margin-top:8px">FOLIO '+o.folio+'</div>';
+  h+='<div class="r-foot">¡Gracias por su visita!<br>— MOTLAW · Lavandería —</div>';
+  h+='</div>';
+  return h;
+}
+function zebraLabelHTML(o){
+  var total=orderTotal(o);
+  var h='<div class="zebra-label">';
+  h+='<div class="z-top"><span class="z-brand">MOTLAW</span><span class="z-folio">#'+o.folio+'</span></div>';
+  h+='<div><div class="z-client">'+esc(o.name)+'</div><div class="z-detail">'+esc(orderDetailPlain(o))+'<br>Estado: '+esc(o.status)+' · Ropa doblada · Recoger en tienda</div></div>';
+  h+='<div class="z-total">TOTAL: '+money(total)+'</div>';
+  h+='<div style="border-top:2px dashed #111;padding-top:8px;text-align:center;font-weight:700;letter-spacing:.15em">FOLIO '+o.folio+' · MOTLAW · +505 8404-4075</div>';
+  h+='</div>';
+  return h;
+}
+function invoiceHTML(o){
+  if(!o) return '<div class="empty" style="width:100%"><b>Sin pedidos todavía</b>Crea un pedido y aquí verás su factura tal como saldría en el printer.</div>';
+  return data.printer.type==="zebra-etiqueta" ? zebraLabelHTML(o) : receiptHTML(o);
+}
+function receiptPlainText(o){
+  var lines=["MOTLAW — LAVANDERÍA","WhatsApp +505 8404-4075 · 8:00 AM – 6:00 PM","--------------------------------","FACTURA · PEDIDO #"+o.folio,"Cliente: "+o.name,"Estado: "+o.status,"--------------------------------"];
+  receiptRows(o).forEach(function(r){ lines.push(r.label+"  "+r.amount); });
+  lines.push("--------------------------------","TOTAL: "+money(orderTotal(o)),"Pago al recoger · Ropa doblada · Recoger en tienda","¡Gracias por su visita!");
+  return lines.join("\n");
+}
+function selectedInvoiceOrder(){
+  var id=$("prOrder").value;
+  return data.orders.find(function(o){ return o.id===id; }) || data.orders.slice().sort(function(a,b){ return b.created-a.created; })[0] || null;
+}
+function renderPrinter(){
+  var p=data.printer;
+  $("prType").value=p.type; $("prModel").value=p.model||""; $("prConn").value=p.conn||"";
+  $("prMedia").value=p.media||"etiqueta"; $("prDpi").value=p.dpi||"203";
+  $("zebraFields").style.display = isZebra() ? "" : "none";
+  var t=PR_TYPES[p.type]||PR_TYPES["termica80"];
+  $("paperLabel").textContent = t.paper+" · vista al tamaño real aprox.";
+  var bits=[t.label];
+  if(p.model) bits.push("Modelo: "+p.model); else if(isZebra()) bits.push("⚠️ Falta el modelo exacto de la Zebra para cerrar los settings");
+  if(p.conn) bits.push("Conexión: "+p.conn);
+  if(isZebra()) bits.push("Papel: "+$("prMedia").options[$("prMedia").selectedIndex].text+" · "+(p.dpi?p.dpi+" dpi":"DPI sin confirmar"));
+  $("printerSummary").innerHTML = "<b>Settings activos:</b> "+esc(bits.join(" · "));
+  var sel=$("prOrder");
+  var prev=sel.value;
+  var sorted=data.orders.slice().sort(function(a,b){ return b.created-a.created; });
+  sel.innerHTML = sorted.length ? sorted.map(function(o){ return '<option value="'+o.id+'">Pedido #'+o.folio+' — '+esc(o.name)+' · '+money(orderTotal(o))+' ('+esc(o.status)+')</option>'; }).join("") : '<option value="">— Sin pedidos —</option>';
+  if(prev && sorted.some(function(o){ return o.id===prev; })) sel.value=prev;
+  $("receiptPreview").innerHTML = invoiceHTML(selectedInvoiceOrder());
+}
+function previewInvoice(orderId){
+  renderPrinter();
+  if(orderId) $("prOrder").value=orderId;
+  $("receiptPreview").innerHTML = invoiceHTML(selectedInvoiceOrder());
+  goTab("impresion");
+}
+$("prOrder").addEventListener("change", function(){ $("receiptPreview").innerHTML = invoiceHTML(selectedInvoiceOrder()); });
+$("prType").addEventListener("change", function(){
+  data.printer.type=$("prType").value; renderPrinter();
+});
+$("printerForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  data.printer.type=$("prType").value;
+  data.printer.model=$("prModel").value.trim();
+  data.printer.conn=$("prConn").value;
+  data.printer.media=$("prMedia").value;
+  data.printer.dpi=$("prDpi").value;
+  save(); renderPrinter();
+  toast(data.printer.model ? "Settings guardados: "+data.printer.model+" ✓" : "Settings guardados ✓ — falta el modelo de la impresora");
+});
+$("copyReceiptBtn").addEventListener("click", function(){
+  var o=selectedInvoiceOrder();
+  if(!o){ toast("No hay pedidos para copiar"); return; }
+  var txt=receiptPlainText(o);
+  function done(){ toast("Factura copiada ✓ — pégala donde quieras"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ toast("No se pudo copiar en este navegador"); }); }
+  else{
+    var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("No se pudo copiar en este navegador"); }
+    document.body.removeChild(ta);
+  }
+});
+
 /* ---------- Render all ---------- */
 function renderAll(){
-  renderStats(); renderOrders(); renderClientSelect(); renderSpecialsQty(); calcForm(); renderClients(); renderFinance(); renderMachines(); renderPrices(); updateOpen();
+  renderStats(); renderOrders(); renderClientSelect(); renderSpecialsQty(); calcForm(); renderClients(); renderFinance(); renderMachines(); renderPrices(); renderPrinter(); updateOpen();
 }
 renderAll();
 updateNet();
