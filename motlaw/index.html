@@ -428,6 +428,28 @@ function renderStats(){
 
 /* ---------- Orders ---------- */
 function waLink(phone, text){ return "https://wa.me/"+digits(phone)+"?text="+encodeURIComponent(text); }
+function firstName(name){ return String(name||"").trim().split(/\s+/)[0] || "cliente"; }
+function orderDetailPlain(o){
+  var parts=[];
+  if(o.lbs>0) parts.push(o.lbs+" lb de lavado");
+  if(o.dryMin>0) parts.push(o.dryMin+" min de secado");
+  (o.specials||[]).forEach(function(s){ var sp=specialById(s.id); if(sp&&s.qty>0) parts.push(s.qty+" × "+sp.name); });
+  return parts.join(", ") || "tu ropa";
+}
+function waOrderMsg(o,total){
+  var fn = firstName(o.name);
+  var det = orderDetailPlain(o);
+  if(o.status==="Listo"){
+    return "✅ ¡Hola, "+fn+"! Tu ropa ya está LISTA y doblada 🧺\n\nPedido #"+o.folio+": "+det+"\n💰 Total: "+money(total)+" — pagas al recoger.\n\nPuedes pasar por ella hoy, estamos hasta las 6:00 PM.\n👉 Respóndeme a qué hora vienes y te la entrego de inmediato.\n\n— MOTLAW · Lavandería";
+  }
+  if(o.status==="En proceso"){
+    return "Hola, "+fn+" 👋 Soy de MOTLAW. Tu pedido #"+o.folio+" ("+det+") ya está en proceso.\nTotal: "+money(total)+".\nTe aviso por aquí en cuanto esté listo y doblado para que pases por él. ¡Gracias!";
+  }
+  if(o.status==="Entregado"){
+    return "Hola, "+fn+" 👋 Soy de MOTLAW. Ya recogiste tu pedido #"+o.folio+" — ¡gracias por tu visita! 🙏 ¿Quedó todo bien con tu ropa? Cuéntame por aquí.";
+  }
+  return "Hola, "+fn+" 👋 Soy de MOTLAW. Recibí tu pedido #"+o.folio+": "+det+".\nTotal: "+money(total)+".\nTe aviso por aquí en cuanto esté listo y doblado. ¿Este es tu mejor número para avisarte?";
+}
 function renderOrders(){
   var list = $("ordersList");
   var orders = data.orders.slice().sort(function(a,b){
@@ -450,11 +472,10 @@ function renderOrders(){
     html += '<div class="actions">';
     if(NEXT_LABEL[o.status]) html += '<button class="btn primary" data-advance="'+o.id+'">'+NEXT_LABEL[o.status]+'</button>';
     if(o.status==="Listo"){
-      var msg = "Hola "+o.name+", tu ropa de MOTLAW ya está lista y doblada. Total: "+money(total)+". Puedes pasar a recogerla en la lavandería. Horario 8:00 AM – 6:00 PM. ¡Gracias!";
-      html += '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(o.phone||SHOP_WA, msg)+'">💬 Avisar por WhatsApp</a>';
+      html += '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(o.phone||SHOP_WA, waOrderMsg(o,total))+'">💬 Avisar que está lista</a>';
     }
     if(o.phone) html += '<a class="btn" href="tel:+'+digits(o.phone)+'">📞 Llamar</a>';
-    if(o.phone && o.status!=="Listo") html += '<a class="btn" target="_blank" rel="noopener" href="'+waLink(o.phone,"Hola "+o.name+", te escribimos de MOTLAW sobre tu pedido #"+o.folio+".")+'">💬 WhatsApp</a>';
+    if(o.phone && o.status!=="Listo") html += '<a class="btn" target="_blank" rel="noopener" href="'+waLink(o.phone, waOrderMsg(o,total))+'">💬 WhatsApp</a>';
     html += '<button class="btn danger" data-del-order="'+o.id+'">Eliminar</button>';
     html += '</div></article>';
     return html;
