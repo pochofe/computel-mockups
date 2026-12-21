@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>MOTLAW — Lavandería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef6f5; --surface:#ffffff; --surface2:#e6f2f0; --ink:#12282b; --muted:#5a7377;
+  --line:#d3e4e1; --teal:#0b6e63; --teal-dark:#084f47; --teal-light:#d9f0eb;
+  --amber:#e8930c; --amber-bg:#fef3d9; --red:#c2413a; --red-bg:#fdecea;
+  --green:#15803d; --green-bg:#dcf2e3; --blue:#1d6fb8; --blue-bg:#e0eefb;
+  --shadow:0 2px 10px rgba(8,60,54,.08), 0 10px 28px rgba(8,60,54,.06);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1a1c; --surface:#14282b; --surface2:#1a3437; --ink:#e8f2f1; --muted:#9db8ba;
+    --line:#274548; --teal:#2dbfae; --teal-dark:#7fe3d4; --teal-light:#173d3a;
+    --amber:#f5b545; --amber-bg:#3a2f14; --red:#f08a84; --red-bg:#3d1f1d;
+    --green:#6fd598; --green-bg:#173527; --blue:#7db9ec; --blue-bg:#1a2f45;
+    --shadow:0 2px 10px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,input,textarea{font-family:inherit;font-size:1rem}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 40px}
+
+/* Header */
+header.top{background:linear-gradient(135deg,#084f47 0%,#0b6e63 60%,#0f8577 100%);color:#fff;padding:22px 0 20px;margin-bottom:18px}
+.top-inner{max-width:1060px;margin:0 auto;padding:0 16px}
+.brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1.brand{margin:0;font-size:2.1rem;font-weight:800;letter-spacing:.04em;line-height:1}
+.brand-sub{margin:6px 0 0;font-size:.98rem;opacity:.92;font-weight:500}
+.brand-facts{margin:10px 0 0;font-size:.88rem;opacity:.85}
+.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#22c15e;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px;min-height:48px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+.wa-btn:active{transform:scale(.98)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px;font-size:.83rem;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
+.dot.closed{background:#fbbf24}
+.dot.offline{background:#f87171}
+.badge.offline-badge{background:rgba(248,113,113,.22);border-color:rgba(248,113,113,.5)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.55rem;line-height:1.05}
+.stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px;margin-bottom:16px}
+.tab{flex:1 1 30%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 14px;font-weight:700;min-height:48px;white-space:nowrap}
+@media(min-width:700px){.tab{flex:1 1 0}}
+.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.tab.active{color:#06231f}}
+
+/* Cards & lists */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.order-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.order-name{font-weight:800;font-size:1.08rem}
+.folio{color:var(--muted);font-size:.82rem;font-weight:700}
+.status{font-size:.78rem;font-weight:800;padding:6px 11px;border-radius:999px;letter-spacing:.02em;white-space:nowrap}
+.st-recibido{background:var(--blue-bg);color:var(--blue)}
+.st-proceso{background:var(--amber-bg);color:var(--amber)}
+.st-listo{background:var(--green-bg);color:var(--green)}
+.st-entregado{background:var(--surface2);color:var(--muted)}
+.order-detail{color:var(--muted);font-size:.92rem;margin:8px 0 4px;line-height:1.55}
+.order-total{font-size:1.25rem;font-weight:800;margin:6px 0 2px}
+.order-total small{font-size:.8rem;color:var(--muted);font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.92rem}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#06231f}}
+.btn.wa{background:#22c15e;border-color:#22c15e;color:#fff}
+.btn.danger{color:var(--red);border-color:var(--line)}
+.btn.small{min-height:40px;padding:8px 12px;font-size:.86rem}
+.tag-ejemplo{background:var(--amber-bg);color:var(--amber);font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;vertical-align:2px;margin-left:6px;letter-spacing:.03em}
+
+/* Forms */
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:48px}
+textarea{min-height:74px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.special-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.special-row:last-child{border-bottom:none}
+.special-name{font-weight:600}
+.special-name small{display:block;color:var(--muted);font-weight:500}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:1.25rem;font-weight:800;line-height:1}
+.qty b{min-width:26px;text-align:center;font-size:1.05rem}
+.total-box{background:var(--teal-light);border-radius:14px;padding:16px;margin-top:16px}
+.total-box .row{display:flex;justify-content:space-between;font-size:.94rem;padding:3px 0;color:var(--ink)}
+.total-box .grand{border-top:1.5px solid var(--line);margin-top:8px;padding-top:10px;font-size:1.3rem;font-weight:800}
+.save-btn{width:100%;margin-top:14px;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:15px;font-size:1.05rem;font-weight:800;min-height:54px}
+@media (prefers-color-scheme: dark){.save-btn{color:#06231f}}
+.hint{font-size:.85rem;color:var(--muted);line-height:1.5}
+.notice{background:var(--amber-bg);border-radius:14px;padding:13px 15px;font-size:.9rem;line-height:1.55;margin-bottom:14px;color:var(--ink)}
+.section-title{font-size:1.2rem;font-weight:800;margin:22px 0 10px}
+.section-title:first-child{margin-top:0}
+
+/* Machines */
+.machines{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.machine{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);text-align:left;width:100%;color:var(--ink)}
+.machine .m-label{font-weight:800;font-size:1.05rem;display:block}
+.machine .m-type{color:var(--muted);font-size:.82rem;font-weight:600;display:block;margin:2px 0 10px}
+.m-status{display:inline-block;font-size:.78rem;font-weight:800;padding:6px 11px;border-radius:999px}
+.ms-libre{background:var(--green-bg);color:var(--green)}
+.ms-uso{background:var(--amber-bg);color:var(--amber)}
+.ms-mant{background:var(--red-bg);color:var(--red)}
+.machine small{display:block;margin-top:9px;color:var(--muted);font-size:.75rem}
+
+.empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px 18px;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);display:block;font-size:1.02rem;margin-bottom:4px}
+footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10px;line-height:1.6}
+.hidden{display:none!important}
+.client-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.client-actions{display:flex;gap:8px;flex-wrap:wrap}
+.price-row{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:end}
+@media(max-width:560px){.price-row{grid-template-columns:1fr}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);background:var(--ink);color:var(--bg);padding:13px 20px;border-radius:999px;font-weight:700;font-size:.92rem;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:50;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand-row">
+      <div>
+        <h1 class="brand">MOTLAW</h1>
+        <p class="brand-sub">Lavandería — lavado por libra · secado por minuto, ropa entregada doblada</p>
+        <p class="brand-facts">Recoger en tienda · Sin entregas a domicilio · Horario 8:00 AM – 6:00 PM</p>
+      </div>
+      <a class="wa-btn" href="https://wa.me/50584044075?text=Hola%20MOTLAW%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20pedido." target="_blank" rel="noopener">💬 WhatsApp +505 8404-4075</a>
+    </div>
+    <div class="badges">
+      <span class="badge" id="openBadge"><span class="dot" id="openDot"></span><span id="openText">Horario 8 AM – 6 PM</span></span>
+      <span class="badge" id="netBadge"><span class="dot" id="netDot"></span><span id="netText">En línea</span></span>
+      <span class="badge">📱 Los datos se guardan en este teléfono</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="statToday">0</b><span>Pedidos de hoy</span></div>
+    <div class="stat"><b id="statReady">0</b><span>Listos para recoger</span></div>
+    <div class="stat"><b id="statMachines">9/9</b><span>Máquinas libres</span></div>
+    <div class="stat"><b id="statMoney">C$0</b><span>Entregado hoy</span></div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="pedidos">Pedidos</button>
+    <button class="tab" data-tab="nuevo">＋ Nuevo pedido</button>
+    <button class="tab" data-tab="clientes">Clientes</button>
+    <button class="tab" data-tab="equipo">Equipo</button>
+    <button class="tab" data-tab="precios">Precios</button>
+  </nav>
+
+  <!-- PEDIDOS -->
+  <section id="view-pedidos">
+    <div class="notice hidden" id="seedNotice">
+      <b>Hay datos de ejemplo cargados</b> (clientes y pedidos marcados EJEMPLO, con números 555) para que pruebes la app.
+      <div style="margin-top:10px"><button class="btn small danger" id="removeSeedsBtn">Borrar todos los ejemplos</button></div>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- NUEVO PEDIDO -->
+  <section id="view-nuevo" class="hidden">
+    <div class="card">
+      <form id="orderForm">
+        <label for="fClient">Cliente</label>
+        <select id="fClient"></select>
+        <div class="grid2">
+          <div>
+            <label for="fName">Nombre (si es nuevo)</label>
+            <input id="fName" type="text" placeholder="Nombre del cliente" autocomplete="off">
+          </div>
+          <div>
+            <label for="fPhone">Teléfono / WhatsApp</label>
+            <input id="fPhone" type="tel" placeholder="+505 …" autocomplete="off">
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="fLbs">Lavado — libras</label>
+            <input id="fLbs" type="number" min="0" step="0.5" value="0" inputmode="decimal">
+          </div>
+          <div>
+            <label for="fDry">Secado — minutos</label>
+            <input id="fDry" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <label>Piezas especiales (se cobran por pieza)</label>
+        <div id="specialsQty"></div>
+        <label for="fNotes">Notas</label>
+        <textarea id="fNotes" placeholder="Ej.: separar ropa blanca, entregar doblada…"></textarea>
+        <div class="total-box">
+          <div class="row"><span id="calcWashLabel">Lavado</span><span id="calcWash">C$0</span></div>
+          <div class="row"><span id="calcDryLabel">Secado</span><span id="calcDry">C$0</span></div>
+          <div class="row"><span>Piezas especiales</span><span id="calcSpecials">C$0</span></div>
+          <div class="row grand"><span>Total</span><span id="calcTotal">C$0</span></div>
+        </div>
+        <button type="submit" class="save-btn">Guardar pedido</button>
+        <p class="hint" style="margin-top:10px">La ropa se entrega <b>doblada</b> y se recoge en la lavandería. No hay entregas a domicilio.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section id="view-clientes" class="hidden">
+    <div id="clientsList"></div>
+    <h2 class="section-title">Agregar cliente</h2>
+    <div class="card">
+      <form id="clientForm">
+        <label for="cName">Nombre</label>
+        <input id="cName" type="text" required placeholder="Nombre completo">
+        <label for="cPhone">Teléfono / WhatsApp</label>
+        <input id="cPhone" type="tel" placeholder="+505 …">
+        <label for="cAddress">Dirección o referencia</label>
+        <input id="cAddress" type="text" placeholder="Barrio, referencia…">
+        <button type="submit" class="save-btn">Guardar cliente</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="view-equipo" class="hidden">
+    <h2 class="section-title">Lavadoras (5) — un solo tamaño</h2>
+    <div class="machines" id="washersGrid"></div>
+    <h2 class="section-title">Secadoras (4)</h2>
+    <div class="machines" id="dryersGrid"></div>
+    <p class="hint" style="margin-top:12px">Toca una máquina para cambiar su estado: Libre → En uso → Mantenimiento → Libre.</p>
+  </section>
+
+  <!-- PRECIOS -->
+  <section id="view-precios" class="hidden">
+    <div class="card">
+      <h2 class="section-title">Precio por peso y por minuto</h2>
+      <form id="priceForm">
+        <div class="grid2">
+          <div>
+            <label for="pWash">Lavado — C$ por libra</label>
+            <input id="pWash" type="number" min="0" step="1">
+          </div>
+          <div>
+            <label for="pDry">Secado — C$ por minuto</label>
+            <input id="pDry" type="number" min="0" step="1">
+          </div>
+        </div>
+        <h2 class="section-title">Piezas especiales — precio por pieza</h2>
+        <p class="hint">Los precios de las piezas especiales que aparecen son <b>de ejemplo</b>: edítalos con los precios reales de MOTLAW y guarda. También puedes agregar piezas nuevas.</p>
+        <div id="specialsEdit"></div>
+        <div class="grid2" style="margin-top:14px">
+          <div>
+            <label for="newSpecialName">Nueva pieza</label>
+            <input id="newSpecialName" type="text" placeholder="Ej.: colcha, cortina…">
+          </div>
+          <div>
+            <label for="newSpecialPrice">Precio C$</label>
+            <input id="newSpecialPrice" type="number" min="0" step="1" placeholder="0">
+          </div>
+        </div>
+        <button type="button" class="btn" id="addSpecialBtn" style="margin-top:10px">＋ Agregar pieza</button>
+        <button type="submit" class="save-btn">Guardar precios</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2 class="section-title">Datos de MOTLAW</h2>
+      <p class="order-detail" style="margin-top:0">
+        WhatsApp de pedidos: <b>+505 8404-4075</b><br>
+        Horario: <b>8:00 AM – 6:00 PM</b><br>
+        Equipo: <b>5 lavadoras</b> (un solo tamaño) y <b>4 secadoras</b><br>
+        Servicio: lavado y secado por peso, ropa entregada <b>doblada</b>, recoger en tienda. <b>Sin entregas a domicilio.</b>
+      </p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  MOTLAW — Lavandería · WhatsApp +505 8404-4075 · 8:00 AM – 6:00 PM<br>
+  Esta app guarda todo en el teléfono donde se usa: sigue funcionando aunque se caiga el internet.
+</footer>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "motlaw-data-v2";
+var SHOP_WA = "50584044075";
+var STATUSES = ["Recibido","En proceso","Listo","Entregado"];
+var ST_CLASS = {"Recibido":"st-recibido","En proceso":"st-proceso","Listo":"st-listo","Entregado":"st-entregado"};
+var NEXT_LABEL = {"Recibido":"▶ Pasar a En proceso","En proceso":"✓ Marcar Listo","Listo":"📦 Marcar Entregado"};
+
+function seedData(){
+  return {
+    prices:{ washPerLb:22, dryPerMin:3, specials:[
+      {id:"sp1", name:"Edredón", price:120, example:true},
+      {id:"sp2", name:"Traje", price:80, example:true},
+      {id:"sp3", name:"Vestido", price:70, example:true},
+      {id:"sp4", name:"Sábana", price:40, example:true},
+      {id:"sp5", name:"Camisa", price:25, example:true}
+    ]},
+    clients:[
+      {id:"c1", name:"María López", phone:"+505 5555-0101", address:"Referencia de ejemplo", example:true},
+      {id:"c2", name:"Carlos Mendoza", phone:"+505 5555-0102", address:"Referencia de ejemplo", example:true},
+      {id:"c3", name:"Ana García", phone:"+505 5555-0103", address:"Referencia de ejemplo", example:true}
+    ],
+    orders:[
+      {id:"o1", folio:1, clientId:"c1", name:"María López", phone:"+505 5555-0101", lbs:10, dryMin:30, specials:[], notes:"Entregar doblada", status:"Listo", created:Date.now()-1000*60*60*3, example:true},
+      {id:"o2", folio:2, clientId:"c2", name:"Carlos Mendoza", phone:"+505 5555-0102", lbs:8, dryMin:25, specials:[{id:"sp1",qty:1}], notes:"", status:"En proceso", created:Date.now()-1000*60*60*1, example:true},
+      {id:"o3", folio:3, clientId:"c3", name:"Ana García", phone:"+505 5555-0103", lbs:5, dryMin:0, specials:[], notes:"Solo lavado", status:"Recibido", created:Date.now()-1000*60*20, example:true}
+    ],
+    machines:{
+      washers:[1,2,3,4,5].map(function(n){return {id:"L"+n,label:"Lavadora "+n,status:"Libre"};}),
+      dryers:[1,2,3,4].map(function(n){return {id:"S"+n,label:"Secadora "+n,status:"Libre"};})
+    },
+    nextFolio:4,
+    hasExamples:true
+  };
+}
+
+var data;
+try{ data = JSON.parse(localStorage.getItem(KEY)) || seedData(); }
+catch(e){ data = seedData(); }
+if(!data || !data.prices){ data = seedData(); }
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
+save();
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function money(n){ return "C$"+Number(n||0).toLocaleString("es-NI"); }
+function digits(phone){ return String(phone||"").replace(/\D/g,""); }
+function specialById(id){ for(var i=0;i<data.prices.specials.length;i++){ if(data.prices.specials[i].id===id) return data.prices.specials[i]; } return null; }
+function orderTotal(o){
+  var t = (Number(o.lbs)||0)*data.prices.washPerLb + (Number(o.dryMin)||0)*data.prices.dryPerMin;
+  (o.specials||[]).forEach(function(s){ var sp=specialById(s.id); if(sp) t += sp.price*(Number(s.qty)||0); });
+  return t;
+}
+function orderDetailText(o){
+  var parts=[];
+  if(o.lbs>0) parts.push(o.lbs+" lb de lavado × "+money(data.prices.washPerLb));
+  if(o.dryMin>0) parts.push(o.dryMin+" min de secado × "+money(data.prices.dryPerMin));
+  (o.specials||[]).forEach(function(s){ var sp=specialById(s.id); if(sp&&s.qty>0) parts.push(s.qty+" × "+sp.name+" ("+money(sp.price)+")"); });
+  var txt = parts.join(" · ") || "Sin detalle";
+  if(o.notes) txt += "<br>📝 "+esc(o.notes);
+  txt += "<br>🧺 Ropa doblada · Recoger en tienda";
+  return txt;
+}
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.remove("hidden");
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.add("hidden"); },2600);
+}
+
+/* ---------- Open / closed (Managua time) ---------- */
+function updateOpen(){
+  var hour;
+  try{
+    var s = new Date().toLocaleString("en-US",{timeZone:"America/Managua",hour:"numeric",hour12:false});
+    hour = parseInt(s,10);
+    if(isNaN(hour)) hour = new Date().getHours();
+  }catch(e){ hour = new Date().getHours(); }
+  var open = hour>=8 && hour<18;
+  $("openDot").className = "dot"+(open?"":" closed");
+  $("openText").textContent = open ? "Abierto ahora · cierra 6:00 PM" : "Cerrado ahora · abre 8:00 AM";
+}
+
+/* ---------- Online / offline ---------- */
+function updateNet(){
+  var on = navigator.onLine;
+  $("netDot").className = "dot"+(on?"":" offline");
+  $("netText").textContent = on ? "En línea" : "Sin conexión — todo se guarda en este teléfono";
+  $("netBadge").classList.toggle("offline-badge", !on);
+}
+window.addEventListener("online", updateNet);
+window.addEventListener("offline", updateNet);
+
+/* ---------- Tabs ---------- */
+var tabs = document.querySelectorAll(".tab");
+tabs.forEach(function(tab){
+  tab.addEventListener("click", function(){
+    tabs.forEach(function(t){ t.classList.remove("active"); });
+    tab.classList.add("active");
+    ["pedidos","nuevo","clientes","equipo","precios"].forEach(function(v){
+      $("view-"+v).classList.toggle("hidden", v!==tab.getAttribute("data-tab"));
+    });
+    window.scrollTo({top:0});
+  });
+});
+function goTab(name){
+  tabs.forEach(function(t){ if(t.getAttribute("data-tab")===name) t.click(); });
+}
+
+/* ---------- Stats ---------- */
+function isToday(ts){
+  var d=new Date(ts), n=new Date();
+  try{
+    var fmt={timeZone:"America/Managua",year:"numeric",month:"numeric",day:"numeric"};
+    return d.toLocaleDateString("en-US",fmt)===n.toLocaleDateString("en-US",fmt);
+  }catch(e){
+    return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()&&d.getDate()===n.getDate();
+  }
+}
+function renderStats(){
+  var today = data.orders.filter(function(o){ return isToday(o.created); });
+  var ready = data.orders.filter(function(o){ return o.status==="Listo"; }).length;
+  var free = data.machines.washers.concat(data.machines.dryers).filter(function(m){ return m.status==="Libre"; }).length;
+  var moneyToday = data.orders.filter(function(o){ return o.status==="Entregado"&&isToday(o.created); })
+    .reduce(function(sum,o){ return sum+orderTotal(o); },0);
+  $("statToday").textContent = today.length;
+  $("statReady").textContent = ready;
+  $("statMachines").textContent = free+"/9";
+  $("statMoney").textContent = money(moneyToday);
+}
+
+/* ---------- Orders ---------- */
+function waLink(phone, text){ return "https://wa.me/"+digits(phone)+"?text="+encodeURIComponent(text); }
+function renderOrders(){
+  var list = $("ordersList");
+  var orders = data.orders.slice().sort(function(a,b){
+    var rank={"Listo":0,"En proceso":1,"Recibido":2,"Entregado":3};
+    if(rank[a.status]!==rank[b.status]) return rank[a.status]-rank[b.status];
+    return b.created-a.created;
+  });
+  $("seedNotice").classList.toggle("hidden", !data.hasExamples);
+  if(!orders.length){
+    list.innerHTML = '<div class="empty"><b>No hay pedidos todavía</b>Toca “＋ Nuevo pedido” para anotar el primero — como en el cuaderno, pero con la cuenta hecha sola.</div>';
+    return;
+  }
+  list.innerHTML = orders.map(function(o){
+    var total = orderTotal(o);
+    var when = new Date(o.created).toLocaleString("es-NI",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+    var html = '<article class="card">';
+    html += '<div class="order-head"><div><span class="order-name">'+esc(o.name)+'</span>'+(o.example?'<span class="tag-ejemplo">EJEMPLO</span>':'')+'<div class="folio">Pedido #'+o.folio+' · '+esc(when)+'</div></div><span class="status '+ST_CLASS[o.status]+'">'+esc(o.status)+'</span></div>';
+    html += '<p class="order-detail">'+orderDetailText(o)+'</p>';
+    html += '<div class="order-total">'+money(total)+' <small>total del pedido</small></div>';
+    html += '<div class="actions">';
+    if(NEXT_LABEL[o.status]) html += '<button class="btn primary" data-advance="'+o.id+'">'+NEXT_LABEL[o.status]+'</button>';
+    if(o.status==="Listo"){
+      var msg = "Hola "+o.name+", tu ropa de MOTLAW ya está lista y doblada. Total: "+money(total)+". Puedes pasar a recogerla en la lavandería. Horario 8:00 AM – 6:00 PM. ¡Gracias!";
+      html += '<a class="btn wa" target="_blank" rel="noopener" href="'+waLink(o.phone||SHOP_WA, msg)+'">💬 Avisar por WhatsApp</a>';
+    }
+    if(o.phone) html += '<a class="btn" href="tel:+'+digits(o.phone)+'">📞 Llamar</a>';
+    if(o.phone && o.status!=="Listo") html += '<a class="btn" target="_blank" rel="noopener" href="'+waLink(o.phone,"Hola "+o.name+", te escribimos de MOTLAW sobre tu pedido #"+o.folio+".")+'">💬 WhatsApp</a>';
+    html += '<button class="btn danger" data-del-order="'+o.id+'">Eliminar</button>';
+    html += '</div></article>';
+    return html;
+  }).join("");
+  list.querySelectorAll("[data-advance]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var o = data.orders.find(function(x){ return x.id===b.getAttribute("data-advance"); });
+      if(!o) return;
+      var i = STATUSES.indexOf(o.status);
+      if(i<STATUSES.length-1){ o.status = STATUSES[i+1]; save(); renderAll(); toast("Pedido #"+o.folio+" → "+o.status); }
+    });
+  });
+  list.querySelectorAll("[data-del-order]").forEach(function(b){
+    b.addEventListener("click", function(){
+      data.orders = data.orders.filter(function(x){ return x.id!==b.getAttribute("data-del-order"); });
+      save(); renderAll(); toast("Pedido eliminado");
+    });
+  });
+}
+$("removeSeedsBtn").addEventListener("click", function(){
+  data.orders = data.orders.filter(function(o){ return !o.example; });
+  data.clients = data.clients.filter(function(c){ return !c.example; });
+  data.hasExamples = false;
+  save(); renderAll(); toast("Ejemplos borrados — la app quedó limpia");
+});
+
+/* ---------- New order form ---------- */
+var qtyState = {};
+function renderClientSelect(){
+  var sel = $("fClient");
+  var html = '<option value="">— Cliente nuevo (escribir abajo) —</option>';
+  html += data.clients.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name)+(c.example?" (ejemplo)":"")+'</option>'; }).join("");
+  sel.innerHTML = html;
+}
+$("fClient").addEventListener("change", function(){
+  var c = data.clients.find(function(x){ return x.id===$("fClient").value; });
+  if(c){ $("fName").value=c.name; $("fPhone").value=c.phone||""; }
+});
+function renderSpecialsQty(){
+  qtyState = {};
+  $("specialsQty").innerHTML = data.prices.specials.map(function(sp){
+    qtyState[sp.id]=0;
+    return '<div class="special-row"><div class="special-name">'+esc(sp.name)+'<small>'+money(sp.price)+' por pieza'+(sp.example?' · precio de ejemplo':'')+'</small></div><div class="qty"><button type="button" data-qminus="'+sp.id+'" aria-label="Quitar">−</button><b id="qty-'+sp.id+'">0</b><button type="button" data-qplus="'+sp.id+'" aria-label="Agregar">+</button></div></div>';
+  }).join("");
+  $("specialsQty").querySelectorAll("[data-qplus]").forEach(function(b){
+    b.addEventListener("click", function(){ var id=b.getAttribute("data-qplus"); qtyState[id]++; $("qty-"+id).textContent=qtyState[id]; calcForm(); });
+  });
+  $("specialsQty").querySelectorAll("[data-qminus]").forEach(function(b){
+    b.addEventListener("click", function(){ var id=b.getAttribute("data-qminus"); if(qtyState[id]>0) qtyState[id]--; $("qty-"+id).textContent=qtyState[id]; calcForm(); });
+  });
+}
+function calcForm(){
+  var lbs = parseFloat($("fLbs").value)||0;
+  var dry = parseFloat($("fDry").value)||0;
+  var w = lbs*data.prices.washPerLb, d = dry*data.prices.dryPerMin, s = 0;
+  data.prices.specials.forEach(function(sp){ s += (qtyState[sp.id]||0)*sp.price; });
+  $("calcWashLabel").textContent = "Lavado ("+lbs+" lb × "+money(data.prices.washPerLb)+")";
+  $("calcDryLabel").textContent = "Secado ("+dry+" min × "+money(data.prices.dryPerMin)+")";
+  $("calcWash").textContent = money(w);
+  $("calcDry").textContent = money(d);
+  $("calcSpecials").textContent = money(s);
+  $("calcTotal").textContent = money(w+d+s);
+  return w+d+s;
+}
+$("fLbs").addEventListener("input", calcForm);
+$("fDry").addEventListener("input", calcForm);
+
+$("orderForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var name = $("fName").value.trim();
+  var phone = $("fPhone").value.trim();
+  var clientId = $("fClient").value || null;
+  if(!name){ toast("Escribe el nombre del cliente"); return; }
+  var lbs = parseFloat($("fLbs").value)||0;
+  var dry = parseFloat($("fDry").value)||0;
+  var specials = [];
+  data.prices.specials.forEach(function(sp){ if(qtyState[sp.id]>0) specials.push({id:sp.id, qty:qtyState[sp.id]}); });
+  if(lbs<=0 && dry<=0 && specials.length===0){ toast("Agrega libras, minutos o piezas especiales"); return; }
+  if(!clientId){
+    clientId = "c"+Date.now();
+    data.clients.push({id:clientId, name:name, phone:phone, address:"", example:false});
+  }
+  data.orders.push({
+    id:"o"+Date.now(), folio:data.nextFolio++, clientId:clientId, name:name, phone:phone,
+    lbs:lbs, dryMin:dry, specials:specials, notes:$("fNotes").value.trim(),
+    status:"Recibido", created:Date.now(), example:false
+  });
+  save();
+  $("orderForm").reset(); $("fLbs").value=0; $("fDry").value=0;
+  renderAll(); goTab("pedidos");
+  toast("Pedido guardado en este teléfono ✓");
+});
+
+/* ---------- Clients ---------- */
+function renderClients(){
+  var list = $("clientsList");
+  if(!data.clients.length){
+    list.innerHTML = '<div class="empty"><b>No hay clientes todavía</b>Agrega el primero con el formulario de abajo, o se guarda solo al crear un pedido.</div>';
+    return;
+  }
+  list.innerHTML = data.clients.map(function(c){
+    var count = data.orders.filter(function(o){ return o.clientId===c.id; }).length;
+    var html = '<article class="card"><div class="client-row"><div><span class="order-name">'+esc(c.name)+'</span>'+(c.example?'<span class="tag-ejemplo">EJEMPLO</span>':'');
+    html += '<p class="order-detail" style="margin-bottom:0">'+(c.phone?esc(c.phone):"Sin teléfono")+(c.address?"<br>"+esc(c.address):"")+'<br>'+count+' pedido(s)</p></div>';
+    html += '<div class="client-actions">';
+    if(c.phone) html += '<a class="btn small" href="tel:+'+digits(c.phone)+'">📞 Llamar</a><a class="btn small wa" target="_blank" rel="noopener" href="'+waLink(c.phone,"Hola "+c.name+", te escribimos de MOTLAW — Lavandería.")+'">💬 WhatsApp</a>';
+    html += '<button class="btn small danger" data-del-client="'+c.id+'">Eliminar</button></div></div></article>';
+    return html;
+  }).join("");
+  list.querySelectorAll("[data-del-client]").forEach(function(b){
+    b.addEventListener("click", function(){
+      data.clients = data.clients.filter(function(x){ return x.id!==b.getAttribute("data-del-client"); });
+      save(); renderAll(); toast("Cliente eliminado");
+    });
+  });
+}
+$("clientForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  data.clients.push({id:"c"+Date.now(), name:$("cName").value.trim(), phone:$("cPhone").value.trim(), address:$("cAddress").value.trim(), example:false});
+  save(); $("clientForm").reset(); renderAll(); toast("Cliente guardado ✓");
+});
+
+/* ---------- Machines ---------- */
+var M_NEXT = {"Libre":"En uso","En uso":"Mantenimiento","Mantenimiento":"Libre"};
+var M_CLASS = {"Libre":"ms-libre","En uso":"ms-uso","Mantenimiento":"ms-mant"};
+function machineHTML(m, type){
+  return '<button class="machine" data-machine="'+type+':'+m.id+'"><span class="m-label">'+esc(m.label)+'</span><span class="m-type">'+(type==="washers"?"Lavadora · un solo tamaño":"Secadora")+'</span><span class="m-status '+M_CLASS[m.status]+'">'+esc(m.status)+'</span><small>Toca para cambiar estado</small></button>';
+}
+function renderMachines(){
+  $("washersGrid").innerHTML = data.machines.washers.map(function(m){ return machineHTML(m,"washers"); }).join("");
+  $("dryersGrid").innerHTML = data.machines.dryers.map(function(m){ return machineHTML(m,"dryers"); }).join("");
+  document.querySelectorAll("[data-machine]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var parts = b.getAttribute("data-machine").split(":");
+      var arr = data.machines[parts[0]];
+      var m = arr.find(function(x){ return x.id===parts[1]; });
+      if(m){ m.status = M_NEXT[m.status]; save(); renderAll(); toast(m.label+" → "+m.status); }
+    });
+  });
+}
+
+/* ---------- Prices ---------- */
+function renderPrices(){
+  $("pWash").value = data.prices.washPerLb;
+  $("pDry").value = data.prices.dryPerMin;
+  $("specialsEdit").innerHTML = data.prices.specials.map(function(sp){
+    return '<div class="price-row"><div><label>'+esc(sp.name)+(sp.example?' <span class="tag-ejemplo">PRECIO DE EJEMPLO</span>':'')+'</label></div><div><input type="number" min="0" step="1" value="'+sp.price+'" data-price-special="'+sp.id+'" aria-label="Precio de '+esc(sp.name)+'"></div></div>';
+  }).join("");
+}
+$("addSpecialBtn").addEventListener("click", function(){
+  var name = $("newSpecialName").value.trim();
+  var price = parseFloat($("newSpecialPrice").value)||0;
+  if(!name){ toast("Escribe el nombre de la pieza"); return; }
+  data.prices.specials.push({id:"sp"+Date.now(), name:name, price:price, example:false});
+  $("newSpecialName").value=""; $("newSpecialPrice").value="";
+  save(); renderAll(); toast("Pieza agregada: "+name);
+});
+$("priceForm").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  data.prices.washPerLb = parseFloat($("pWash").value)||0;
+  data.prices.dryPerMin = parseFloat($("pDry").value)||0;
+  document.querySelectorAll("[data-price-special]").forEach(function(inp){
+    var sp = specialById(inp.getAttribute("data-price-special"));
+    if(sp){ sp.price = parseFloat(inp.value)||0; sp.example = false; }
+  });
+  save(); renderAll(); toast("Precios guardados ✓");
+});
+
+/* ---------- Render all ---------- */
+function renderAll(){
+  renderStats(); renderOrders(); renderClientSelect(); renderSpecialsQty(); calcForm(); renderClients(); renderMachines(); renderPrices(); updateOpen();
+}
+renderAll();
+updateNet();
+setInterval(updateOpen, 60000);
+})();
+</script>
+</body>
+</html>
