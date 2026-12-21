@@ -450,6 +450,20 @@ function waOrderMsg(o,total){
   }
   return "Hola, "+fn+" 👋 Soy de MOTLAW. Recibí tu pedido #"+o.folio+": "+det+".\nTotal: "+money(total)+".\nTe aviso por aquí en cuanto esté listo y doblado. ¿Este es tu mejor número para avisarte?";
 }
+function waClientMsg(c){
+  var fn = firstName(c.name);
+  var mine = data.orders.filter(function(o){ return o.clientId===c.id; })
+    .sort(function(a,b){ return b.created-a.created; });
+  if(mine.length){
+    var o = mine[0];
+    var total = orderTotal(o);
+    if(o.status==="Entregado"){
+      return "Hola, "+fn+" 👋 Soy de MOTLAW — Lavandería. Tu último pedido #"+o.folio+" ("+orderDetailPlain(o)+", total "+money(total)+") ya lo recogiste — ¡gracias por tu visita! 🙏\n¿Tienes más ropa para lavar? Tráela hoy y te la dejamos lista y doblada; estamos de 8:00 AM a 6:00 PM.\n👉 Respóndeme por aquí y te la recibo de inmediato.";
+    }
+    return waOrderMsg(o,total);
+  }
+  return "Hola, "+fn+" 👋 Soy de MOTLAW — Lavandería.\nLavamos a "+money(data.prices.washPerLb)+" la libra y el secado a "+money(data.prices.dryPerMin)+" el minuto; tu ropa se entrega doblada y se recoge en la tienda, de 8:00 AM a 6:00 PM.\n¿Quieres que te reciba un pedido? Dime cuántas libras traes y te lo aparto. 🧺";
+}
 function renderOrders(){
   var list = $("ordersList");
   var orders = data.orders.slice().sort(function(a,b){
@@ -581,7 +595,7 @@ function renderClients(){
     var html = '<article class="card"><div class="client-row"><div><span class="order-name">'+esc(c.name)+'</span>'+(c.example?'<span class="tag-ejemplo">EJEMPLO</span>':'');
     html += '<p class="order-detail" style="margin-bottom:0">'+(c.phone?esc(c.phone):"Sin teléfono")+(c.address?"<br>"+esc(c.address):"")+'<br>'+count+' pedido(s)</p></div>';
     html += '<div class="client-actions">';
-    if(c.phone) html += '<a class="btn small" href="tel:+'+digits(c.phone)+'">📞 Llamar</a><a class="btn small wa" target="_blank" rel="noopener" href="'+waLink(c.phone,"Hola "+c.name+", te escribimos de MOTLAW — Lavandería.")+'">💬 WhatsApp</a>';
+    if(c.phone) html += '<a class="btn small" href="tel:+'+digits(c.phone)+'">📞 Llamar</a><a class="btn small wa" target="_blank" rel="noopener" href="'+waLink(c.phone, waClientMsg(c))+'">💬 WhatsApp</a>';
     html += '<button class="btn small danger" data-del-client="'+c.id+'">Eliminar</button></div></div></article>';
     return html;
   }).join("");
