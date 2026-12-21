@@ -58,6 +58,30 @@ h1.brand{margin:0;font-size:2.1rem;font-weight:800;letter-spacing:.04em;line-hei
 .stats.finance{grid-template-columns:repeat(3,1fr)}
 @media(max-width:640px){.stats.finance{grid-template-columns:repeat(2,1fr)}}
 
+/* Menú rápido (inicio del dashboard) */
+.quick-menu{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.quick-title{font-size:1.15rem;font-weight:800;margin:0 0 12px}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.quick-actions{grid-template-columns:1fr}}
+.quick-btn{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:13px 14px;font-weight:800;font-size:1rem;min-height:58px;width:100%}
+.quick-btn .q-ico{font-size:1.45rem;line-height:1;flex:none}
+.quick-btn span{display:block;line-height:1.25}
+.quick-btn small{display:block;font-weight:600;font-size:.8rem;color:var(--muted);margin-top:2px}
+.quick-btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.quick-btn.primary small{color:rgba(255,255,255,.85)}
+@media (prefers-color-scheme: dark){.quick-btn.primary{color:#06231f}.quick-btn.primary small{color:rgba(6,35,31,.75)}}
+.quick-badge{margin-left:auto;background:var(--green);color:#fff;border-radius:999px;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:.92rem;padding:0 8px;flex:none}
+.quick-badge.zero{background:var(--surface);color:var(--muted);border:1.5px solid var(--line)}
+.quick-ready{margin-top:14px;border-top:1.5px dashed var(--line);padding-top:12px}
+.quick-ready h3{margin:0 0 8px;font-size:.95rem;font-weight:800}
+.quick-ready-empty{color:var(--muted);font-size:.9rem;margin:0;line-height:1.5}
+.quick-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--green-bg);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.quick-row:last-child{margin-bottom:0}
+.quick-row .qr-info{flex:1 1 150px;line-height:1.35}
+.quick-row .qr-info b{display:block;font-size:1rem}
+.quick-row .qr-info small{color:var(--muted);font-weight:600}
+.quick-row .btn{flex:none}
+
 /* Tabs */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:4px;margin-bottom:16px}
 .tab{flex:1 1 30%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 14px;font-weight:700;min-height:48px;white-space:nowrap}
@@ -180,6 +204,20 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
 </header>
 
 <div class="wrap">
+  <!-- MENÚ RÁPIDO -->
+  <section class="quick-menu" aria-label="Menú rápido">
+    <h2 class="quick-title">¿Qué vas a hacer?</h2>
+    <div class="quick-actions">
+      <button type="button" class="quick-btn primary" id="quickNew"><span class="q-ico">＋</span><span>Nuevo trabajo<small>Recibir ropa nueva</small></span></button>
+      <button type="button" class="quick-btn" id="quickReadyBtn"><span class="q-ico">🧺</span><span>Ropa para entregar<small id="quickReadySub">0 pedidos listos</small></span><b class="quick-badge zero" id="quickReadyBadge">0</b></button>
+      <button type="button" class="quick-btn" id="quickDoneBtn"><span class="q-ico">📦</span><span>Entregas<small id="quickDoneSub">Ver trabajos terminados</small></span></button>
+    </div>
+    <div class="quick-ready" id="quickReadyWrap">
+      <h3>🧺 Listos para entregar ahora</h3>
+      <div id="quickReadyList"></div>
+    </div>
+  </section>
+
   <div class="stats">
     <div class="stat"><b id="statToday">0</b><span>Pedidos de hoy</span></div>
     <div class="stat"><b id="statReady">0</b><span>Listos para recoger</span></div>
@@ -536,6 +574,44 @@ function renderStats(){
   $("statReady").textContent = ready;
   $("statMachines").textContent = free+"/9";
   $("statMoney").textContent = money(moneyToday);
+}
+
+/* ---------- Menú rápido ---------- */
+$("quickNew").addEventListener("click", function(){ goTab("nuevo"); });
+$("quickDoneBtn").addEventListener("click", function(){ goTab("finanzas"); });
+$("quickReadyBtn").addEventListener("click", function(){
+  var el = $("quickReadyWrap");
+  if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+});
+function renderQuickMenu(){
+  var ready = data.orders.filter(function(o){ return o.status==="Listo"; })
+    .slice().sort(function(a,b){ return a.created-b.created; });
+  var doneToday = data.orders.filter(function(o){ return o.status==="Entregado"&&isToday(o.created); }).length;
+  $("quickReadyBadge").textContent = ready.length;
+  $("quickReadyBadge").classList.toggle("zero", ready.length===0);
+  $("quickReadySub").textContent = ready.length===0 ? "Nada listo todavía" : (ready.length===1 ? "1 pedido listo" : ready.length+" pedidos listos");
+  $("quickDoneSub").textContent = doneToday===0 ? "Ver trabajos terminados" : (doneToday===1 ? "1 entrega hoy · ver en Finanzas" : doneToday+" entregas hoy · ver en Finanzas");
+  var box = $("quickReadyList");
+  if(!ready.length){
+    box.innerHTML = '<p class="quick-ready-empty">No hay ropa lista para entregar. Cuando marques un pedido como <b>Listo</b>, aparece aquí con su botón de entrega.</p>';
+    return;
+  }
+  box.innerHTML = ready.map(function(o){
+    var total = orderTotal(o);
+    var html = '<div class="quick-row"><div class="qr-info"><b>'+esc(o.name)+(o.example?' <span class="tag-ejemplo">EJEMPLO</span>':'')+'</b><small>Pedido #'+o.folio+' · '+esc(orderDetailPlain(o))+' · Total '+money(total)+'</small></div>';
+    if(o.phone) html += '<a class="btn small wa" target="_blank" rel="noopener" href="'+waLink(o.phone, waOrderMsg(o,total))+'">💬 Avisar</a>';
+    html += '<button type="button" class="btn small primary" data-quick-deliver="'+o.id+'">📦 Entregar</button>';
+    html += '</div>';
+    return html;
+  }).join("");
+  box.querySelectorAll("[data-quick-deliver]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var o = data.orders.find(function(x){ return x.id===b.getAttribute("data-quick-deliver"); });
+      if(!o) return;
+      o.status = "Entregado"; save(); renderAll();
+      toast("Pedido #"+o.folio+" entregado ✓ — quedó en Finanzas");
+    });
+  });
 }
 
 /* ---------- Orders ---------- */
@@ -935,7 +1011,7 @@ $("copyReceiptBtn").addEventListener("click", function(){
 
 /* ---------- Render all ---------- */
 function renderAll(){
-  renderStats(); renderOrders(); renderClientSelect(); renderSpecialsQty(); calcForm(); renderClients(); renderFinance(); renderMachines(); renderPrices(); renderPrinter(); updateOpen();
+  renderStats(); renderQuickMenu(); renderOrders(); renderClientSelect(); renderSpecialsQty(); calcForm(); renderClients(); renderFinance(); renderMachines(); renderPrices(); renderPrinter(); updateOpen();
 }
 renderAll();
 updateNet();
