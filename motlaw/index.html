@@ -224,7 +224,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
         <p class="brand-facts">Recoger en tienda · Sin entregas a domicilio · Lun a Sáb · 8:00 AM – 5:30 PM</p>
         </div>
       </div>
-      <a class="wa-btn" href="https://wa.me/50584044075?text=Hola%20MontLaw%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20pedido." target="_blank" rel="noopener">💬 WhatsApp +505 8404-4075</a>
+      <a class="wa-btn" href="https://wa.me/50583518170?text=Hola%20MontLaw%2C%20quiero%20informaci%C3%B3n%20sobre%20un%20pedido." target="_blank" rel="noopener">💬 WhatsApp +505 8351-8170</a>
     </div>
     <div class="badges">
       <span class="badge" id="openBadge"><span class="dot" id="openDot"></span><span id="openText">Lun a Sáb · 8:00 AM – 5:30 PM</span></span>
@@ -474,7 +474,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
     <div class="card">
       <h2 class="section-title">Datos de MontLaw</h2>
       <p class="order-detail" style="margin-top:0">
-        WhatsApp de pedidos: <b>+505 8404-4075</b><br>
+        WhatsApp de pedidos: <b>+505 8351-8170</b><br>
         Horario: <b>Lun a Sáb · 8:00 AM – 5:30 PM</b> · Domingo cerrado<br>
         Equipo: <b>5 lavadoras</b> (un solo tamaño) y <b>4 secadoras</b><br>
         Servicio: lavado y secado por peso, ropa entregada <b>doblada</b>, recoger en tienda. <b>Sin entregas a domicilio.</b>
@@ -484,7 +484,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
 </div>
 
 <footer>
-  MontLaw — Lavandería · WhatsApp +505 8404-4075 · Lun a Sáb 8:00 AM – 5:30 PM<br>
+  MontLaw — Lavandería · WhatsApp +505 8351-8170 · Lun a Sáb 8:00 AM – 5:30 PM<br>
   Esta app guarda todo en el teléfono donde se usa: sigue funcionando aunque se caiga el internet.
 </footer>
 
@@ -494,7 +494,7 @@ footer{color:var(--muted);font-size:.83rem;text-align:center;padding:8px 16px 10
 (function(){
 "use strict";
 var KEY = "motlaw-data-v2";
-var SHOP_WA = "50584044075";
+var SHOP_WA = "50583518170";
 var STATUSES = ["Recibido","En proceso","Listo","Entregado"];
 var ST_CLASS = {"Recibido":"st-recibido","En proceso":"st-proceso","Listo":"st-listo","Entregado":"st-entregado"};
 var NEXT_LABEL = {"Recibido":"▶ Pasar a En proceso","En proceso":"✓ Marcar Listo","Listo":"📦 Marcar Entregado"};
@@ -976,7 +976,7 @@ function receiptHTML(o){
   var cls = data.printer.type==="termica58" ? "receipt w58" : "receipt";
   var h='<div class="'+cls+'">';
   h+='<h3>MontLaw</h3><div class="r-sub">LAVANDERÍA</div>';
-  h+='<div class="r-sub">WhatsApp +505 8404-4075</div><div class="r-sub">Lun a Sáb · 8:00 AM – 5:30 PM</div>';
+  h+='<div class="r-sub">WhatsApp +505 8351-8170</div><div class="r-sub">Lun a Sáb · 8:00 AM – 5:30 PM</div>';
   h+='<div class="r-dash"></div>';
   h+='<div class="r-folio-big">FACTURA · PEDIDO #'+o.folio+'</div>';
   h+='<div class="r-row"><span>Fecha:</span><span>'+esc(when)+'</span></div>';
@@ -999,7 +999,7 @@ function zebraLabelHTML(o){
   h+='<div class="z-top"><span class="z-brand">MontLaw</span><span class="z-folio">#'+o.folio+'</span></div>';
   h+='<div><div class="z-client">'+esc(o.name)+'</div><div class="z-detail">'+esc(orderDetailPlain(o))+'<br>Estado: '+esc(o.status)+' · Ropa doblada · Recoger en tienda</div></div>';
   h+='<div class="z-total">TOTAL: '+money(total)+'</div>';
-  h+='<div style="border-top:2px dashed #111;padding-top:8px;text-align:center;font-weight:700;letter-spacing:.15em">FOLIO '+o.folio+' · MontLaw · +505 8404-4075</div>';
+  h+='<div style="border-top:2px dashed #111;padding-top:8px;text-align:center;font-weight:700;letter-spacing:.15em">FOLIO '+o.folio+' · MontLaw · +505 8351-8170</div>';
   h+='</div>';
   return h;
 }
@@ -1008,7 +1008,7 @@ function invoiceHTML(o){
   return data.printer.type==="zebra-etiqueta" ? zebraLabelHTML(o) : receiptHTML(o);
 }
 function receiptPlainText(o){
-  var lines=["MontLaw — LAVANDERÍA","WhatsApp +505 8404-4075 · Lun a Sáb 8:00 AM – 5:30 PM","--------------------------------","FACTURA · PEDIDO #"+o.folio,"Cliente: "+o.name,"Estado: "+o.status,"--------------------------------"];
+  var lines=["MontLaw — LAVANDERÍA","WhatsApp +505 8351-8170 · Lun a Sáb 8:00 AM – 5:30 PM","--------------------------------","FACTURA · PEDIDO #"+o.folio,"Cliente: "+o.name,"Estado: "+o.status,"--------------------------------"];
   receiptRows(o).forEach(function(r){ lines.push(r.label+"  "+r.amount); });
   lines.push("--------------------------------","TOTAL: "+money(orderTotal(o)),"Pago al recoger · Ropa doblada · Recoger en tienda","¡Gracias por su visita!");
   return lines.join("\n");
